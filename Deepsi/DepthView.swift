@@ -1,22 +1,23 @@
 import Foundation
-import ARKit
-import RealityKit
+import AVFoundation
 import SwiftUI
 
-struct ARDepthView: UIViewControllerRepresentable {
+struct DepthView: UIViewControllerRepresentable {
    typealias UIViewControllerType = DepthMapViewController
    
    func makeUIViewController(context: Context) -> DepthMapViewController {
       return DepthMapViewController()
    }
    func updateUIViewController(_ uiViewController:
-                               ARDepthView.UIViewControllerType, context:
-   UIViewControllerRepresentableContext<ARDepthView>) { }
+                               DepthView.UIViewControllerType, context:
+   UIViewControllerRepresentableContext<DepthView>) { }
 }
 
 
-class DepthMapViewController: UIViewController, ARSessionDelegate {
-    var arView: ARView = ARView(frame: .zero)
+class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate {
+    
+    var captureSession: AVCaptureSession?
+    var depthOutput: AVCaptureDepthDataOutput?
     var audioRecorder: AudioRecorder = AudioRecorder()
     var imageView: UIImageView = UIImageView()
     var frames: [[String:Any]] = []
@@ -53,9 +54,7 @@ class DepthMapViewController: UIViewController, ARSessionDelegate {
     }
    override func viewDidLoad() {
       super.viewDidLoad()
-       
-       arView.session.delegate = self
-       runRearCamera()
+       startCapture()
        
        NotificationCenter.default.addObserver(
            self,
@@ -89,22 +88,12 @@ class DepthMapViewController: UIViewController, ARSessionDelegate {
            object: nil)
    }
     
-    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
-        self.imageView.frame = CGRect(origin: .zero, size: size)
-    }
-    
-   override func viewWillDisappear(_ animated: Bool) {
-      super.viewWillDisappear(animated)
-       self.stopRecording()
-      arView.session.pause()
-   }
-    
-    func session(_ session: ARSession, didUpdate frame: ARFrame) {
+    func depthDataOutput(_ output: AVCaptureDepthDataOutput, didOutput depthData: AVDepthData, timestamp: CMTime, connection: AVCaptureConnection) {
         DispatchQueue.main.async {
-            guard let image = session.currentFrame?.depthMapTransformedImage(orientation: self.orientation, viewPort: self.viewIfLoaded?.frame ?? .zero, colorTheme: self.color, rearCamera: self.rearCamera) else { return }
+            guard let image = depthData.depthMapTransformedImage(orientation: self.orientation, viewPort: self.viewIfLoaded?.frame ?? .zero, colorTheme: self.color, rearCamera: self.rearCamera) else { return }
             if(self.recording) {
                 let scale = CMTimeScale(60)
-                let frameTime = CMTime(value: CMTimeValue((session.currentFrame?.timestamp)! * Double(scale)), timescale: scale)
+                let frameTime = CMTime(value: CMTimeValue(timestamp.seconds * Double(scale)), timescale: scale)
                 if self.frames.count == 0 || (self.frames.count > 0 && ((self.frames.last!)["time"] as! CMTime).seconds < frameTime.seconds) {
                     self.frames.append([
                         "image": image,
@@ -116,33 +105,75 @@ class DepthMapViewController: UIViewController, ARSessionDelegate {
         }
     }
     
-    func runRearCamera() {
-        self.rearCamera = true
-        arView.session.pause()
-         let configuration = ARWorldTrackingConfiguration()
-         
-         configuration.environmentTexturing = .automatic
-         if type(of: configuration).supportsFrameSemantics(.smoothedSceneDepth) {
-            configuration.frameSemantics = .smoothedSceneDepth
-         }
-         arView.session.run(configuration)
+    func startCapture() {
+        if let capturing = captureSession, capturing.isRunning {
+            captureSession?.stopRunning()
+        }
+        
+        self.captureSession = AVCaptureSession()
+        self.captureSession?.sessionPreset = .photo
+        self.depthOutput = AVCaptureDepthDataOutput()
+        self.depthOutput?.connection(with: .depthData)
+        let dataOutputQueue = DispatchQueue(label: "data-queue", qos: .userInitiated, attributes: [], autoreleaseFrequency: .workItem)
+
+        self.depthOutput?.setDelegate(self, callbackQueue: dataOutputQueue)
+        var device = AVCaptureDevice.default(.builtInLiDARDepthCamera, for: .depthData, position: .back)
+        if device == nil {
+            device = AVCaptureDevice.default(.builtInDualCamera, for: .depthData, position: .back)
+            if device != nil {
+                let alert = UIAlertController(title: "Poor Depth Capture Quality", message: "Your device does not have the neccessary technology for True Depth, so it cannot opperate in complete darkness because it relies on comparing the data read from 2 regular rear cameras. This is still supported but with greatly reduced quality.", preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "Ok", style: .default, handler: { (_) in
+                     }))
+                self.present(alert, animated: true, completion: nil)
+            }
+        }
+        
+        if !self.rearCamera {
+            device = AVCaptureDevice.default(.builtInTrueDepthCamera, for: .depthData, position: .front)
+        }
+        
+        guard device != nil else {
+            let lastAlert = UIAlertController(title: "Incompatible Device", message: "Your device does not appear to have the hardware needed to capture depth videos and photos. Your device needs to have either dual rear cameras, FaceID or LiDAR on the back of your device. Please install DeepSi only on compatible devices.", preferredStyle: .alert)
+            lastAlert.addAction(UIAlertAction(title: "Dismiss", style: .cancel, handler: { (_) in
+                 }))
+            self.present(lastAlert, animated: true, completion: nil)
+            return
+        }
+        
+        do {
+            let input = try AVCaptureDeviceInput(device: device!)
+            if(self.captureSession?.canAddInput(input))!{
+                self.captureSession?.addInput(input)
+                if(self.captureSession?.canAddOutput(self.depthOutput!))!{
+                    self.captureSession?.addOutput(self.depthOutput!)
+                }
+            }
+
+
+        } catch {
+            print("Depth Capture Init Failed")
+        }
+        DispatchQueue(label: "depth-backgroun", qos: .background).async {
+            self.captureSession?.startRunning()
+        }
     }
     
-    func runFrontCamera() {
-        self.rearCamera = false
-        arView.session.pause()
-         let configuration = ARFaceTrackingConfiguration()
-        configuration.isWorldTrackingEnabled = true
-        configuration.maximumNumberOfTrackedFaces = 10
-        arView.session.run(configuration)
+    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+        self.imageView.frame = CGRect(origin: .zero, size: size)
     }
+    
+   override func viewWillDisappear(_ animated: Bool) {
+      super.viewWillDisappear(animated)
+       self.stopRecording()
+   }
     
     @objc func toggleCamera() {
         if (self.rearCamera) {
-            runFrontCamera()
+            self.rearCamera = false
         } else {
-            runRearCamera()
+            self.rearCamera = true
         }
+        self.startCapture()
     }
     
     @objc func startRecording() {

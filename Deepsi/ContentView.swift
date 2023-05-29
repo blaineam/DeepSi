@@ -33,7 +33,7 @@ struct ContentView: View {
     @ViewBuilder
     var body: some View {
         ZStack() {
-            ARDepthView().edgesIgnoringSafeArea(.all).gesture(DragGesture()
+            DepthView().edgesIgnoringSafeArea(.all).gesture(DragGesture()
                 .onEnded { value in
                 print("value ",value.translation.width)
                   let direction = self.detectDirection(value: value)
@@ -86,46 +86,67 @@ struct ContentView: View {
                     HStack {
                         if UIApplication.shared.mainWindow?.windowScene?.interfaceOrientation  == UIInterfaceOrientation.landscapeRight {
                             Spacer()
-                        }
-                        VStack {
-                            Spacer()
-                            Button(action: {
-                                UIApplication.shared.open(URL(string:"photos-redirect://")!)
-                            }) {
-                                Image(systemName: "photo.circle").resizable().frame(width: 50, height: 50)
-                            }
-                            Spacer()
-                            Button(action: {}) {
-                                Image(systemName: self.cameraIcon).resizable().frame(width: 70, height: 70)
-                            }
-                            .simultaneousGesture(TapGesture().onEnded({ _ in
-                                if recording {
-                                    self.recording = false
-                                    self.cameraIcon = "record.circle"
-                                    NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.stopRecording"), object: nil)
-                                } else {
-                                    NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.capturePicture"), object: nil)
+                            
+                            VStack {
+                                Spacer()
+                                Button(action: {
+                                      NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.toggleCamera"), object: nil)
+                                }) {
+                                    Image(systemName: "arrow.triangle.2.circlepath.camera").resizable().frame(width: 50, height: 40)
                                 }
-                            })).simultaneousGesture(LongPressGesture(minimumDuration: 0.1).onEnded({ _ in
-                                self.recording = true
-                                self.cameraIcon = "stop.circle"
-                                NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.startRecording"), object: nil)
-                            }))
-                            Spacer()
-                            Button(action: {
-                                  NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.toggleCamera"), object: nil)
-                            }) {
-                                Image(systemName: "arrow.triangle.2.circlepath.camera").resizable().frame(width: 50, height: 40)
+                                Spacer()
+                                self.ShutterButton
+                                Spacer()
+                                Button(action: {
+                                    UIApplication.shared.open(URL(string:"photos-redirect://")!)
+                                }) {
+                                    Image(systemName: "photo.circle").resizable().frame(width: 50, height: 50)
+                                }
+                                Spacer()
                             }
-                            Spacer()
                         }
                         if UIApplication.shared.mainWindow?.windowScene?.interfaceOrientation  == UIInterfaceOrientation.landscapeLeft {
+                            VStack {
+                                Spacer()
+                                Button(action: {
+                                    UIApplication.shared.open(URL(string:"photos-redirect://")!)
+                                }) {
+                                    Image(systemName: "photo.circle").resizable().frame(width: 50, height: 50)
+                                }
+                                Spacer()
+                                self.ShutterButton
+                                Spacer()
+                                Button(action: {
+                                      NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.toggleCamera"), object: nil)
+                                }) {
+                                    Image(systemName: "arrow.triangle.2.circlepath.camera").resizable().frame(width: 50, height: 40)
+                                }
+                                Spacer()
+                            }
                             Spacer()
                         }
                     }
                 }
             }
         }.tint(.accentColor)
+    }
+    var ShutterButton: some View {
+        return Button(action: {}) {
+                Image(systemName: self.cameraIcon).resizable().frame(width: 70, height: 70)
+            }
+            .simultaneousGesture(TapGesture().onEnded({ _ in
+                if recording {
+                    self.recording = false
+                    self.cameraIcon = "record.circle"
+                    NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.stopRecording"), object: nil)
+                } else {
+                    NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.capturePicture"), object: nil)
+                }
+            })).simultaneousGesture(LongPressGesture(minimumDuration: 0.1).onEnded({ _ in
+                self.recording = true
+                self.cameraIcon = "stop.circle"
+                NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.startRecording"), object: nil)
+            }))
     }
 }
 
