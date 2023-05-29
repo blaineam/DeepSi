@@ -41,17 +41,4 @@ extension UIImage {
         }
         return nil
     }
-
-    func scale(size: CGSize) -> UIImage? {
-        let hasAlpha = false
-        let scale: CGFloat = 0.0 // Automatically use scale factor of main screen
-
-        UIGraphicsBeginImageContextWithOptions(size, !hasAlpha, scale)
-        self.draw(in: CGRect(origin: CGPointZero, size: size))
-
-        let scaledImage = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-
-        return scaledImage
-    }
 }

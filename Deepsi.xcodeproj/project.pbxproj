@@ -11,13 +11,13 @@
 		BC3067AC2A1AB73900115ABB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3067AB2A1AB73900115ABB /* ContentView.swift */; };
 		BC3067AE2A1AB73900115ABB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BC3067AD2A1AB73900115ABB /* Assets.xcassets */; };
 		BC3067B12A1AB73900115ABB /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BC3067B02A1AB73900115ABB /* Preview Assets.xcassets */; };
-		BC3067B82A1AC12500115ABB /* ARView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3067B72A1AC12500115ABB /* ARView.swift */; };
-		BC3067BA2A1ACE2000115ABB /* ARFrame+Ext.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3067B92A1ACE2000115ABB /* ARFrame+Ext.swift */; };
-		BC3067BC2A1B1B3A00115ABB /* CVPixelBuffer+Ext.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3067BB2A1B1B3A00115ABB /* CVPixelBuffer+Ext.swift */; };
+		BC3067B82A1AC12500115ABB /* DepthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3067B72A1AC12500115ABB /* DepthView.swift */; };
+		BC3067BA2A1ACE2000115ABB /* AVDepthData+Ext.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3067B92A1ACE2000115ABB /* AVDepthData+Ext.swift */; };
 		BC3067BE2A1B3DD700115ABB /* PhotoManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3067BD2A1B3DD700115ABB /* PhotoManager.swift */; };
 		BC3067C02A1B3E2500115ABB /* UIImage+Ext.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3067BF2A1B3E2500115ABB /* UIImage+Ext.swift */; };
 		BC3067C42A1B3EAE00115ABB /* VideoWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3067C32A1B3EAE00115ABB /* VideoWriter.swift */; };
 		BC3067C62A1B438700115ABB /* UIApplication+Ext.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3067C52A1B438700115ABB /* UIApplication+Ext.swift */; };
+		BC7A221C2A1D44090006001B /* UIInterfaceOrientation+Ext.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7A221B2A1D44090006001B /* UIInterfaceOrientation+Ext.swift */; };
 		BCE473BF2A1C142D00987E5B /* AudioRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCE473BE2A1C142D00987E5B /* AudioRecorder.swift */; };
 		BCE473C12A1C387E00987E5B /* FileNamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCE473C02A1C387E00987E5B /* FileNamer.swift */; };
 /* End PBXBuildFile section */
@@ -28,14 +28,14 @@
 		BC3067AB2A1AB73900115ABB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		BC3067AD2A1AB73900115ABB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BC3067B02A1AB73900115ABB /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		BC3067B72A1AC12500115ABB /* ARView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARView.swift; sourceTree = "<group>"; };
-		BC3067B92A1ACE2000115ABB /* ARFrame+Ext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ARFrame+Ext.swift"; sourceTree = "<group>"; };
-		BC3067BB2A1B1B3A00115ABB /* CVPixelBuffer+Ext.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "CVPixelBuffer+Ext.swift"; sourceTree = "<group>"; };
+		BC3067B72A1AC12500115ABB /* DepthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthView.swift; sourceTree = "<group>"; };
+		BC3067B92A1ACE2000115ABB /* AVDepthData+Ext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AVDepthData+Ext.swift"; sourceTree = "<group>"; };
 		BC3067BD2A1B3DD700115ABB /* PhotoManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoManager.swift; sourceTree = "<group>"; };
 		BC3067BF2A1B3E2500115ABB /* UIImage+Ext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Ext.swift"; sourceTree = "<group>"; };
 		BC3067C32A1B3EAE00115ABB /* VideoWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoWriter.swift; sourceTree = "<group>"; };
 		BC3067C52A1B438700115ABB /* UIApplication+Ext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIApplication+Ext.swift"; sourceTree = "<group>"; };
 		BC3067C72A1B57B200115ABB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		BC7A221B2A1D44090006001B /* UIInterfaceOrientation+Ext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIInterfaceOrientation+Ext.swift"; sourceTree = "<group>"; };
 		BCE473BE2A1C142D00987E5B /* AudioRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorder.swift; sourceTree = "<group>"; };
 		BCE473C02A1C387E00987E5B /* FileNamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileNamer.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -77,7 +77,7 @@
 				BC3067AB2A1AB73900115ABB /* ContentView.swift */,
 				BC3067AD2A1AB73900115ABB /* Assets.xcassets */,
 				BC3067AF2A1AB73900115ABB /* Preview Content */,
-				BC3067B72A1AC12500115ABB /* ARView.swift */,
+				BC3067B72A1AC12500115ABB /* DepthView.swift */,
 			);
 			path = Deepsi;
 			sourceTree = "<group>";
@@ -93,10 +93,10 @@
 		BC3067C12A1B3E5700115ABB /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
-				BC3067BB2A1B1B3A00115ABB /* CVPixelBuffer+Ext.swift */,
 				BC3067BF2A1B3E2500115ABB /* UIImage+Ext.swift */,
-				BC3067B92A1ACE2000115ABB /* ARFrame+Ext.swift */,
+				BC3067B92A1ACE2000115ABB /* AVDepthData+Ext.swift */,
 				BC3067C52A1B438700115ABB /* UIApplication+Ext.swift */,
+				BC7A221B2A1D44090006001B /* UIInterfaceOrientation+Ext.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -186,13 +186,13 @@
 				BC3067C02A1B3E2500115ABB /* UIImage+Ext.swift in Sources */,
 				BC3067BE2A1B3DD700115ABB /* PhotoManager.swift in Sources */,
 				BCE473C12A1C387E00987E5B /* FileNamer.swift in Sources */,
-				BC3067BC2A1B1B3A00115ABB /* CVPixelBuffer+Ext.swift in Sources */,
 				BCE473BF2A1C142D00987E5B /* AudioRecorder.swift in Sources */,
 				BC3067AC2A1AB73900115ABB /* ContentView.swift in Sources */,
+				BC7A221C2A1D44090006001B /* UIInterfaceOrientation+Ext.swift in Sources */,
 				BC3067AA2A1AB73900115ABB /* DeepsiApp.swift in Sources */,
-				BC3067BA2A1ACE2000115ABB /* ARFrame+Ext.swift in Sources */,
+				BC3067BA2A1ACE2000115ABB /* AVDepthData+Ext.swift in Sources */,
 				BC3067C62A1B438700115ABB /* UIApplication+Ext.swift in Sources */,
-				BC3067B82A1AC12500115ABB /* ARView.swift in Sources */,
+				BC3067B82A1AC12500115ABB /* DepthView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -320,7 +320,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1.2;
+				CURRENT_PROJECT_VERSION = 1.3;
 				DEVELOPMENT_ASSET_PATHS = "\"Deepsi/Preview Content\"";
 				DEVELOPMENT_TEAM = 8ZVSPZYSVF;
 				ENABLE_PREVIEWS = YES;
@@ -358,7 +358,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1.2;
+				CURRENT_PROJECT_VERSION = 1.3;
 				DEVELOPMENT_ASSET_PATHS = "\"Deepsi/Preview Content\"";
 				DEVELOPMENT_TEAM = 8ZVSPZYSVF;
 				ENABLE_PREVIEWS = YES;
