@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0D455C5F2C37233900DB0272 /* FloatUtils.c in Sources */ = {isa = PBXBuildFile; fileRef = 0D455C5E2C37233900DB0272 /* FloatUtils.c */; };
 		BC3067AA2A1AB73900115ABB /* DeepsiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3067A92A1AB73900115ABB /* DeepsiApp.swift */; };
 		BC3067AC2A1AB73900115ABB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3067AB2A1AB73900115ABB /* ContentView.swift */; };
 		BC3067AE2A1AB73900115ABB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BC3067AD2A1AB73900115ABB /* Assets.xcassets */; };
@@ -23,6 +24,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0D455C5C2C37233900DB0272 /* Deepsi-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Deepsi-Bridging-Header.h"; sourceTree = "<group>"; };
+		0D455C5D2C37233900DB0272 /* FloatUtils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FloatUtils.h; sourceTree = "<group>"; };
+		0D455C5E2C37233900DB0272 /* FloatUtils.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = FloatUtils.c; sourceTree = "<group>"; };
 		BC3067A62A1AB73900115ABB /* Deepsi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Deepsi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BC3067A92A1AB73900115ABB /* DeepsiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepsiApp.swift; sourceTree = "<group>"; };
 		BC3067AB2A1AB73900115ABB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -78,6 +82,9 @@
 				BC3067AD2A1AB73900115ABB /* Assets.xcassets */,
 				BC3067AF2A1AB73900115ABB /* Preview Content */,
 				BC3067B72A1AC12500115ABB /* DepthView.swift */,
+				0D455C5D2C37233900DB0272 /* FloatUtils.h */,
+				0D455C5E2C37233900DB0272 /* FloatUtils.c */,
+				0D455C5C2C37233900DB0272 /* Deepsi-Bridging-Header.h */,
 			);
 			path = Deepsi;
 			sourceTree = "<group>";
@@ -144,6 +151,7 @@
 				TargetAttributes = {
 					BC3067A52A1AB73900115ABB = {
 						CreatedOnToolsVersion = 14.3;
+						LastSwiftMigration = 1540;
 					};
 				};
 			};
@@ -182,6 +190,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0D455C5F2C37233900DB0272 /* FloatUtils.c in Sources */,
 				BC3067C42A1B3EAE00115ABB /* VideoWriter.swift in Sources */,
 				BC3067C02A1B3E2500115ABB /* UIImage+Ext.swift in Sources */,
 				BC3067BE2A1B3DD700115ABB /* PhotoManager.swift in Sources */,
@@ -319,13 +328,16 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1.3;
+				CURRENT_PROJECT_VERSION = 1.0.0;
 				DEVELOPMENT_ASSET_PATHS = "\"Deepsi/Preview Content\"";
 				DEVELOPMENT_TEAM = 8ZVSPZYSVF;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Deepsi/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Deepsi;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Deepsi needs access to your camera to display a live feed of your environment from your devices lidar sensors";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Deepsi can use your microphone to add audio to the videos captured using your devices Lidar Sensors";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Deepsi needs access to your photos library to save videos and images captured using the Depth Sensors on your device.";
@@ -339,13 +351,15 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Deepsi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Deepsi/Deepsi-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -357,13 +371,16 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1.3;
+				CURRENT_PROJECT_VERSION = 1.0.0;
 				DEVELOPMENT_ASSET_PATHS = "\"Deepsi/Preview Content\"";
 				DEVELOPMENT_TEAM = 8ZVSPZYSVF;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Deepsi/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Deepsi;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Deepsi needs access to your camera to display a live feed of your environment from your devices lidar sensors";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Deepsi can use your microphone to add audio to the videos captured using your devices Lidar Sensors";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Deepsi needs access to your photos library to save videos and images captured using the Depth Sensors on your device.";
@@ -377,13 +394,14 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Deepsi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Deepsi/Deepsi-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
