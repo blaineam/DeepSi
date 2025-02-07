@@ -25,7 +25,7 @@ extension UIImage {
         guard let context = UIGraphicsGetCurrentContext() else { return nil }       // If the size is zero, the context will be nil.
         let colors = colorsArr as CFArray
        let space = CGColorSpaceCreateDeviceRGB()
-       let gradient = CGGradient(colorsSpace: space, colors: colors, locations: nil)
+        let gradient = CGGradient(colorsSpace: space, colors: colors, locations: nil)
 
 
         context.drawLinearGradient(gradient!, start: CGPoint.zero, end: CGPoint(x: size.width, y: 0), options: .drawsAfterEndLocation)
