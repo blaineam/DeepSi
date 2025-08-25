@@ -324,6 +324,7 @@ struct AssetDetailView: View {
     @State private var isLoadingVideo = false
     @State private var shareItems: [Any] = []
     @State private var showShareSheet = false
+    @State private var isPreparingShare = false
     
     private let imageManager = PHImageManager.default()
     
@@ -359,9 +360,15 @@ struct AssetDetailView: View {
             .navigationBarItems(trailing: Button(action: {
                 shareAsset()
             }) {
-                Image(systemName: "square.and.arrow.up")
-                    .font(.title2)
-            })
+                if isPreparingShare {
+                    ProgressView()
+                        .scaleEffect(0.8)
+                } else {
+                    Image(systemName: "square.and.arrow.up")
+                        .font(.title2)
+                }
+            }
+            .disabled(!isMediaReadyForSharing() || isPreparingShare))
         }
         .sheet(isPresented: $showShareSheet) {
             ShareSheet(activityItems: shareItems)
@@ -404,42 +411,54 @@ struct AssetDetailView: View {
         }
     }
     
-    private func shareAsset() {
+    private func isMediaReadyForSharing() -> Bool {
         if asset.mediaType == .image {
-            // If image is already loaded, share it directly
-            if let loadedImage = image {
-                shareItems = [loadedImage]
-                showShareSheet = true
-            } else {
-                // Load image for sharing if not already loaded
-                let options = PHImageRequestOptions()
-                options.deliveryMode = .highQualityFormat
-                options.isNetworkAccessAllowed = true
-                
-                imageManager.requestImage(for: asset, targetSize: PHImageManagerMaximumSize, contentMode: .aspectFit, options: options) { result, _ in
-                    if let image = result {
-                        DispatchQueue.main.async {
-                            self.shareItems = [image]
-                            self.showShareSheet = true
-                        }
-                    }
-                }
-            }
+            return image != nil
         } else if asset.mediaType == .video {
-            // If video URL is already loaded, share it directly
+            return videoURL != nil || (!isLoadingVideo && videoURL == nil)
+        }
+        return false
+    }
+    
+    private func shareAsset() {
+        guard isMediaReadyForSharing() else {
+            print("Media not ready for sharing")
+            return
+        }
+        
+        isPreparingShare = true
+        
+        if asset.mediaType == .image {
+            guard let loadedImage = image else {
+                print("Image not loaded")
+                isPreparingShare = false
+                return
+            }
+            print("Sharing image")
+            shareItems = [loadedImage]
+            isPreparingShare = false
+            showShareSheet = true
+        } else if asset.mediaType == .video {
             if let loadedVideoURL = videoURL {
+                print("Sharing video URL")
                 shareItems = [loadedVideoURL]
+                isPreparingShare = false
                 showShareSheet = true
             } else {
-                // Load video URL for sharing if not already loaded
+                // For videos that haven't been loaded yet, load and share
+                print("Loading video for sharing")
                 let options = PHVideoRequestOptions()
                 options.isNetworkAccessAllowed = true
                 
                 imageManager.requestAVAsset(forVideo: asset, options: options) { avAsset, _, _ in
-                    if let urlAsset = avAsset as? AVURLAsset {
-                        DispatchQueue.main.async {
+                    DispatchQueue.main.async {
+                        if let urlAsset = avAsset as? AVURLAsset {
+                            self.videoURL = urlAsset.url
                             self.shareItems = [urlAsset.url]
+                            self.isPreparingShare = false
                             self.showShareSheet = true
+                        } else {
+                            self.isPreparingShare = false
                         }
                     }
                 }
