@@ -167,6 +167,8 @@ struct GalleryView: View {
     @State private var assets: [PHAsset] = []
     @State private var selectedAsset: PHAsset?
     @State private var isLoading = true
+    @State private var shareItems: [Any] = []
+    @State private var showShareSheet = false
     @Binding var isPresented: Bool
     
     private let imageManager = PHImageManager.default()
@@ -192,14 +194,16 @@ struct GalleryView: View {
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 2) {
-                        ForEach(assets, id: \.localIdentifier) { asset in
-                            GalleryItemView(asset: asset) {
-                                selectedAsset = asset
+                    ScrollView {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 8) {
+                            ForEach(assets, id: \.localIdentifier) { asset in
+                                GalleryItemView(asset: asset, 
+                                              onTap: { selectedAsset = asset },
+                                              onShare: { shareAsset(asset) })
                             }
                         }
+                        .padding()
                     }
-                    .padding()
                 }
             }
             .navigationTitle("DeepSi Gallery")
@@ -213,6 +217,9 @@ struct GalleryView: View {
             set: { _ in selectedAsset = nil }
         )) { identifiableAsset in
             AssetDetailView(asset: identifiableAsset.asset)
+        }
+        .sheet(isPresented: $showShareSheet) {
+            ShareSheet(activityItems: shareItems)
         }
         .onAppear {
             loadPhotos()
@@ -254,47 +261,97 @@ struct GalleryView: View {
             }
         }
     }
+    
+    private func shareAsset(_ asset: PHAsset) {
+        if asset.mediaType == .image {
+            let options = PHImageRequestOptions()
+            options.deliveryMode = .highQualityFormat
+            options.isNetworkAccessAllowed = true
+            
+            imageManager.requestImage(for: asset, targetSize: PHImageManagerMaximumSize, contentMode: .aspectFit, options: options) { result, _ in
+                if let image = result {
+                    DispatchQueue.main.async {
+                        self.shareItems = [image]
+                        self.showShareSheet = true
+                    }
+                }
+            }
+        } else if asset.mediaType == .video {
+            let options = PHVideoRequestOptions()
+            options.isNetworkAccessAllowed = true
+            
+            imageManager.requestAVAsset(forVideo: asset, options: options) { avAsset, _, _ in
+                if let urlAsset = avAsset as? AVURLAsset {
+                    DispatchQueue.main.async {
+                        self.shareItems = [urlAsset.url]
+                        self.showShareSheet = true
+                    }
+                }
+            }
+        }
+    }
 }
 
 struct GalleryItemView: View {
     let asset: PHAsset
     let onTap: () -> Void
+    let onShare: () -> Void
     @State private var image: UIImage?
     
     private let imageManager = PHImageManager.default()
     
     var body: some View {
-        Group {
-            if let image = image {
-                Image(uiImage: image)
-                    .resizable()
-                    .aspectRatio(contentMode: .fill)
-                    .frame(width: 120, height: 120)
-                    .clipped()
-                    .cornerRadius(8)
-                    .overlay(
-                        asset.mediaType == .video ? 
-                        VStack {
-                            Spacer()
-                            HStack {
-                                Image(systemName: "play.circle.fill")
-                                    .foregroundColor(.white)
+        ZStack {
+            Group {
+                if let image = image {
+                    Image(uiImage: image)
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                        .frame(width: 120, height: 120)
+                        .clipped()
+                        .cornerRadius(8)
+                        .overlay(
+                            asset.mediaType == .video ? 
+                            VStack {
                                 Spacer()
-                            }
-                            .padding(8)
-                        } : nil
-                    )
-            } else {
-                RoundedRectangle(cornerRadius: 8)
-                    .fill(Color.gray.opacity(0.3))
-                    .frame(width: 120, height: 120)
-                    .overlay(
-                        ProgressView()
-                    )
+                                HStack {
+                                    Image(systemName: "play.circle.fill")
+                                        .foregroundColor(.white)
+                                        .font(.title2)
+                                    Spacer()
+                                }
+                                .padding(8)
+                            } : nil
+                        )
+                } else {
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(Color.gray.opacity(0.3))
+                        .frame(width: 120, height: 120)
+                        .overlay(
+                            ProgressView()
+                        )
+                }
             }
-        }
-        .onTapGesture {
-            onTap()
+            .onTapGesture {
+                onTap()
+            }
+            
+            // Share button overlay
+            VStack {
+                HStack {
+                    Spacer()
+                    Button(action: onShare) {
+                        Image(systemName: "square.and.arrow.up")
+                            .foregroundColor(.white)
+                            .font(.system(size: 16, weight: .medium))
+                            .padding(6)
+                            .background(Color.black.opacity(0.6))
+                            .clipShape(Circle())
+                    }
+                    .padding(4)
+                }
+                Spacer()
+            }
         }
         .onAppear {
             loadImage()
@@ -403,4 +460,15 @@ struct VideoPlayerView: UIViewControllerRepresentable {
 struct IdentifiableAsset: Identifiable {
     let id = UUID()
     let asset: PHAsset
+}
+
+struct ShareSheet: UIViewControllerRepresentable {
+    let activityItems: [Any]
+    
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        let controller = UIActivityViewController(activityItems: activityItems, applicationActivities: nil)
+        return controller
+    }
+    
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
