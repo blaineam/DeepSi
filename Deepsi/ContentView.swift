@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import Photos
+import AVKit
 
 struct ContentView: View {
     enum SwipeHVDirection: String {
@@ -30,6 +32,7 @@ struct ContentView: View {
     
     @State private var recording: Bool = false
     @State private var cameraIcon: String = "record.circle"
+    @State private var showGallery: Bool = false
     @ViewBuilder
     var body: some View {
         ZStack() {
@@ -52,7 +55,7 @@ struct ContentView: View {
                         HStack {
                             Spacer()
                             Button(action: {
-                                UIApplication.shared.open(URL(string:"photos-redirect://")!)
+                                showGallery = true
                             }) {
                                 Image(systemName: "photo.circle").resizable().frame(width: 50, height: 50)
                             }
@@ -98,7 +101,7 @@ struct ContentView: View {
                                 self.ShutterButton
                                 Spacer()
                                 Button(action: {
-                                    UIApplication.shared.open(URL(string:"photos-redirect://")!)
+                                    showGallery = true
                                 }) {
                                     Image(systemName: "photo.circle").resizable().frame(width: 50, height: 50)
                                 }
@@ -109,7 +112,7 @@ struct ContentView: View {
                             VStack {
                                 Spacer()
                                 Button(action: {
-                                    UIApplication.shared.open(URL(string:"photos-redirect://")!)
+                                    showGallery = true
                                 }) {
                                     Image(systemName: "photo.circle").resizable().frame(width: 50, height: 50)
                                 }
@@ -128,7 +131,11 @@ struct ContentView: View {
                     }
                 }
             }
-        }.tint(.accentColor)
+        }
+        .tint(.accentColor)
+        .sheet(isPresented: $showGallery) {
+            GalleryView(isPresented: $showGallery)
+        }
     }
     var ShutterButton: some View {
         return Button(action: {}) {
@@ -154,4 +161,246 @@ struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
         ContentView()
     }
+}
+
+struct GalleryView: View {
+    @State private var assets: [PHAsset] = []
+    @State private var selectedAsset: PHAsset?
+    @State private var isLoading = true
+    @Binding var isPresented: Bool
+    
+    private let imageManager = PHImageManager.default()
+    private let albumName = "DeepSi"
+    
+    var body: some View {
+        NavigationView {
+            Group {
+                if isLoading {
+                    ProgressView("Loading photos...")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if assets.isEmpty {
+                    VStack {
+                        Image(systemName: "photo")
+                            .font(.system(size: 60))
+                            .foregroundColor(.gray)
+                        Text("No photos in DeepSi album")
+                            .font(.title2)
+                            .foregroundColor(.gray)
+                        Text("Capture some depth photos to see them here")
+                            .font(.caption)
+                            .foregroundColor(.gray)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 2) {
+                        ForEach(assets, id: \.localIdentifier) { asset in
+                            GalleryItemView(asset: asset) {
+                                selectedAsset = asset
+                            }
+                        }
+                    }
+                    .padding()
+                }
+            }
+            .navigationTitle("DeepSi Gallery")
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarItems(trailing: Button("Done") {
+                isPresented = false
+            })
+        }
+        .sheet(item: Binding<IdentifiableAsset?>(
+            get: { selectedAsset.map(IdentifiableAsset.init) },
+            set: { _ in selectedAsset = nil }
+        )) { identifiableAsset in
+            AssetDetailView(asset: identifiableAsset.asset)
+        }
+        .onAppear {
+            loadPhotos()
+        }
+    }
+    
+    private func loadPhotos() {
+        PHPhotoLibrary.requestAuthorization(for: .readWrite) { status in
+            guard status == .authorized else {
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                }
+                return
+            }
+            
+            let options = PHFetchOptions()
+            options.predicate = NSPredicate(format: "title = %@", albumName)
+            let albums = PHAssetCollection.fetchAssetCollections(with: .album, subtype: .any, options: options)
+            
+            guard let album = albums.firstObject else {
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                }
+                return
+            }
+            
+            let assetOptions = PHFetchOptions()
+            assetOptions.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
+            let fetchResult = PHAsset.fetchAssets(in: album, options: assetOptions)
+            
+            var loadedAssets: [PHAsset] = []
+            fetchResult.enumerateObjects { asset, _, _ in
+                loadedAssets.append(asset)
+            }
+            
+            DispatchQueue.main.async {
+                self.assets = loadedAssets
+                self.isLoading = false
+            }
+        }
+    }
+}
+
+struct GalleryItemView: View {
+    let asset: PHAsset
+    let onTap: () -> Void
+    @State private var image: UIImage?
+    
+    private let imageManager = PHImageManager.default()
+    
+    var body: some View {
+        Group {
+            if let image = image {
+                Image(uiImage: image)
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .frame(width: 120, height: 120)
+                    .clipped()
+                    .cornerRadius(8)
+                    .overlay(
+                        asset.mediaType == .video ? 
+                        VStack {
+                            Spacer()
+                            HStack {
+                                Image(systemName: "play.circle.fill")
+                                    .foregroundColor(.white)
+                                Spacer()
+                            }
+                            .padding(8)
+                        } : nil
+                    )
+            } else {
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(Color.gray.opacity(0.3))
+                    .frame(width: 120, height: 120)
+                    .overlay(
+                        ProgressView()
+                    )
+            }
+        }
+        .onTapGesture {
+            onTap()
+        }
+        .onAppear {
+            loadImage()
+        }
+    }
+    
+    private func loadImage() {
+        let options = PHImageRequestOptions()
+        options.deliveryMode = .opportunistic
+        options.isNetworkAccessAllowed = true
+        
+        imageManager.requestImage(for: asset, targetSize: CGSize(width: 200, height: 200), contentMode: .aspectFit, options: options) { result, _ in
+            DispatchQueue.main.async {
+                self.image = result
+            }
+        }
+    }
+}
+
+struct AssetDetailView: View {
+    let asset: PHAsset
+    @State private var image: UIImage?
+    @State private var videoURL: URL?
+    @State private var isLoadingVideo = false
+    
+    private let imageManager = PHImageManager.default()
+    
+    var body: some View {
+        VStack {
+            if asset.mediaType == .image {
+                if let image = image {
+                    Image(uiImage: image)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    ProgressView("Loading image...")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            } else if asset.mediaType == .video {
+                if let videoURL = videoURL {
+                    VideoPlayerView(url: videoURL)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if isLoadingVideo {
+                    ProgressView("Loading video...")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    Button("Load Video") {
+                        loadVideo()
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            }
+        }
+        .onAppear {
+            if asset.mediaType == .image {
+                loadFullImage()
+            }
+        }
+    }
+    
+    private func loadFullImage() {
+        let options = PHImageRequestOptions()
+        options.deliveryMode = .highQualityFormat
+        options.isNetworkAccessAllowed = true
+        
+        imageManager.requestImage(for: asset, targetSize: PHImageManagerMaximumSize, contentMode: .aspectFit, options: options) { result, _ in
+            DispatchQueue.main.async {
+                self.image = result
+            }
+        }
+    }
+    
+    private func loadVideo() {
+        isLoadingVideo = true
+        let options = PHVideoRequestOptions()
+        options.isNetworkAccessAllowed = true
+        
+        imageManager.requestAVAsset(forVideo: asset, options: options) { avAsset, _, _ in
+            if let urlAsset = avAsset as? AVURLAsset {
+                DispatchQueue.main.async {
+                    self.videoURL = urlAsset.url
+                    self.isLoadingVideo = false
+                }
+            } else {
+                DispatchQueue.main.async {
+                    self.isLoadingVideo = false
+                }
+            }
+        }
+    }
+}
+
+struct VideoPlayerView: UIViewControllerRepresentable {
+    let url: URL
+    
+    func makeUIViewController(context: Context) -> AVPlayerViewController {
+        let controller = AVPlayerViewController()
+        controller.player = AVPlayer(url: url)
+        return controller
+    }
+    
+    func updateUIViewController(_ uiViewController: AVPlayerViewController, context: Context) {}
+}
+
+struct IdentifiableAsset: Identifiable {
+    let id = UUID()
+    let asset: PHAsset
 }
