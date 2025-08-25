@@ -406,27 +406,41 @@ struct AssetDetailView: View {
     
     private func shareAsset() {
         if asset.mediaType == .image {
-            let options = PHImageRequestOptions()
-            options.deliveryMode = .highQualityFormat
-            options.isNetworkAccessAllowed = true
-            
-            imageManager.requestImage(for: asset, targetSize: PHImageManagerMaximumSize, contentMode: .aspectFit, options: options) { result, _ in
-                if let image = result {
-                    DispatchQueue.main.async {
-                        self.shareItems = [image]
-                        self.showShareSheet = true
+            // If image is already loaded, share it directly
+            if let loadedImage = image {
+                shareItems = [loadedImage]
+                showShareSheet = true
+            } else {
+                // Load image for sharing if not already loaded
+                let options = PHImageRequestOptions()
+                options.deliveryMode = .highQualityFormat
+                options.isNetworkAccessAllowed = true
+                
+                imageManager.requestImage(for: asset, targetSize: PHImageManagerMaximumSize, contentMode: .aspectFit, options: options) { result, _ in
+                    if let image = result {
+                        DispatchQueue.main.async {
+                            self.shareItems = [image]
+                            self.showShareSheet = true
+                        }
                     }
                 }
             }
         } else if asset.mediaType == .video {
-            let options = PHVideoRequestOptions()
-            options.isNetworkAccessAllowed = true
-            
-            imageManager.requestAVAsset(forVideo: asset, options: options) { avAsset, _, _ in
-                if let urlAsset = avAsset as? AVURLAsset {
-                    DispatchQueue.main.async {
-                        self.shareItems = [urlAsset.url]
-                        self.showShareSheet = true
+            // If video URL is already loaded, share it directly
+            if let loadedVideoURL = videoURL {
+                shareItems = [loadedVideoURL]
+                showShareSheet = true
+            } else {
+                // Load video URL for sharing if not already loaded
+                let options = PHVideoRequestOptions()
+                options.isNetworkAccessAllowed = true
+                
+                imageManager.requestAVAsset(forVideo: asset, options: options) { avAsset, _, _ in
+                    if let urlAsset = avAsset as? AVURLAsset {
+                        DispatchQueue.main.async {
+                            self.shareItems = [urlAsset.url]
+                            self.showShareSheet = true
+                        }
                     }
                 }
             }
