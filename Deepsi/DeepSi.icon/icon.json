@@ -1,0 +1,71 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "srgb:0.20000,0.36471,0.66667,1.00000",
+      "display-p3:0.41199,0.52125,0.77782,1.00000"
+    ]
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "fill" : {
+            "automatic-gradient" : "srgb:0.44314,0.76471,0.82745,1.00000"
+          },
+          "image-name" : "DeepSi Logo - octipus.png",
+          "name" : "DeepSi Logo - octipus",
+          "position" : {
+            "scale" : 0.55,
+            "translation-in-points" : [
+              -12,
+              -28
+            ]
+          }
+        },
+        {
+          "blend-mode" : "normal",
+          "fill" : {
+            "linear-gradient" : [
+              "display-p3:0.41199,0.52125,0.77782,1.00000",
+              "srgb:0.20000,0.36471,0.66667,1.00000"
+            ]
+          },
+          "hidden" : false,
+          "image-name" : "DeepSi Logo bubble.png",
+          "name" : "DeepSi Logo bubble",
+          "opacity-specializations" : [
+            {
+              "appearance" : "dark",
+              "value" : 0.21
+            },
+            {
+              "appearance" : "tinted",
+              "value" : 0.21
+            }
+          ],
+          "position" : {
+            "scale" : 0.55,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

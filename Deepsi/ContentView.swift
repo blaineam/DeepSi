@@ -57,12 +57,12 @@ struct ContentView: View {
                             Button(action: {
                                 showGallery = true
                             }) {
-                                Image(systemName: "photo.circle").resizable().frame(width: 50, height: 50)
-                            }
+                                Image(systemName: "photo").resizable().padding(15)
+                            }.frame(width: 50, height: 50).glassEffect(.regular, in: .circle)
                             Spacer()
                             Button(action: {}) {
-                                Image(systemName: self.cameraIcon).resizable().frame(width: 70, height: 70)
-                            }
+                                Image(systemName: self.cameraIcon).resizable().padding(15)
+                            }.frame(width: 70, height: 70).glassEffect(.regular, in: .circle)
                             .simultaneousGesture(TapGesture().onEnded({ _ in
                                 if recording {
                                     self.recording = false
@@ -73,15 +73,15 @@ struct ContentView: View {
                                 }
                             })).simultaneousGesture(LongPressGesture(minimumDuration: 0.1).onEnded({ _ in
                                 self.recording = true
-                                self.cameraIcon = "stop.circle"
+                                self.cameraIcon = "stop"
                                 NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.startRecording"), object: nil)
                             }))
                             Spacer()
                             Button(action: {
                                   NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.toggleCamera"), object: nil)
                             }) {
-                                Image(systemName: "arrow.triangle.2.circlepath.camera").resizable().frame(width: 50, height: 40)
-                            }
+                                Image(systemName: "arrow.triangle.2.circlepath.camera").resizable().padding(15)
+                            }.frame(width: 50, height: 50).glassEffect(.regular, in: .circle)
                             Spacer()
                         }
                     }
@@ -95,16 +95,16 @@ struct ContentView: View {
                                 Button(action: {
                                       NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.toggleCamera"), object: nil)
                                 }) {
-                                    Image(systemName: "arrow.triangle.2.circlepath.camera").resizable().frame(width: 50, height: 40)
-                                }
+                                    Image(systemName: "arrow.triangle.2.circlepath.camera").resizable().padding(15)
+                                }.frame(width: 50, height: 50).glassEffect(.regular, in: .circle)
                                 Spacer()
                                 self.ShutterButton
                                 Spacer()
                                 Button(action: {
                                     showGallery = true
                                 }) {
-                                    Image(systemName: "photo.circle").resizable().frame(width: 50, height: 50)
-                                }
+                                    Image(systemName: "photo").resizable().padding(15)
+                                }.frame(width: 50, height: 50).glassEffect(.regular, in: .circle)
                                 Spacer()
                             }
                         }
@@ -114,16 +114,16 @@ struct ContentView: View {
                                 Button(action: {
                                     showGallery = true
                                 }) {
-                                    Image(systemName: "photo.circle").resizable().frame(width: 50, height: 50)
-                                }
+                                    Image(systemName: "photo.circle").resizable().padding(15)
+                                }.frame(width: 50, height: 50).glassEffect(.regular, in: .circle)
                                 Spacer()
                                 self.ShutterButton
                                 Spacer()
                                 Button(action: {
                                       NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.toggleCamera"), object: nil)
                                 }) {
-                                    Image(systemName: "arrow.triangle.2.circlepath.camera").resizable().frame(width: 50, height: 40)
-                                }
+                                    Image(systemName: "arrow.triangle.2.circlepath.camera").resizable().padding(15)
+                                }.frame(width: 50, height: 50).glassEffect(.regular, in: .circle)
                                 Spacer()
                             }
                             Spacer()
@@ -139,8 +139,8 @@ struct ContentView: View {
     }
     var ShutterButton: some View {
         return Button(action: {}) {
-                Image(systemName: self.cameraIcon).resizable().frame(width: 70, height: 70)
-            }
+            Image(systemName: self.cameraIcon).resizable().padding(15)
+        }.frame(width: 70, height: 70).glassEffect(.regular, in: .circle)
             .simultaneousGesture(TapGesture().onEnded({ _ in
                 if recording {
                     self.recording = false
