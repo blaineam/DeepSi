@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0D455C5F2C37233900DB0272 /* FloatUtils.c in Sources */ = {isa = PBXBuildFile; fileRef = 0D455C5E2C37233900DB0272 /* FloatUtils.c */; };
+		0DC5CD622E79241000CBEE89 /* DeepSi.icon in Resources */ = {isa = PBXBuildFile; fileRef = 0DC5CD612E79241000CBEE89 /* DeepSi.icon */; };
 		BC3067AA2A1AB73900115ABB /* DeepsiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3067A92A1AB73900115ABB /* DeepsiApp.swift */; };
 		BC3067AC2A1AB73900115ABB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3067AB2A1AB73900115ABB /* ContentView.swift */; };
 		BC3067AE2A1AB73900115ABB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BC3067AD2A1AB73900115ABB /* Assets.xcassets */; };
@@ -27,6 +28,7 @@
 		0D455C5C2C37233900DB0272 /* Deepsi-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Deepsi-Bridging-Header.h"; sourceTree = "<group>"; };
 		0D455C5D2C37233900DB0272 /* FloatUtils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FloatUtils.h; sourceTree = "<group>"; };
 		0D455C5E2C37233900DB0272 /* FloatUtils.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = FloatUtils.c; sourceTree = "<group>"; };
+		0DC5CD612E79241000CBEE89 /* DeepSi.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = DeepSi.icon; sourceTree = "<group>"; };
 		BC3067A62A1AB73900115ABB /* Deepsi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Deepsi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BC3067A92A1AB73900115ABB /* DeepsiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepsiApp.swift; sourceTree = "<group>"; };
 		BC3067AB2A1AB73900115ABB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -79,6 +81,7 @@
 				BC3067C12A1B3E5700115ABB /* Extensions */,
 				BC3067A92A1AB73900115ABB /* DeepsiApp.swift */,
 				BC3067AB2A1AB73900115ABB /* ContentView.swift */,
+				0DC5CD612E79241000CBEE89 /* DeepSi.icon */,
 				BC3067AD2A1AB73900115ABB /* Assets.xcassets */,
 				BC3067AF2A1AB73900115ABB /* Preview Content */,
 				BC3067B72A1AC12500115ABB /* DepthView.swift */,
@@ -178,6 +181,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0DC5CD622E79241000CBEE89 /* DeepSi.icon in Resources */,
 				BC3067B12A1AB73900115ABB /* Preview Assets.xcassets in Resources */,
 				BC3067AE2A1AB73900115ABB /* Assets.xcassets in Resources */,
 			);
@@ -325,7 +329,7 @@
 		BC3067B52A1AB73900115ABB /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = DeepSi;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;
@@ -346,12 +350,12 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.4;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Deepsi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -368,7 +372,7 @@
 		BC3067B62A1AB73900115ABB /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = DeepSi;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;
@@ -389,12 +393,12 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.4;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Deepsi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
