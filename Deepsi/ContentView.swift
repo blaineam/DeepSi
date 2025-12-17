@@ -345,14 +345,9 @@ struct AssetDetailView: View {
                     if let videoURL = videoURL {
                         VideoPlayerView(url: videoURL)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    } else if isLoadingVideo {
+                    } else {
                         ProgressView("Loading video...")
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    } else {
-                        Button("Load Video") {
-                            loadVideo()
-                        }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
                 }
             }
@@ -376,6 +371,8 @@ struct AssetDetailView: View {
         .onAppear {
             if asset.mediaType == .image {
                 loadFullImage()
+            } else if asset.mediaType == .video {
+                loadVideo()
             }
         }
     }
