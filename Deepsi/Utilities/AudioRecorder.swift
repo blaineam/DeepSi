@@ -23,7 +23,7 @@ class AudioRecorder: NSObject, AVAudioRecorderDelegate {
         do {
             try recordingSession.setCategory(.playAndRecord, mode: .default)
             try recordingSession.setActive(true)
-            recordingSession.requestRecordPermission() { [unowned self] allowed in
+            AVAudioApplication.requestRecordPermission { [unowned self] allowed in
                 DispatchQueue.main.async {
                     if allowed {
                         self.record()

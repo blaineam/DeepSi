@@ -33,6 +33,14 @@ struct ContentView: View {
     @State private var recording: Bool = false
     @State private var cameraIcon: String = "record.circle"
     @State private var showGallery: Bool = false
+
+    private var currentOrientation: UIInterfaceOrientation? {
+        guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene else {
+            return nil
+        }
+        return windowScene.effectiveGeometry.interfaceOrientation
+    }
+
     @ViewBuilder
     var body: some View {
         ZStack() {
@@ -87,7 +95,7 @@ struct ContentView: View {
                     }
                 } else {
                     HStack {
-                        if UIApplication.shared.mainWindow?.windowScene?.interfaceOrientation  == UIInterfaceOrientation.landscapeRight {
+                        if currentOrientation == UIInterfaceOrientation.landscapeRight {
                             Spacer()
                             
                             VStack {
@@ -108,7 +116,7 @@ struct ContentView: View {
                                 Spacer()
                             }
                         }
-                        if UIApplication.shared.mainWindow?.windowScene?.interfaceOrientation  == UIInterfaceOrientation.landscapeLeft {
+                        if currentOrientation == UIInterfaceOrientation.landscapeLeft {
                             VStack {
                                 Spacer()
                                 Button(action: {

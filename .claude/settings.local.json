@@ -4,7 +4,8 @@
       "Bash(xcodebuild:*)",
       "Bash(open:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(tee:*)"
     ],
     "deny": [],
     "ask": []
