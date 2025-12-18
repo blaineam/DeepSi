@@ -75,8 +75,6 @@ extension CVPixelBuffer {
                                       CVPixelBufferLockFlags(rawValue: 0))
          let width = CVPixelBufferGetWidth(self)
          let height = CVPixelBufferGetHeight(self)
-         let rate = CVPixelBufferGetBytesPerRow(self)
-         let pixelSize = rate/width
          let count = width * height
          
          if count == 0 {

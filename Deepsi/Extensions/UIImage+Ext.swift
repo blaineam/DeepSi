@@ -20,7 +20,7 @@ extension UIImage {
     }
 
     convenience init?(size: CGSize, colorsArr: [CGColor?]) {
-        UIGraphicsBeginImageContextWithOptions(size, false, UIScreen.main.scale)
+        UIGraphicsBeginImageContextWithOptions(size, false, 0)
 
         guard let context = UIGraphicsGetCurrentContext() else { return nil }       // If the size is zero, the context will be nil.
         let colors = colorsArr as CFArray

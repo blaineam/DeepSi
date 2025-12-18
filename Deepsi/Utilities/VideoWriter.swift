@@ -46,7 +46,7 @@ class VideoWriter {
         do {
             self.assetWriter = try AVAssetWriter(outputURL: videoURL, fileType: AVFileType.mp4)
             if let audioUrl = self.audioUrl {
-                let audioAsset = AVAsset(url: audioUrl)
+                let audioAsset = AVURLAsset(url: audioUrl)
                 do {
                     self.assetReader = try AVAssetReader(asset: audioAsset)
                 } catch {

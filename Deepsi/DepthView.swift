@@ -43,7 +43,7 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
     var photoManager: PhotoManager = PhotoManager(albumName: "DeepSi")
     
     var orientation: UIInterfaceOrientation {
-        guard let orientation = UIApplication.shared.mainWindow?.windowScene?.interfaceOrientation else {
+        guard let orientation = self.view.window?.windowScene?.effectiveGeometry.interfaceOrientation else {
             fatalError()
         }
         return orientation
