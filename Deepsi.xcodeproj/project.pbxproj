@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		205E2AEEC38F4FB58B817304 /* AppStoreRatingManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 333C77FB2260469A8BABC74D /* AppStoreRatingManager.swift */; };
 		0D455C5F2C37233900DB0272 /* FloatUtils.c in Sources */ = {isa = PBXBuildFile; fileRef = 0D455C5E2C37233900DB0272 /* FloatUtils.c */; };
 		0DC5CD622E79241000CBEE89 /* DeepSi.icon in Resources */ = {isa = PBXBuildFile; fileRef = 0DC5CD612E79241000CBEE89 /* DeepSi.icon */; };
 		BC3067AA2A1AB73900115ABB /* DeepsiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3067A92A1AB73900115ABB /* DeepsiApp.swift */; };
@@ -25,6 +26,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		333C77FB2260469A8BABC74D /* AppStoreRatingManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreRatingManager.swift; sourceTree = "<group>"; };
 		0D455C5C2C37233900DB0272 /* Deepsi-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Deepsi-Bridging-Header.h"; sourceTree = "<group>"; };
 		0D455C5D2C37233900DB0272 /* FloatUtils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FloatUtils.h; sourceTree = "<group>"; };
 		0D455C5E2C37233900DB0272 /* FloatUtils.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = FloatUtils.c; sourceTree = "<group>"; };
@@ -76,6 +78,7 @@
 		BC3067A82A1AB73900115ABB /* Deepsi */ = {
 			isa = PBXGroup;
 			children = (
+				333C77FB2260469A8BABC74D /* AppStoreRatingManager.swift */,
 				BC3067C72A1B57B200115ABB /* Info.plist */,
 				BC3067C22A1B3E7700115ABB /* Utilities */,
 				BC3067C12A1B3E5700115ABB /* Extensions */,
@@ -194,6 +197,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				205E2AEEC38F4FB58B817304 /* AppStoreRatingManager.swift in Sources */,
 				0D455C5F2C37233900DB0272 /* FloatUtils.c in Sources */,
 				BC3067C42A1B3EAE00115ABB /* VideoWriter.swift in Sources */,
 				BC3067C02A1B3E2500115ABB /* UIImage+Ext.swift in Sources */,
