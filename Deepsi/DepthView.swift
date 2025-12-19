@@ -196,6 +196,10 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
                             print(error.debugDescription)
                         }
                         if saved {
+                            // Track successful depth video capture for app store rating
+                            AppStoreRatingManager.shared.incrementSignificantActionCount()
+                            AppStoreRatingManager.shared.requestReviewIfAppropriate()
+
                             DispatchQueue.main.async {
                                 self.imageView.image = self.imageView.image?.withColor(.white)
                             }
@@ -213,6 +217,10 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         guard let image = self.imageView.image else { return }
         photoManager.save(image) { saved, error in
             if saved {
+                // Track successful depth photo capture for app store rating
+                AppStoreRatingManager.shared.incrementSignificantActionCount()
+                AppStoreRatingManager.shared.requestReviewIfAppropriate()
+
                 DispatchQueue.main.async {
                     self.imageView.image = image.withColor(.white)
                 }
