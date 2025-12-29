@@ -23,7 +23,34 @@
 		BC7A221C2A1D44090006001B /* UIInterfaceOrientation+Ext.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7A221B2A1D44090006001B /* UIInterfaceOrientation+Ext.swift */; };
 		BCE473BF2A1C142D00987E5B /* AudioRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCE473BE2A1C142D00987E5B /* AudioRecorder.swift */; };
 		BCE473C12A1C387E00987E5B /* FileNamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCE473C02A1C387E00987E5B /* FileNamer.swift */; };
+		AABBCC012E7A000000000001 /* FileNamerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC112E7A000000000001 /* FileNamerTests.swift */; };
+		AABBCC022E7A000000000002 /* AppStoreRatingManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC122E7A000000000002 /* AppStoreRatingManagerTests.swift */; };
+		AABBCC032E7A000000000003 /* PhotoManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC132E7A000000000003 /* PhotoManagerTests.swift */; };
+		AABBCC042E7A000000000004 /* AudioRecorderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC142E7A000000000004 /* AudioRecorderTests.swift */; };
+		AABBCC052E7A000000000005 /* VideoWriterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC152E7A000000000005 /* VideoWriterTests.swift */; };
+		AABBCC062E7A000000000006 /* UIImageExtensionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC162E7A000000000006 /* UIImageExtensionTests.swift */; };
+		AABBCC072E7A000000000007 /* UIInterfaceOrientationExtensionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC172E7A000000000007 /* UIInterfaceOrientationExtensionTests.swift */; };
+		AABBCC082E7A000000000008 /* ContentViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC182E7A000000000008 /* ContentViewUITests.swift */; };
+		AABBCC092E7A000000000009 /* GalleryViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC192E7A000000000009 /* GalleryViewUITests.swift */; };
+		AABBCC0A2E7A00000000000A /* AssetDetailViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC1A2E7A00000000000A /* AssetDetailViewUITests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AABBCC302E7A000000000030 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BC30679E2A1AB73900115ABB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BC3067A52A1AB73900115ABB;
+			remoteInfo = Deepsi;
+		};
+		AABBCC312E7A000000000031 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BC30679E2A1AB73900115ABB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BC3067A52A1AB73900115ABB;
+			remoteInfo = Deepsi;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		0D455C5C2C37233900DB0272 /* Deepsi-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Deepsi-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -32,6 +59,18 @@
 		0DC5CD612E79241000CBEE89 /* DeepSi.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = DeepSi.icon; sourceTree = "<group>"; };
 		333C77FB2260469A8BABC74D /* AppStoreRatingManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreRatingManager.swift; sourceTree = "<group>"; };
 		BC3067A62A1AB73900115ABB /* Deepsi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Deepsi.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AABBCC202E7A000000000020 /* DeepsiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DeepsiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AABBCC212E7A000000000021 /* DeepsiUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DeepsiUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AABBCC112E7A000000000001 /* FileNamerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileNamerTests.swift; sourceTree = "<group>"; };
+		AABBCC122E7A000000000002 /* AppStoreRatingManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreRatingManagerTests.swift; sourceTree = "<group>"; };
+		AABBCC132E7A000000000003 /* PhotoManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoManagerTests.swift; sourceTree = "<group>"; };
+		AABBCC142E7A000000000004 /* AudioRecorderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorderTests.swift; sourceTree = "<group>"; };
+		AABBCC152E7A000000000005 /* VideoWriterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoWriterTests.swift; sourceTree = "<group>"; };
+		AABBCC162E7A000000000006 /* UIImageExtensionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIImageExtensionTests.swift; sourceTree = "<group>"; };
+		AABBCC172E7A000000000007 /* UIInterfaceOrientationExtensionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIInterfaceOrientationExtensionTests.swift; sourceTree = "<group>"; };
+		AABBCC182E7A000000000008 /* ContentViewUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewUITests.swift; sourceTree = "<group>"; };
+		AABBCC192E7A000000000009 /* GalleryViewUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryViewUITests.swift; sourceTree = "<group>"; };
+		AABBCC1A2E7A00000000000A /* AssetDetailViewUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetDetailViewUITests.swift; sourceTree = "<group>"; };
 		BC3067A92A1AB73900115ABB /* DeepsiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepsiApp.swift; sourceTree = "<group>"; };
 		BC3067AB2A1AB73900115ABB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		BC3067AD2A1AB73900115ABB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -56,6 +95,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AABBCC402E7A000000000040 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AABBCC412E7A000000000041 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -63,6 +116,8 @@
 			isa = PBXGroup;
 			children = (
 				BC3067A82A1AB73900115ABB /* Deepsi */,
+				AABBCC502E7A000000000050 /* DeepsiTests */,
+				AABBCC512E7A000000000051 /* DeepsiUITests */,
 				BC3067A72A1AB73900115ABB /* Products */,
 			);
 			sourceTree = "<group>";
@@ -71,8 +126,42 @@
 			isa = PBXGroup;
 			children = (
 				BC3067A62A1AB73900115ABB /* Deepsi.app */,
+				AABBCC202E7A000000000020 /* DeepsiTests.xctest */,
+				AABBCC212E7A000000000021 /* DeepsiUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		AABBCC502E7A000000000050 /* DeepsiTests */ = {
+			isa = PBXGroup;
+			children = (
+				AABBCC522E7A000000000052 /* Extensions */,
+				AABBCC112E7A000000000001 /* FileNamerTests.swift */,
+				AABBCC122E7A000000000002 /* AppStoreRatingManagerTests.swift */,
+				AABBCC132E7A000000000003 /* PhotoManagerTests.swift */,
+				AABBCC142E7A000000000004 /* AudioRecorderTests.swift */,
+				AABBCC152E7A000000000005 /* VideoWriterTests.swift */,
+			);
+			path = DeepsiTests;
+			sourceTree = "<group>";
+		};
+		AABBCC522E7A000000000052 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				AABBCC162E7A000000000006 /* UIImageExtensionTests.swift */,
+				AABBCC172E7A000000000007 /* UIInterfaceOrientationExtensionTests.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		AABBCC512E7A000000000051 /* DeepsiUITests */ = {
+			isa = PBXGroup;
+			children = (
+				AABBCC182E7A000000000008 /* ContentViewUITests.swift */,
+				AABBCC192E7A000000000009 /* GalleryViewUITests.swift */,
+				AABBCC1A2E7A00000000000A /* AssetDetailViewUITests.swift */,
+			);
+			path = DeepsiUITests;
 			sourceTree = "<group>";
 		};
 		BC3067A82A1AB73900115ABB /* Deepsi */ = {
@@ -145,6 +234,42 @@
 			productReference = BC3067A62A1AB73900115ABB /* Deepsi.app */;
 			productType = "com.apple.product-type.application";
 		};
+		AABBCC602E7A000000000060 /* DeepsiTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AABBCC702E7A000000000070 /* Build configuration list for PBXNativeTarget "DeepsiTests" */;
+			buildPhases = (
+				AABBCC612E7A000000000061 /* Sources */,
+				AABBCC402E7A000000000040 /* Frameworks */,
+				AABBCC622E7A000000000062 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AABBCC632E7A000000000063 /* PBXTargetDependency */,
+			);
+			name = DeepsiTests;
+			productName = DeepsiTests;
+			productReference = AABBCC202E7A000000000020 /* DeepsiTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		AABBCC642E7A000000000064 /* DeepsiUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AABBCC712E7A000000000071 /* Build configuration list for PBXNativeTarget "DeepsiUITests" */;
+			buildPhases = (
+				AABBCC652E7A000000000065 /* Sources */,
+				AABBCC412E7A000000000041 /* Frameworks */,
+				AABBCC662E7A000000000066 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AABBCC672E7A000000000067 /* PBXTargetDependency */,
+			);
+			name = DeepsiUITests;
+			productName = DeepsiUITests;
+			productReference = AABBCC212E7A000000000021 /* DeepsiUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -175,11 +300,27 @@
 			projectRoot = "";
 			targets = (
 				BC3067A52A1AB73900115ABB /* Deepsi */,
+				AABBCC602E7A000000000060 /* DeepsiTests */,
+				AABBCC642E7A000000000064 /* DeepsiUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		AABBCC622E7A000000000062 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AABBCC662E7A000000000066 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BC3067A42A1AB73900115ABB /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -213,7 +354,44 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AABBCC612E7A000000000061 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AABBCC012E7A000000000001 /* FileNamerTests.swift in Sources */,
+				AABBCC022E7A000000000002 /* AppStoreRatingManagerTests.swift in Sources */,
+				AABBCC032E7A000000000003 /* PhotoManagerTests.swift in Sources */,
+				AABBCC042E7A000000000004 /* AudioRecorderTests.swift in Sources */,
+				AABBCC052E7A000000000005 /* VideoWriterTests.swift in Sources */,
+				AABBCC062E7A000000000006 /* UIImageExtensionTests.swift in Sources */,
+				AABBCC072E7A000000000007 /* UIInterfaceOrientationExtensionTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AABBCC652E7A000000000065 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AABBCC082E7A000000000008 /* ContentViewUITests.swift in Sources */,
+				AABBCC092E7A000000000009 /* GalleryViewUITests.swift in Sources */,
+				AABBCC0A2E7A00000000000A /* AssetDetailViewUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AABBCC632E7A000000000063 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BC3067A52A1AB73900115ABB /* Deepsi */;
+			targetProxy = AABBCC302E7A000000000030 /* PBXContainerItemProxy */;
+		};
+		AABBCC672E7A000000000067 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BC3067A52A1AB73900115ABB /* Deepsi */;
+			targetProxy = AABBCC312E7A000000000031 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		BC3067B22A1AB73900115ABB /* Debug */ = {
@@ -421,6 +599,84 @@
 			};
 			name = Release;
 		};
+		AABBCC802E7A000000000080 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8ZVSPZYSVF;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.DeepsiTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Deepsi.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Deepsi";
+			};
+			name = Debug;
+		};
+		AABBCC812E7A000000000081 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8ZVSPZYSVF;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.DeepsiTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Deepsi.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Deepsi";
+			};
+			name = Release;
+		};
+		AABBCC822E7A000000000082 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8ZVSPZYSVF;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.DeepsiUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Deepsi;
+			};
+			name = Debug;
+		};
+		AABBCC832E7A000000000083 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8ZVSPZYSVF;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.DeepsiUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Deepsi;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -438,6 +694,24 @@
 			buildConfigurations = (
 				BC3067B52A1AB73900115ABB /* Debug */,
 				BC3067B62A1AB73900115ABB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AABBCC702E7A000000000070 /* Build configuration list for PBXNativeTarget "DeepsiTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AABBCC802E7A000000000080 /* Debug */,
+				AABBCC812E7A000000000081 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AABBCC712E7A000000000071 /* Build configuration list for PBXNativeTarget "DeepsiUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AABBCC822E7A000000000082 /* Debug */,
+				AABBCC832E7A000000000083 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
