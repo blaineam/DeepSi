@@ -11,7 +11,7 @@ import AVKit
 
 struct ContentView: View {
     enum SwipeHVDirection: String {
-        case left, right, up, down, none
+        case left, right, up, down, none 
     }
 
     func detectDirection(value: DragGesture.Value) -> SwipeHVDirection {
