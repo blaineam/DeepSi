@@ -11,7 +11,7 @@ import StoreKit
 @main
 struct DeepsiApp: App {
     init() {
-        // Track app launch for rating prompt
+        // Track app launch for rating prompt 
         AppStoreRatingManager.shared.incrementLaunchCount()
     }
 
