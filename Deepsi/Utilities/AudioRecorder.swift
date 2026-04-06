@@ -59,15 +59,18 @@ class AudioRecorder: NSObject, AVAudioRecorderDelegate {
             audioRecorder.delegate = self
             audioRecorder.record()
         } catch {
-            audioRecorder.stop()
             audioRecorder = nil
         }
+        #if DEBUG
         print("mic is capturing audio")
+        #endif
     }
     
     func audioRecorderDidFinishRecording(_ recorder: AVAudioRecorder, successfully flag: Bool) {
         if flag {
+            #if DEBUG
             print("mic audio was saved")
+            #endif
             self.completion(self.audioFilename);
         } else {
             self.completion(nil)
@@ -75,7 +78,9 @@ class AudioRecorder: NSObject, AVAudioRecorderDelegate {
     }
     
     func audioRecorderEncodeErrorDidOccur(_ recorder: AVAudioRecorder, error: Error?) {
+        #if DEBUG
         print("audioRecorderEncodeErrorDidOccur")
+        #endif
     }
     
     func getDocumentsDirectory() -> URL {

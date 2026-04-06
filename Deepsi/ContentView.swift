@@ -46,7 +46,9 @@ struct ContentView: View {
         ZStack() {
             DepthView().edgesIgnoringSafeArea(.all).gesture(DragGesture()
                 .onEnded { value in
+                #if DEBUG
                 print("value ",value.translation.width)
+                #endif
                   let direction = self.detectDirection(value: value)
                     if direction == .left {
                         NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.previousColor"), object: nil)
@@ -427,7 +429,9 @@ struct AssetDetailView: View {
     
     private func shareAsset() {
         guard isMediaReadyForSharing() else {
+            #if DEBUG
             print("Media not ready for sharing")
+            #endif
             return
         }
         
@@ -435,23 +439,31 @@ struct AssetDetailView: View {
         
         if asset.mediaType == .image {
             guard let loadedImage = image else {
+                #if DEBUG
                 print("Image not loaded")
+                #endif
                 isPreparingShare = false
                 return
             }
+            #if DEBUG
             print("Sharing image")
+            #endif
             shareItems = [loadedImage]
             isPreparingShare = false
             showShareSheet = true
         } else if asset.mediaType == .video {
             if let loadedVideoURL = videoURL {
+                #if DEBUG
                 print("Sharing video URL")
+                #endif
                 shareItems = [loadedVideoURL]
                 isPreparingShare = false
                 showShareSheet = true
             } else {
                 // For videos that haven't been loaded yet, load and share
+                #if DEBUG
                 print("Loading video for sharing")
+                #endif
                 let options = PHVideoRequestOptions()
                 options.isNetworkAccessAllowed = true
                 
