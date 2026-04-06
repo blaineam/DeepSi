@@ -33,6 +33,7 @@
 		AABBCC082E7A000000000008 /* ContentViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC182E7A000000000008 /* ContentViewUITests.swift */; };
 		AABBCC092E7A000000000009 /* GalleryViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC192E7A000000000009 /* GalleryViewUITests.swift */; };
 		AABBCC0A2E7A00000000000A /* AssetDetailViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC1A2E7A00000000000A /* AssetDetailViewUITests.swift */; };
+		AABBCCDD2E7B000000000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AABBCCDD2E7B000000000002 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -85,6 +86,7 @@
 		BC7A221B2A1D44090006001B /* UIInterfaceOrientation+Ext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIInterfaceOrientation+Ext.swift"; sourceTree = "<group>"; };
 		BCE473BE2A1C142D00987E5B /* AudioRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorder.swift; sourceTree = "<group>"; };
 		BCE473C02A1C387E00987E5B /* FileNamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileNamer.swift; sourceTree = "<group>"; };
+		AABBCCDD2E7B000000000002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -169,6 +171,7 @@
 			children = (
 				333C77FB2260469A8BABC74D /* AppStoreRatingManager.swift */,
 				BC3067C72A1B57B200115ABB /* Info.plist */,
+				AABBCCDD2E7B000000000002 /* PrivacyInfo.xcprivacy */,
 				BC3067C22A1B3E7700115ABB /* Utilities */,
 				BC3067C12A1B3E5700115ABB /* Extensions */,
 				BC3067A92A1AB73900115ABB /* DeepsiApp.swift */,
@@ -325,6 +328,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AABBCCDD2E7B000000000001 /* PrivacyInfo.xcprivacy in Resources */,
 				0DC5CD622E79241000CBEE89 /* DeepSi.icon in Resources */,
 				BC3067B12A1AB73900115ABB /* Preview Assets.xcassets in Resources */,
 				BC3067AE2A1AB73900115ABB /* Assets.xcassets in Resources */,
