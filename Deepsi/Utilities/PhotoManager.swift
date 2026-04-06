@@ -26,7 +26,9 @@ class PhotoManager {
             PHAssetCollectionChangeRequest.creationRequestForAssetCollection(withTitle: self.albumName)
         }, completionHandler: { (result, error) in
             if let error = error {
+                #if DEBUG
                 print("error: \(error.localizedDescription)")
+                #endif
             } else {
                 self.album = self.getAlbum()
                 completion(result)

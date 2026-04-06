@@ -35,7 +35,9 @@ public func float16to32(input: UnsafeMutablePointer<Float16>, output: UnsafeMuta
   var bufferFloat32 = vImage_Buffer(data: output, height: 1, width: UInt(count), rowBytes: count * 4)
 
   if vImageConvert_Planar16FtoPlanarF(&bufferFloat16, &bufferFloat32, 0) != kvImageNoError {
+    #if DEBUG
     print("Error converting float16 to float32")
+    #endif
   }
 }
 
@@ -56,7 +58,9 @@ public func float32to16(input: UnsafeMutablePointer<Float>, output: UnsafeMutabl
   var bufferFloat16 = vImage_Buffer(data: output, height: 1, width: UInt(count), rowBytes: count * 2)
 
   if vImageConvert_PlanarFtoPlanar16F(&bufferFloat32, &bufferFloat16, 0) != kvImageNoError {
+    #if DEBUG
     print("Error converting float32 to float16")
+    #endif
   }
 }
 

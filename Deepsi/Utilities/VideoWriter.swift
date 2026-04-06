@@ -27,15 +27,21 @@ class VideoWriter {
             }
             self.assetWriter?.finishWriting(completionHandler: {
                 guard let url = self.assetWriter?.outputURL else {
+                    #if DEBUG
                     print("video save failed")
+                    #endif
                     completion(nil, nil)
                     return }
                 if let writtenError = self.assetWriter?.error {
+                    #if DEBUG
                     print("AssetWriter Error: \(writtenError)")
+                    #endif
                     completion(nil, nil)
                     return
                 }
+                #if DEBUG
                 print("Video was created")
+                #endif
                 completion(url, nil)
             })
         });
@@ -54,13 +60,19 @@ class VideoWriter {
                 }
                 guard let reader = assetReader else { return }
                 audioAsset.loadTracks(withMediaType: .audio) {audioTracks, error in
+                    #if DEBUG
                     print("using Audio Track")
+                    #endif
                     guard error == nil else {
+                        #if DEBUG
                         print("Error loading Audio Tracks " + error.debugDescription)
+                        #endif
                         return
                     }
                     guard let audioTrack = audioTracks?.first else {
+                        #if DEBUG
                         print("Missing Audio Track in Audio File")
+                        #endif
                         return
                     }
                     
@@ -73,7 +85,11 @@ class VideoWriter {
                     if reader.canAdd(assetReaderAudioOutput){
                         reader.add(assetReaderAudioOutput)
                     }else{
-                        fatalError("Couldn't add audio output reader")
+                        #if DEBUG
+                        print("Couldn't add audio output reader")
+                        #endif
+                        completionHandler(NSError(domain: "VideoWriter", code: -1, userInfo: [NSLocalizedDescriptionKey: "Couldn't add audio output reader"]))
+                        return
                     }
                     let audioInput = AVAssetWriterInput(mediaType: AVMediaType.audio, outputSettings: [
                                                             AVFormatIDKey: kAudioFormatMPEG4AAC,
@@ -109,7 +125,9 @@ class VideoWriter {
                             }else{
                                 audioInput.markAsFinished()
                                 reader.cancelReading()
+                                #if DEBUG
                                 print("Audio track finished being read")
+                                #endif
                                 DispatchQueue.main.async {
                                     self.audioDone = true
                                     if (self.videoDone && self.audioDone) {
@@ -125,22 +143,30 @@ class VideoWriter {
                         let startTime:CMTime = (imageArray.first)!["time"] as! CMTime;
                         imageArray.forEach { frame in
                             while(!videoInput.isReadyForMoreMediaData) {
+                                #if DEBUG
                                 print("waiting to write more video data")
+                                #endif
                             }
                             let currentImage:UIImage = frame["image"] as! UIImage;
                             let currentCGImage:CGImage? = currentImage.cgImage;
                             guard currentCGImage != nil else {
+                                #if DEBUG
                                 print("No CGImage in frame")
+                                #endif
                                 return
                             }
                             guard let pixelBuffer = self.createPixelBufferFromUIImage(image: currentImage) else {
+                                #if DEBUG
                                 print("PixelBufer Failed Creation")
+                                #endif
                                 return
                             }
                             currentframeTime = frame["time"] as! CMTime - startTime;
                             self.pixelBufferAdaptor!.append(pixelBuffer, withPresentationTime: currentframeTime);
                         }
+                        #if DEBUG
                         print("Video created with a duration of: \(currentframeTime.seconds) Seconds")
+                        #endif
                         videoInput.markAsFinished()
                         DispatchQueue.main.async {
                             self.videoDone = true
@@ -174,22 +200,30 @@ class VideoWriter {
                     let startTime:CMTime = (imageArray.first)!["time"] as! CMTime;
                     imageArray.forEach { frame in
                         while(!videoInput.isReadyForMoreMediaData) {
+                            #if DEBUG
                             print("waiting to write more video data")
+                            #endif
                         }
                         let currentImage:UIImage = frame["image"] as! UIImage;
                         let currentCGImage:CGImage? = currentImage.cgImage;
                         guard currentCGImage != nil else {
+                            #if DEBUG
                             print("No CGImage in frame")
+                            #endif
                             return
                         }
                         guard let pixelBuffer = self.createPixelBufferFromUIImage(image: currentImage) else {
+                            #if DEBUG
                             print("PixelBufer Failed Creation")
+                            #endif
                             return
                         }
                         currentframeTime = frame["time"] as! CMTime - startTime;
                         self.pixelBufferAdaptor!.append(pixelBuffer, withPresentationTime: currentframeTime);
                     }
+                    #if DEBUG
                     print("Video created with a duration of: \(currentframeTime.seconds) Seconds")
+                    #endif
                     videoInput.markAsFinished()
                     DispatchQueue.main.async {
                         self.videoDone = true
@@ -201,7 +235,9 @@ class VideoWriter {
             }
         }
         catch {
+            #if DEBUG
             print("Failed to create assetWritter with error : \(error)");
+            #endif
             completionHandler(error);
         }
     }

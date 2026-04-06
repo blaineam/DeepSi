@@ -44,7 +44,7 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
     
     var orientation: UIInterfaceOrientation {
         guard let orientation = self.view.window?.windowScene?.effectiveGeometry.interfaceOrientation else {
-            fatalError()
+            return .portrait
         }
         return orientation
     }
@@ -151,7 +151,9 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
 
 
         } catch {
+            #if DEBUG
             print("Depth Capture Init Failed")
+            #endif
         }
         DispatchQueue(label: "depth-backgroun", qos: .background).async {
             self.captureSession?.startRunning()
@@ -188,12 +190,16 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
             if self.frames.count > 0 {
                 self.videoWriter.saveVideo(imageArray: self.frames, fps: 60, size: self.view.frame.size, audio: audioUrl) { url, error in
                     if error != nil {
+                        #if DEBUG
                         print(error.debugDescription)
+                        #endif
                     }
                     guard let videoUrl = url else { return }
                     self.photoManager.save(videoUrl) { saved, error in
                         if error != nil {
+                            #if DEBUG
                             print(error.debugDescription)
+                            #endif
                         }
                         if saved {
                             // Track successful depth video capture for app store rating
@@ -208,7 +214,9 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
                     }
                 }
             } else {
+                #if DEBUG
                 print("Zero frames captured")
+                #endif
             }
         }
     }
