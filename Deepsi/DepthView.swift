@@ -39,7 +39,7 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         .gray,
         .darkGray
     ]
-    var color: UIColor = .blue
+    var color: UIColor = DeepsiSettings.colorTheme.uiColor
     var photoManager: PhotoManager = PhotoManager(albumName: "DeepSi")
     
     var orientation: UIInterfaceOrientation {
@@ -86,7 +86,17 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
            selector: #selector(self.previousColor),
            name: Notification.Name("DEEPSI.previousColor"),
            object: nil)
+       // Recolor live when the theme is changed via the Set Setting intent.
+       NotificationCenter.default.addObserver(
+           self,
+           selector: #selector(self.colorThemeChanged),
+           name: DeepsiSettings.colorThemeChangedNotification,
+           object: nil)
    }
+
+    @objc func colorThemeChanged() {
+        self.color = DeepsiSettings.colorTheme.uiColor
+    }
     
     func depthDataOutput(_ output: AVCaptureDepthDataOutput, didOutput depthData: AVDepthData, timestamp: CMTime, connection: AVCaptureConnection) {
         DispatchQueue.main.async {
@@ -242,13 +252,21 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
             currentColorPosition = -1
         }
         self.color = self.colors[currentColorPosition + 1]
+        self.persistColorTheme()
     }
-    
+
     @objc func previousColor() {
         var currentColorPosition = self.colors.firstIndex(of: self.color) ?? self.colors.count
         if currentColorPosition - 1 < 0 {
             currentColorPosition = self.colors.count
         }
         self.color = self.colors[currentColorPosition - 1]
+        self.persistColorTheme()
+    }
+
+    private func persistColorTheme() {
+        if let theme = DepthColorTheme.matching(self.color) {
+            DeepsiSettings.colorTheme = theme
+        }
     }
 }

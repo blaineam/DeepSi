@@ -1,0 +1,219 @@
+//
+//  DeepsiIntentServices.swift
+//  Deepsi
+//
+//  Testable façades over Deepsi's hardware-independent pipelines so the
+//  App Intents route through the real code (VideoWriter, the DeepSi
+//  Photos album) while tests can substitute mocks.
+//
+//  Live depth capture itself (LiDAR / TrueDepth / dual camera) is
+//  device-only and intentionally NOT exposed here.
+//
+
+import AVFoundation
+import AppIntents
+import Photos
+import UIKit
+
+// MARK: - Errors
+
+enum DeepsiIntentError: Error, CustomLocalizedStringResourceConvertible {
+    case noFrames
+    case invalidImage
+    case invalidAudio
+    case videoWriteFailed
+    case photosNotAuthorized
+    case noCaptures
+    case invalidColorTheme(String)
+
+    var localizedStringResource: LocalizedStringResource {
+        switch self {
+        case .noFrames:
+            return "No frame images were provided."
+        case .invalidImage:
+            return "One of the inputs couldn't be read as an image."
+        case .invalidAudio:
+            return "The audio input couldn't be read."
+        case .videoWriteFailed:
+            return "DeepSi couldn't write the video."
+        case .photosNotAuthorized:
+            return "DeepSi doesn't have access to your Photos library. Grant access in Settings."
+        case .noCaptures:
+            return "No captures were found in your DeepSi album."
+        case .invalidColorTheme(let value):
+            return "\"\(value)\" isn't a DeepSi color theme. Use one of: \(DepthColorTheme.allCases.map(\.rawValue).joined(separator: ", "))."
+        }
+    }
+}
+
+// MARK: - Color themes (mirrors DepthMapViewController.colors)
+
+enum DepthColorTheme: String, CaseIterable, AppEnum {
+    case red, orange, yellow, green, mint, cyan, blue, purple, fill, brown, gray, darkGray
+
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Color Theme")
+    static let caseDisplayRepresentations: [DepthColorTheme: DisplayRepresentation] = [
+        .red: "Red", .orange: "Orange", .yellow: "Yellow", .green: "Green",
+        .mint: "Mint", .cyan: "Cyan", .blue: "Blue", .purple: "Purple",
+        .fill: "Fill", .brown: "Brown", .gray: "Gray", .darkGray: "Dark Gray",
+    ]
+
+    var uiColor: UIColor {
+        switch self {
+        case .red: return .red
+        case .orange: return .orange
+        case .yellow: return .yellow
+        case .green: return .green
+        case .mint: return .systemMint
+        case .cyan: return .cyan
+        case .blue: return .blue
+        case .purple: return .purple
+        case .fill: return .systemFill
+        case .brown: return .brown
+        case .gray: return .gray
+        case .darkGray: return .darkGray
+        }
+    }
+
+    static func matching(_ color: UIColor) -> DepthColorTheme? {
+        allCases.first { $0.uiColor == color }
+    }
+}
+
+// MARK: - Settings
+
+enum DeepsiSettings {
+    static var defaults: UserDefaults = .standard
+    static let colorThemeKey = "DEEPSI.colorTheme"
+    /// Posted when the color theme is changed via App Intents so a live
+    /// depth session can recolor immediately.
+    static let colorThemeChangedNotification = Notification.Name("DEEPSI.colorThemeChanged")
+
+    static var colorTheme: DepthColorTheme {
+        get {
+            guard let raw = defaults.string(forKey: colorThemeKey),
+                  let theme = DepthColorTheme(rawValue: raw) else { return .blue }
+            return theme
+        }
+        set { defaults.set(newValue.rawValue, forKey: colorThemeKey) }
+    }
+}
+
+// MARK: - Video composition (routes through the real VideoWriter)
+
+protocol VideoComposing {
+    func makeVideo(frames: [UIImage], fps: Int, size: CGSize, audio: URL?) async throws -> URL
+}
+
+final class DeepsiVideoComposer: VideoComposing {
+    func makeVideo(frames: [UIImage], fps: Int, size: CGSize, audio: URL?) async throws -> URL {
+        guard !frames.isEmpty else { throw DeepsiIntentError.noFrames }
+        let scale = CMTimeScale(600)
+        let imageArray: [[String: Any]] = frames.enumerated().map { index, image in
+            [
+                "image": image,
+                "time": CMTime(value: CMTimeValue(Double(index) * 600.0 / Double(fps)), timescale: scale),
+            ]
+        }
+        let writer = VideoWriter()
+        return try await withCheckedThrowingContinuation { continuation in
+            writer.saveVideo(imageArray: imageArray, fps: fps, size: size, audio: audio) { url, error in
+                if let url {
+                    continuation.resume(returning: url)
+                } else {
+                    continuation.resume(throwing: error ?? DeepsiIntentError.videoWriteFailed)
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Capture library (the DeepSi Photos album)
+
+enum CaptureKind: String, AppEnum {
+    case any, photos, videos
+
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Capture Kind")
+    static let caseDisplayRepresentations: [CaptureKind: DisplayRepresentation] = [
+        .any: "Any", .photos: "Photos", .videos: "Videos",
+    ]
+}
+
+struct CaptureItem {
+    let filename: String
+    let data: Data
+    let isVideo: Bool
+}
+
+protocol CaptureLibrary {
+    func latestCaptures(limit: Int, kind: CaptureKind) async throws -> [CaptureItem]
+}
+
+final class DeepsiCaptureLibrary: CaptureLibrary {
+    private let albumName = "DeepSi"
+
+    func latestCaptures(limit: Int, kind: CaptureKind) async throws -> [CaptureItem] {
+        let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
+        guard status == .authorized || status == .limited else {
+            throw DeepsiIntentError.photosNotAuthorized
+        }
+
+        let albumOptions = PHFetchOptions()
+        albumOptions.predicate = NSPredicate(format: "title = %@", albumName)
+        guard let album = PHAssetCollection.fetchAssetCollections(with: .album, subtype: .any, options: albumOptions).firstObject else {
+            throw DeepsiIntentError.noCaptures
+        }
+
+        let assetOptions = PHFetchOptions()
+        assetOptions.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
+        switch kind {
+        case .photos: assetOptions.predicate = NSPredicate(format: "mediaType = %d", PHAssetMediaType.image.rawValue)
+        case .videos: assetOptions.predicate = NSPredicate(format: "mediaType = %d", PHAssetMediaType.video.rawValue)
+        case .any: break
+        }
+        let fetchResult = PHAsset.fetchAssets(in: album, options: assetOptions)
+
+        var items: [CaptureItem] = []
+        for index in 0..<min(limit, fetchResult.count) {
+            let asset = fetchResult.object(at: index)
+            if let item = try await export(asset: asset) {
+                items.append(item)
+            }
+        }
+        guard !items.isEmpty else { throw DeepsiIntentError.noCaptures }
+        return items
+    }
+
+    private func export(asset: PHAsset) async throws -> CaptureItem? {
+        if asset.mediaType == .video {
+            let options = PHVideoRequestOptions()
+            options.isNetworkAccessAllowed = true
+            let url: URL? = await withCheckedContinuation { continuation in
+                PHImageManager.default().requestAVAsset(forVideo: asset, options: options) { avAsset, _, _ in
+                    continuation.resume(returning: (avAsset as? AVURLAsset)?.url)
+                }
+            }
+            guard let url, let data = try? Data(contentsOf: url) else { return nil }
+            return CaptureItem(filename: "DeepSi \(asset.localIdentifier.prefix(8)).mp4", data: data, isVideo: true)
+        } else {
+            let options = PHImageRequestOptions()
+            options.deliveryMode = .highQualityFormat
+            options.isNetworkAccessAllowed = true
+            options.isSynchronous = false
+            let data: Data? = await withCheckedContinuation { continuation in
+                PHImageManager.default().requestImageDataAndOrientation(for: asset, options: options) { data, _, _, _ in
+                    continuation.resume(returning: data)
+                }
+            }
+            guard let data else { return nil }
+            return CaptureItem(filename: "DeepSi \(asset.localIdentifier.prefix(8)).jpg", data: data, isVideo: false)
+        }
+    }
+}
+
+// MARK: - Providers (tests inject mocks here)
+
+enum DeepsiIntentServices {
+    static var makeVideoComposer: () -> VideoComposing = { DeepsiVideoComposer() }
+    static var makeCaptureLibrary: () -> CaptureLibrary = { DeepsiCaptureLibrary() }
+}
