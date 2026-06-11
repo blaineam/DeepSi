@@ -1,6 +1,6 @@
 # DeepSi
 
-Capture the world in depth. DeepSi visualizes your device's depth sensors (LiDAR, TrueDepth, or dual rear cameras) live in 12 color themes, and captures depth photos and 60 fps depth videos (with audio) to the DeepSi album in your Photos library.
+Capture the world in depth. DeepSi visualizes your device's depth sensors (LiDAR, TrueDepth, or dual rear cameras) live in 12 color themes, and captures depth photos and depth videos with audio (up to 30 fps — the hardware maximum for streamed depth via AVCaptureDepthDataOutput on LiDAR/TrueDepth) to the DeepSi album in your Photos library.
 
 > DeepSi's capture pipeline requires depth hardware — LiDAR or TrueDepth (or dual rear cameras at reduced quality). Simulator builds compile fully, but live capture is device-only.
 

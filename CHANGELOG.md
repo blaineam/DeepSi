@@ -1,8 +1,41 @@
 # Changelog
 
-## Unreleased — 1.2.0 (build 7)
+## Unreleased — 1.2.0 (build 8)
 
 ### Fixed
+- **Depth video frame rate** (QA: "60 fps" recordings measured ~22-24 fps):
+  three compounding causes. (1) The capture session ran on the `.photo`
+  preset and never selected an `activeDepthDataFormat`, leaving a
+  photo-oriented default whose depth delivery tops out below 30 fps — the
+  session now uses `.inputPriority` and `DepthFormatPicker` locks the device
+  onto the (video, depth) format pair with the highest depth frame rate
+  (30 fps on LiDAR hardware; tie-breaks toward larger depth maps, see the
+  format inventory in `DepthCaptureFormat.swift`). (2) Every frame was
+  colorized on the MAIN thread and created a fresh `CIContext` per frame
+  (tens of ms each) while `alwaysDiscardsLateDepthData` (default true)
+  silently dropped the backlog — per-frame work now runs entirely on the
+  userInteractive capture queue, the `CIContext` is a shared static, and
+  late-frame discarding is off since the pipeline keeps up. (3) Frames are
+  stamped with their REAL delivery timestamps via `DepthFrameClock`
+  (600-tick timescale, strictly increasing) and the writer is told the
+  MEASURED fps instead of a hard-coded 60, so recordings always play at
+  true speed and carry honest rate metadata. NOTE: 60 fps depth simply does
+  not exist in `AVCaptureDepthDataOutput` — 60 Hz scene depth is
+  ARKit-only (`ARFrame.sceneDepth`) and would require replacing the whole
+  AVCapture stack; documented as future work, not attempted. Realistic
+  expectation: sustained ~30 fps on LiDAR. README corrected from "60 fps"
+  to "up to 30 fps". The offline ordered-append/bitrate writer fixes from
+  build 7 are untouched.
+
+### Internal (build 8)
+- **DepthCaptureFormatTests** (15 hermetic tests, suite now 115): format
+  selection over mocked device format lists (max depth fps wins, depth-map
+  then video-frame resolution tie-breaks, no-depth-support and empty-list
+  nil cases) and `DepthFrameClock` PTS math (real-delivery PTS sequence at
+  timescale 600, irregular-gap preservation, duplicate/backward rejection,
+  measured-fps rounding and fallbacks). App-logic coverage 34.75% → 39.31%.
+
+### Fixed (build 7)
 - **Make Video from Frames quality** (QA: output "way compressed"):
   `VideoWriter` previously passed no compression properties, so AVFoundation
   encoded H.264 at its low default bitrate. The writer now uses explicit
@@ -10,7 +43,7 @@
   ~0.2 bits/pixel/frame (1 Mbps floor), H.264 High profile, BT.709 color
   properties, and output dimensions pinned to the SOURCE frame's true pixel
   size (the intent now multiplies `UIImage.size` by `scale` — no implicit
-  downscale). Applies to both the Shortcut and the in-app 60 fps depth
+  downscale). Applies to both the Shortcut and the in-app depth
   recordings, which share this writer.
 - **Make Video from Frames frame order** (QA: "order of frames is not
   preserved"): the writer's video input was configured with
@@ -24,7 +57,7 @@
   rendered at the writer's dimensions so appends can't fail on size
   mismatch.
 
-### Internal
+### Internal (build 7)
 - **Order/quality regression tests** (hermetic, no camera/Photos): composed
   videos of digit-numbered synthetic frames are decoded back via
   `AVAssetImageGenerator` and asserted to match the input sequence exactly,

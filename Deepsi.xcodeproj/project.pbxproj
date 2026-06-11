@@ -37,6 +37,8 @@
 		CAFE00012E7C000000000001 /* DeepsiIntentServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAFE00112E7C000000000011 /* DeepsiIntentServices.swift */; };
 		CAFE00022E7C000000000002 /* DeepsiIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAFE00122E7C000000000012 /* DeepsiIntents.swift */; };
 		CAFE00032E7C000000000003 /* AppIntentsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAFE00132E7C000000000013 /* AppIntentsTests.swift */; };
+		FD5C00012E7D000000000001 /* DepthCaptureFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD5C00112E7D000000000011 /* DepthCaptureFormat.swift */; };
+		FD5C00022E7D000000000002 /* DepthCaptureFormatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD5C00122E7D000000000012 /* DepthCaptureFormatTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -93,6 +95,8 @@
 		CAFE00112E7C000000000011 /* DeepsiIntentServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepsiIntentServices.swift; sourceTree = "<group>"; };
 		CAFE00122E7C000000000012 /* DeepsiIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepsiIntents.swift; sourceTree = "<group>"; };
 		CAFE00132E7C000000000013 /* AppIntentsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIntentsTests.swift; sourceTree = "<group>"; };
+		FD5C00112E7D000000000011 /* DepthCaptureFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthCaptureFormat.swift; sourceTree = "<group>"; };
+		FD5C00122E7D000000000012 /* DepthCaptureFormatTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthCaptureFormatTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -150,6 +154,7 @@
 				AABBCC132E7A000000000003 /* PhotoManagerTests.swift */,
 				AABBCC142E7A000000000004 /* AudioRecorderTests.swift */,
 				AABBCC152E7A000000000005 /* VideoWriterTests.swift */,
+				FD5C00122E7D000000000012 /* DepthCaptureFormatTests.swift */,
 			);
 			path = DeepsiTests;
 			sourceTree = "<group>";
@@ -221,6 +226,7 @@
 				BC3067C32A1B3EAE00115ABB /* VideoWriter.swift */,
 				BCE473BE2A1C142D00987E5B /* AudioRecorder.swift */,
 				BCE473C02A1C387E00987E5B /* FileNamer.swift */,
+				FD5C00112E7D000000000011 /* DepthCaptureFormat.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -374,6 +380,7 @@
 				BC3067B82A1AC12500115ABB /* DepthView.swift in Sources */,
 				CAFE00012E7C000000000001 /* DeepsiIntentServices.swift in Sources */,
 				CAFE00022E7C000000000002 /* DeepsiIntents.swift in Sources */,
+				FD5C00012E7D000000000001 /* DepthCaptureFormat.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -389,6 +396,7 @@
 				AABBCC052E7A000000000005 /* VideoWriterTests.swift in Sources */,
 				AABBCC062E7A000000000006 /* UIImageExtensionTests.swift in Sources */,
 				AABBCC072E7A000000000007 /* UIInterfaceOrientationExtensionTests.swift in Sources */,
+				FD5C00022E7D000000000002 /* DepthCaptureFormatTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -548,7 +556,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_ASSET_PATHS = "\"Deepsi/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -590,7 +598,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_ASSET_PATHS = "\"Deepsi/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;

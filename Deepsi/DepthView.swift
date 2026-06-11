@@ -20,9 +20,20 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
     var depthOutput: AVCaptureDepthDataOutput?
     var audioRecorder: AudioRecorder = AudioRecorder()
     var imageView: UIImageView = UIImageView()
+    /// Confined to `dataOutputQueue` (with `recording`/`frameClock`): the
+    /// depth callback appends frames there, start/stopRecording hop onto it.
     var frames: [[String:Any]] = []
-    var lastTime: TimeInterval = .zero
     var recording: Bool = false
+    var frameClock: DepthFrameClock = DepthFrameClock()
+    /// Delegate + per-frame work queue. userInteractive QoS: each frame's
+    /// colorize must finish within one frame interval (~33 ms at the 30 fps
+    /// depth hardware maximum) or frames back up.
+    let dataOutputQueue = DispatchQueue(label: "deepsi.depth-data", qos: .userInteractive, autoreleaseFrequency: .workItem)
+    /// UIKit state mirrored for the capture queue — UIKit must only be read
+    /// on the main thread, so the depth callback reads these copies instead
+    /// (refreshed on every layout pass).
+    var capturedOrientation: UIInterfaceOrientation = .portrait
+    var capturedViewPort: CGRect = .zero
     var rearCamera: Bool = true
     var videoWriter: VideoWriter = VideoWriter()
     var colors: [UIColor] = [
@@ -51,6 +62,19 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
     override func viewWillAppear(_ animated: Bool) {
         self.imageView.frame = self.viewIfLoaded?.frame ?? .zero
         self.view.addSubview(self.imageView)
+        self.refreshCaptureGeometry()
+    }
+
+    override func viewWillLayoutSubviews() {
+        super.viewWillLayoutSubviews()
+        self.refreshCaptureGeometry()
+    }
+
+    /// Mirrors main-thread-only UIKit geometry into plain values the depth
+    /// callback can read from its capture queue.
+    func refreshCaptureGeometry() {
+        self.capturedOrientation = self.orientation
+        self.capturedViewPort = self.viewIfLoaded?.frame ?? .zero
     }
    override func viewDidLoad() {
       super.viewDidLoad()
@@ -99,18 +123,21 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
     }
     
     func depthDataOutput(_ output: AVCaptureDepthDataOutput, didOutput depthData: AVDepthData, timestamp: CMTime, connection: AVCaptureConnection) {
+        // Runs on dataOutputQueue: ALL per-frame work stays off the main
+        // thread. The previous implementation hopped to the main queue and
+        // colorized there (creating a fresh CIContext every frame), which
+        // capped throughput at ~22-24 fps while the output discarded the
+        // late backlog. Only the final UIImageView assignment touches main.
+        guard let image = depthData.depthMapTransformedImage(orientation: self.capturedOrientation, viewPort: self.capturedViewPort, colorTheme: self.color, rearCamera: self.rearCamera) else { return }
+        if self.recording, let presentationTime = self.frameClock.presentationTime(forDeliveredSeconds: timestamp.seconds) {
+            // Real delivery PTS (not an assumed 1/60 grid) — playback speed
+            // is correct at whatever rate the sensor actually achieved.
+            self.frames.append([
+                "image": image,
+                "time": presentationTime
+                ])
+        }
         DispatchQueue.main.async {
-            guard let image = depthData.depthMapTransformedImage(orientation: self.orientation, viewPort: self.viewIfLoaded?.frame ?? .zero, colorTheme: self.color, rearCamera: self.rearCamera) else { return }
-            if(self.recording) {
-                let scale = CMTimeScale(60)
-                let frameTime = CMTime(value: CMTimeValue(timestamp.seconds * Double(scale)), timescale: scale)
-                if self.frames.count == 0 || (self.frames.count > 0 && ((self.frames.last!)["time"] as! CMTime).seconds < frameTime.seconds) {
-                    self.frames.append([
-                        "image": image,
-                        "time": frameTime
-                        ])
-                }
-            }
             self.imageView.image = image
         }
     }
@@ -121,12 +148,18 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         }
         
         self.captureSession = AVCaptureSession()
-        self.captureSession?.sessionPreset = .photo
+        // .inputPriority: the device's activeFormat/activeDepthDataFormat
+        // (selected below via DepthFormatPicker) decide resolution and rate.
+        // The previous .photo preset pinned a photo-oriented format whose
+        // depth delivery tops out below the 30 fps hardware ceiling.
+        self.captureSession?.sessionPreset = .inputPriority
         self.depthOutput = AVCaptureDepthDataOutput()
-        self.depthOutput?.connection(with: .depthData)
-        let dataOutputQueue = DispatchQueue(label: "data-queue", qos: .userInitiated, attributes: [], autoreleaseFrequency: .workItem)
-
-        self.depthOutput?.setDelegate(self, callbackQueue: dataOutputQueue)
+        // Keep every frame: per-frame work now runs entirely on the
+        // userInteractive callback queue and keeps up with the 30 fps
+        // maximum depth rate, so late-frame discarding would only lose
+        // recording frames.
+        self.depthOutput?.alwaysDiscardsLateDepthData = false
+        self.depthOutput?.setDelegate(self, callbackQueue: self.dataOutputQueue)
         var device = AVCaptureDevice.default(.builtInLiDARDepthCamera, for: .depthData, position: .back)
         if device == nil {
             device = AVCaptureDevice.default(.builtInDualCamera, for: .depthData, position: .back)
@@ -158,8 +191,10 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
                     self.captureSession?.addOutput(self.depthOutput!)
                 }
             }
-
-
+            // Lock the device onto the (video, depth) format pair with the
+            // highest depth frame rate — 30 fps on LiDAR hardware; see the
+            // format inventory in DepthCaptureFormat.swift.
+            DepthFormatPicker.configureForMaxDepthRate(device!)
         } catch {
             #if DEBUG
             print("Depth Capture Init Failed")
@@ -189,16 +224,33 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
     }
     
     @objc func startRecording() {
-        self.frames = []
-        self.recording = true
+        self.dataOutputQueue.async {
+            self.frames = []
+            self.frameClock = DepthFrameClock()
+            self.recording = true
+        }
         self.audioRecorder.start()
     }
-    
+
     @objc func stopRecording() {
-        self.recording = false
+        // Snapshot the recording state on the capture queue — its sync
+        // domain — so no frame append races the hand-off to the writer.
+        var captured: [[String:Any]] = []
+        self.dataOutputQueue.sync {
+            self.recording = false
+            captured = self.frames
+            self.frames = []
+        }
         self.audioRecorder.stop { audioUrl in
-            if self.frames.count > 0 {
-                self.videoWriter.saveVideo(imageArray: self.frames, fps: 60, size: self.view.frame.size, audio: audioUrl) { url, error in
+            if captured.count > 0 {
+                // Honest metadata: encode at the rate the sensor actually
+                // delivered (hardware max 30 fps via AVCaptureDepthDataOutput).
+                // Frames carry their real delivery PTS either way, so motion
+                // always plays at true speed.
+                let firstSeconds = (captured.first?["time"] as? CMTime)?.seconds ?? 0
+                let lastSeconds = (captured.last?["time"] as? CMTime)?.seconds ?? 0
+                let measuredFPS = DepthFrameClock.measuredFPS(frameCount: captured.count, firstSeconds: firstSeconds, lastSeconds: lastSeconds)
+                self.videoWriter.saveVideo(imageArray: captured, fps: measuredFPS, size: self.view.frame.size, audio: audioUrl) { url, error in
                     if error != nil {
                         #if DEBUG
                         print(error.debugDescription)
@@ -220,7 +272,6 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
                                 self.imageView.image = self.imageView.image?.withColor(.white)
                             }
                         }
-                        self.frames = []
                     }
                 }
             } else {

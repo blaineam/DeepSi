@@ -34,9 +34,15 @@ extension UIImage {
         defer { UIGraphicsEndImageContext() }
     }
     
+    /// Single shared CIContext for CIImage -> CGImage rendering. CIContext
+    /// setup is expensive (Metal device + pipeline state); the live depth
+    /// pipeline renders through here once per frame, and re-creating the
+    /// context each call was a main contributor to depth capture stalling
+    /// at ~22-24 fps. CIContext is documented thread-safe.
+    private static let sharedCIContext = CIContext(options: nil)
+
     func fromCIImage(inputImage: CIImage) -> UIImage? {
-        let context = CIContext(options: nil)
-        if let cgImage = context.createCGImage(inputImage, from: inputImage.extent) {
+        if let cgImage = UIImage.sharedCIContext.createCGImage(inputImage, from: inputImage.extent) {
             return UIImage(cgImage: cgImage)
         }
         return nil
