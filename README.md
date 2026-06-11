@@ -1,0 +1,24 @@
+# DeepSi
+
+Capture the world in depth. DeepSi visualizes your device's depth sensors (LiDAR, TrueDepth, or dual rear cameras) live in 12 color themes, and captures depth photos and 60 fps depth videos (with audio) to the DeepSi album in your Photos library.
+
+> DeepSi's capture pipeline requires depth hardware — LiDAR or TrueDepth (or dual rear cameras at reduced quality). Simulator builds compile fully, but live capture is device-only.
+
+## Shortcuts / App Intents (1.2.0+)
+
+| Intent | What it does | Hardware |
+| --- | --- | --- |
+| **Make Video from Frames** | Composes image files into an mp4 (1–120 fps, optional audio) via DeepSi's video pipeline; returns the file. | Any |
+| **Get Latest Captures** | Exports recent DeepSi album captures (photos/videos) as files. | Any (needs Photos access) |
+| **Get / Set Setting** | Read or change the depth Color Theme; a live session recolors instantly. | Any |
+| Live depth capture | Not exposed — requires an active camera + depth-sensor session. | Device-only |
+
+App Shortcut: "Get my latest DeepSi capture".
+
+## Development
+
+- Open `Deepsi.xcodeproj`. New files must be added to the project (no filesystem-synchronized groups).
+- Unit tests: `./run_tests.sh unit` or `xcodebuild test -project Deepsi.xcodeproj -scheme Deepsi -only-testing:DeepsiTests -parallel-testing-enabled NO -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5)'`
+- Intents route through `VideoComposing` / `CaptureLibrary` (`Deepsi/AppIntents/DeepsiIntentServices.swift`); tests inject mocks via `DeepsiIntentServices`.
+
+See [CHANGELOG.md](CHANGELOG.md).
