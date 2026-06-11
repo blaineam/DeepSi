@@ -2,6 +2,32 @@
 
 ## Unreleased — 1.2.0 (build 8)
 
+### Internal (screenshot tooling)
+- **First App Store screenshot pipeline** for DeepSi. Live capture is
+  device-only, so the app gained a gated screenshot mode
+  (`-DeepsiScreenshotMode 1 -DeepsiScreenshotScene
+  <live-blue|live-alt|gallery>`, `Deepsi/Utilities/ScreenshotMode.swift`):
+  AVCaptureSession is bypassed and REAL depth captures
+  (`docs/screenshot-fixtures`, the user's own depth silhouette, provided
+  knowingly) are decolorized back to a disparity proxy (max-RGB, monotone in
+  the original disparity) and re-colorized per scene theme through the SAME
+  systemBackground→theme CIColorMap path the sensor stream uses — that step
+  now lives in `DepthColorizer`, shared verbatim with
+  `AVDepthData.depthMapTransformedImage`. The gallery scene shows a mocked
+  "DeepSi album" built from the same fixtures (no PHPhotoLibrary call — TCC
+  stays clean). Pipeline: `Tools/capture_screenshots.sh` (dedicated
+  "DeepSi Shots" simulators so other apps' queued permission dialogs can't
+  bleed into captures; dark appearance; iPhone 6.9" + iPad 13") →
+  `.local-screenshots.conf` + `docs/appstore-screenshots/Deepsi-*.monkr` →
+  shared `update-screenshots.sh` framing/upload. Scenes: 01 live blue (the
+  wave), 02 same capture in orange, 03 the gallery. Uploaded to the 1.2.0
+  ASC draft. 11 new hermetic tests (suite 126; app-logic coverage 45.20%).
+- **Photos prompt moved off launch**: `PhotoManager` is now created lazily
+  in `DepthMapViewController` — its init fetches the DeepSi album, which
+  fired the Photos permission prompt at app launch. It now appears at the
+  first capture/save instead (the save flow already requests authorization
+  and creates the album, so behavior there is unchanged).
+
 ### Fixed
 - **Depth video frame rate** (QA: "60 fps" recordings measured ~22-24 fps):
   three compounding causes. (1) The capture session ran on the `.photo`

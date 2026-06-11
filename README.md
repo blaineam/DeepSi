@@ -20,5 +20,6 @@ App Shortcut: "Get my latest DeepSi capture".
 - Open `Deepsi.xcodeproj`. New files must be added to the project (no filesystem-synchronized groups).
 - Unit tests: `./run_tests.sh unit` or `xcodebuild test -project Deepsi.xcodeproj -scheme Deepsi -only-testing:DeepsiTests -parallel-testing-enabled NO -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5)'`
 - Intents route through `VideoComposing` / `CaptureLibrary` (`Deepsi/AppIntents/DeepsiIntentServices.swift`); tests inject mocks via `DeepsiIntentServices`.
+- App Store screenshots: `./Tools/capture_screenshots.sh` captures simulator scenes via the gated screenshot mode (`-DeepsiScreenshotMode 1 -DeepsiScreenshotScene <live-blue|live-alt|gallery>`, see `Deepsi/Utilities/ScreenshotMode.swift`) — real depth captures from `docs/screenshot-fixtures` are re-colorized per theme through the live CIColorMap path, no camera or Photos access. Framing + ASC upload run through the shared pipeline (`rocket shots Deepsi [--upload]`, driven by `.local-screenshots.conf` + `docs/appstore-screenshots/*.monkr`).
 
 See [CHANGELOG.md](CHANGELOG.md).
