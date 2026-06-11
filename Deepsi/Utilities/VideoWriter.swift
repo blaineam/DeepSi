@@ -16,6 +16,12 @@ class VideoWriter {
     var fileNamer: FileNamer = FileNamer()
 
     public func saveVideo(imageArray:[[String:Any]], fps:Int, size:CGSize, audio: URL?, completion: @escaping (URL?, Error?) -> ()) {
+        // An empty frame array can't produce a video — fail gracefully instead
+        // of force-unwrapping the first frame's timestamp later and crashing.
+        guard !imageArray.isEmpty else {
+            completion(nil, NSError(domain: "VideoWriter", code: -2, userInfo: [NSLocalizedDescriptionKey: "No frames to write"]))
+            return
+        }
         self.audioUrl = audio
         self.videoDone = false;
         self.audioDone = false;
