@@ -51,7 +51,11 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         .darkGray
     ]
     var color: UIColor = DeepsiSettings.colorTheme.uiColor
-    var photoManager: PhotoManager = PhotoManager(albumName: "DeepSi")
+    /// Lazy: PhotoManager's init fetches the DeepSi album, which triggers the
+    /// Photos permission prompt — defer that to the first save (capture /
+    /// stop-recording) instead of app launch. Screenshot mode never saves,
+    /// so its scenes stay free of TCC dialogs.
+    lazy var photoManager: PhotoManager = PhotoManager(albumName: "DeepSi")
     
     var orientation: UIInterfaceOrientation {
         guard let orientation = self.view.window?.windowScene?.effectiveGeometry.interfaceOrientation else {
@@ -75,9 +79,29 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
     func refreshCaptureGeometry() {
         self.capturedOrientation = self.orientation
         self.capturedViewPort = self.viewIfLoaded?.frame ?? .zero
+        self.renderScreenshotSceneIfNeeded()
     }
+
+    /// Screenshot mode: render the fixture still through the real colorize
+    /// path (decolorize → re-colorize per scene theme) instead of streaming
+    /// the sensor. Re-runs on layout so the crop always matches the final
+    /// geometry; cheap (a couple of CIFilter passes on a small still).
+    func renderScreenshotSceneIfNeeded() {
+        guard let scene = ScreenshotMode.scene else { return }
+        let scale = self.traitCollection.displayScale
+        let pixelPort = CGRect(x: 0, y: 0,
+                               width: self.capturedViewPort.width * scale,
+                               height: self.capturedViewPort.height * scale)
+        guard let image = ScreenshotMode.liveImage(scene: scene, viewPort: pixelPort) else { return }
+        self.imageView.image = image
+    }
+
    override func viewDidLoad() {
       super.viewDidLoad()
+       if let scene = ScreenshotMode.scene {
+           // Deterministic scene theme (persisted settings don't leak in).
+           self.color = scene.theme.uiColor
+       }
        startCapture()
        
        NotificationCenter.default.addObserver(
@@ -143,6 +167,10 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
     }
     
     func startCapture() {
+        // Screenshot mode never touches AVCaptureSession (no camera, no
+        // "Incompatible Device" alert in the simulator); the fixture still
+        // is rendered in renderScreenshotSceneIfNeeded() instead.
+        guard !ScreenshotMode.isActive else { return }
         if let capturing = captureSession, capturing.isRunning {
             captureSession?.stopRunning()
         }

@@ -32,7 +32,8 @@ struct ContentView: View {
     
     @State private var recording: Bool = false
     @State private var cameraIcon: String = "record.circle"
-    @State private var showGallery: Bool = false
+    // Screenshot mode's gallery scene opens the gallery sheet at launch.
+    @State private var showGallery: Bool = ScreenshotMode.scene == .gallery
 
     private var currentOrientation: UIInterfaceOrientation? {
         guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene else {
@@ -177,17 +178,28 @@ struct GalleryView: View {
     @State private var assets: [PHAsset] = []
     @State private var selectedAsset: PHAsset?
     @State private var isLoading = true
+    // Screenshot mode's mock "DeepSi album" (no PHPhotoLibrary access).
+    @State private var mockItems: [ScreenshotMode.GalleryItem] = []
     @Binding var isPresented: Bool
-    
+
     private let imageManager = PHImageManager.default()
     private let albumName = "DeepSi"
-    
+
     var body: some View {
         NavigationView {
             Group {
                 if isLoading {
                     ProgressView("Loading photos...")
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if !mockItems.isEmpty {
+                    ScrollView {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 8) {
+                            ForEach(mockItems) { item in
+                                MockGalleryItemView(item: item)
+                            }
+                        }
+                        .padding()
+                    }
                 } else if assets.isEmpty {
                     VStack {
                         Image(systemName: "photo")
@@ -232,6 +244,13 @@ struct GalleryView: View {
     }
     
     private func loadPhotos() {
+        // Screenshot mode: mock the album fetch entirely — PHPhotoLibrary is
+        // never touched, so no permission prompt can cover the scene.
+        if ScreenshotMode.isActive {
+            self.mockItems = ScreenshotMode.galleryItems()
+            self.isLoading = false
+            return
+        }
         PHPhotoLibrary.requestAuthorization(for: .readWrite) { status in
             guard status == .authorized else {
                 DispatchQueue.main.async {
@@ -265,6 +284,35 @@ struct GalleryView: View {
                 self.isLoading = false
             }
         }
+    }
+}
+
+/// Screenshot-mode twin of GalleryItemView: identical chrome (tile size,
+/// corner radius, video play badge) over an in-memory image instead of a
+/// PHAsset.
+struct MockGalleryItemView: View {
+    let item: ScreenshotMode.GalleryItem
+
+    var body: some View {
+        Image(uiImage: item.image)
+            .resizable()
+            .aspectRatio(contentMode: .fill)
+            .frame(width: 120, height: 120)
+            .clipped()
+            .cornerRadius(8)
+            .overlay(
+                item.isVideo ?
+                VStack {
+                    Spacer()
+                    HStack {
+                        Image(systemName: "play.circle.fill")
+                            .foregroundColor(.white)
+                            .font(.title2)
+                        Spacer()
+                    }
+                    .padding(8)
+                } : nil
+            )
     }
 }
 

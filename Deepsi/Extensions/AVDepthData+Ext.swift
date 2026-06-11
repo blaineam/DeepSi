@@ -108,12 +108,9 @@ extension AVDepthData {
             pixelBuffer.normalize()
         }
         let ciImage = CIImage(cvPixelBuffer: pixelBuffer )
-        let gradientImage = UIImage(size: CGSize(width: 100, height: 50), colorsArr: [UIColor.systemBackground.cgColor, colorTheme.cgColor])
-        let colorTransform = CIFilter(name: "CIColorMap")
-        colorTransform!.setValue(CIImage(cgImage: gradientImage!.cgImage!), forKey: kCIInputGradientImageKey)
-        colorTransform!.setValue(ciImage, forKey: kCIInputImageKey)
-        let mappedImage = (colorTransform?.outputImage!)!
-        return UIImage().fromCIImage(inputImage: mappedImage.cropped(to: viewPort))!
-        
+        // Single colorize step shared with screenshot mode (DepthColorizer):
+        // systemBackground → theme gradient through CIColorMap, cropped to
+        // the view port. Behavior-identical to the previous inline code.
+        return DepthColorizer.colorize(disparity: ciImage, viewPort: viewPort, colorTheme: colorTheme)
     }
 }
