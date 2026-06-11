@@ -3,6 +3,10 @@
 ## Unreleased
 
 ### Internal
+- **Integer build numbers**: `CURRENT_PROJECT_VERSION` migrated from dotted
+  `1.0.5` to integer `6` (app target, Debug + Release). First segment 6 > 1,
+  so build 6 sorts above every prior dotted build on the App Store Connect
+  train. Build 6 re-attached to the 1.2.0 draft (replacing build 1.0.5).
 - **Coverage ratchet**: `scripts/coverage-check.sh` runs the hermetic unit
   suite with code coverage and fails below `MIN_COVERAGE` (34% of app-logic
   lines — SwiftUI view bodies and generated code are explicitly excluded; see
@@ -13,7 +17,7 @@
   single frame, non-zero start-time rebase) — VideoWriter coverage rose from
   2% to 38%.
 
-## 1.2.0 (build 1.0.5) — 2026-06-11
+## 1.2.0 (build 6, formerly 1.0.5) — 2026-06-11
 
 ### Added
 - **App Intents / Shortcuts support** (iOS 26 wave):
