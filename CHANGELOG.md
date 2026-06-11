@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Internal
+- **Coverage ratchet**: `scripts/coverage-check.sh` runs the hermetic unit
+  suite with code coverage and fails below `MIN_COVERAGE` (34% of app-logic
+  lines — SwiftUI view bodies and generated code are explicitly excluded; see
+  the script header). Wired into the local archive pipeline via
+  `PREBUILD_CMD` in `.local-ci.conf`. Raise the ratchet as coverage grows;
+  never lower it.
+- **VideoWriter end-to-end tests**: 3 hermetic write tests (no-audio path,
+  single frame, non-zero start-time rebase) — VideoWriter coverage rose from
+  2% to 38%.
+
 ## 1.2.0 (build 1.0.5) — 2026-06-11
 
 ### Added

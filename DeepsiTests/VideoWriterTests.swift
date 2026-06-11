@@ -167,4 +167,60 @@ final class VideoWriterTests: XCTestCase {
         UIGraphicsEndImageContext()
         return image
     }
+
+    private func makeFrames(count: Int, size: CGSize, startIndex: Int = 0, fps: Int32 = 30) -> [[String: Any]] {
+        let image = createTestImage(size: size)
+        return (startIndex..<(startIndex + count)).map { index in
+            ["image": image, "time": CMTime(value: CMTimeValue(index), timescale: fps)]
+        }
+    }
+
+    private func writeVideo(frames: [[String: Any]], size: CGSize, timeout: TimeInterval = 30,
+                            file: StaticString = #filePath, line: UInt = #line) -> URL? {
+        let exp = expectation(description: "video written")
+        var writtenURL: URL?
+        videoWriter.saveVideo(imageArray: frames, fps: 30, size: size, audio: nil) { url, error in
+            XCTAssertNil(error, "Writing a small frame stack should not fail", file: file, line: line)
+            writtenURL = url
+            exp.fulfill()
+        }
+        wait(for: [exp], timeout: timeout)
+        return writtenURL
+    }
+
+    // MARK: - End-to-end write tests (hermetic: sandbox tmp dir only, no permissions)
+
+    /// The no-audio path: frames in → non-empty .mp4 out.
+    func testSaveVideoWritesFileWithoutAudio() {
+        let size = CGSize(width: 64, height: 64)
+        guard let url = writeVideo(frames: makeFrames(count: 10, size: size), size: size) else {
+            return XCTFail("saveVideo returned no URL")
+        }
+        defer { try? FileManager.default.removeItem(at: url) }
+        XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
+        XCTAssertEqual(url.pathExtension, "mp4")
+        let attrs = try? FileManager.default.attributesOfItem(atPath: url.path)
+        XCTAssertGreaterThan((attrs?[.size] as? Int) ?? 0, 0, "mp4 should not be empty")
+    }
+
+    /// A single frame is a degenerate but valid capture (duration 0).
+    func testSaveVideoSingleFrameSucceeds() {
+        let size = CGSize(width: 32, height: 32)
+        guard let url = writeVideo(frames: makeFrames(count: 1, size: size), size: size) else {
+            return XCTFail("saveVideo returned no URL")
+        }
+        defer { try? FileManager.default.removeItem(at: url) }
+        XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
+    }
+
+    /// Timestamps are rebased to the first frame, so a stack whose capture
+    /// times start well past zero must still write from t=0 without failing.
+    func testSaveVideoRebasesNonZeroStartTimes() {
+        let size = CGSize(width: 32, height: 32)
+        guard let url = writeVideo(frames: makeFrames(count: 5, size: size, startIndex: 100), size: size) else {
+            return XCTFail("saveVideo returned no URL")
+        }
+        defer { try? FileManager.default.removeItem(at: url) }
+        XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
+    }
 }
