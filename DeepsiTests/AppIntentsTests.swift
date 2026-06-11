@@ -110,6 +110,26 @@ final class AppIntentsTests: XCTestCase {
         XCTAssertGreaterThan(file.data.count, 0)
     }
 
+    /// The composed video must use EXACTLY the order Shortcuts provided in
+    /// the [IntentFile] array — including a shuffled, non-monotonic input.
+    /// Each frame's width encodes its identity.
+    func testMakeDepthVideo_preservesShuffledInputFrameOrder() async throws {
+        composer.result = try makeTempVideoURL()
+
+        let shuffledWidths: [CGFloat] = [20, 17, 23, 16, 21, 18, 22, 19]
+        let intent = MakeDepthVideoIntent()
+        intent.frames = shuffledWidths.map { makeImageFile(width: $0, height: 16) }
+        intent.fps = 30
+        intent.audio = nil
+
+        _ = try await intent.perform()
+
+        let receivedWidths = composer.lastFrames.map { $0.size.width * $0.scale }
+        XCTAssertEqual(receivedWidths, shuffledWidths, "Composer must receive frames in the exact input order")
+        // The composition size must be the FIRST frame's true pixel size.
+        XCTAssertEqual(composer.lastSize, CGSize(width: 20, height: 16))
+    }
+
     func testMakeDepthVideo_withAudio_passesAudioURL() async throws {
         composer.result = try makeTempVideoURL()
 

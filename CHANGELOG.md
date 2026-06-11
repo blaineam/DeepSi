@@ -1,8 +1,41 @@
 # Changelog
 
-## Unreleased
+## Unreleased — 1.2.0 (build 7)
+
+### Fixed
+- **Make Video from Frames quality** (QA: output "way compressed"):
+  `VideoWriter` previously passed no compression properties, so AVFoundation
+  encoded H.264 at its low default bitrate. The writer now uses explicit
+  high-quality settings: average bitrate scaled to resolution × fps at
+  ~0.2 bits/pixel/frame (1 Mbps floor), H.264 High profile, BT.709 color
+  properties, and output dimensions pinned to the SOURCE frame's true pixel
+  size (the intent now multiplies `UIImage.size` by `scale` — no implicit
+  downscale). Applies to both the Shortcut and the in-app 60 fps depth
+  recordings, which share this writer.
+- **Make Video from Frames frame order** (QA: "order of frames is not
+  preserved"): the writer's video input was configured with
+  `expectsMediaDataInRealTime = true` for an offline composition, letting
+  AVFoundation drop frames under encoder pressure, and failed
+  `pixelBufferAdaptor.append`/undecodable frames were silently skipped — so
+  the output sequence could diverge from the input `[IntentFile]` order.
+  Frames are now appended strictly by array index through the non-real-time
+  back-pressure pattern, every append is checked, and any failure aborts
+  with an error instead of silently dropping a frame. Pixel buffers are
+  rendered at the writer's dimensions so appends can't fail on size
+  mismatch.
 
 ### Internal
+- **Order/quality regression tests** (hermetic, no camera/Photos): composed
+  videos of digit-numbered synthetic frames are decoded back via
+  `AVAssetImageGenerator` and asserted to match the input sequence exactly,
+  including a shuffled-input case; writer settings are asserted
+  (dimensions == source, bitrate ≥ 0.2 bits/pixel/frame, color properties
+  present); a 1-second noise clip must meet a 40 KB file-size sanity floor
+  and keep exact source dimensions. An intent-level test asserts the
+  composer receives frames in the exact (shuffled) input order at the first
+  frame's pixel size.
+
+### Internal (build 6)
 - **Integer build numbers**: `CURRENT_PROJECT_VERSION` migrated from dotted
   `1.0.5` to integer `6` (app target, Debug + Release). First segment 6 > 1,
   so build 6 sorts above every prior dotted build on the App Store Connect

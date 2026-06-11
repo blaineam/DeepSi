@@ -58,6 +58,8 @@ struct MakeDepthVideoIntent: AppIntent, ProgressReportingIntent {
         guard !frames.isEmpty else { throw DeepsiIntentError.noFrames }
         progress.totalUnitCount = Int64(frames.count) + 1
 
+        // Load frames sequentially (never concurrently) so the composed
+        // video uses EXACTLY the order Shortcuts provided in `frames`.
         var images: [UIImage] = []
         for file in frames {
             guard let image = UIImage(data: file.data) else {
@@ -78,11 +80,19 @@ struct MakeDepthVideoIntent: AppIntent, ProgressReportingIntent {
             audioURL = url
         }
 
+        // UIImage.size is in points: multiply by scale so the video is
+        // encoded at the source's true PIXEL dimensions (no implicit
+        // downscale of the original image quality).
+        let first = images[0]
+        let pixelSize = CGSize(
+            width: first.size.width * first.scale,
+            height: first.size.height * first.scale
+        )
         let composer = DeepsiIntentServices.makeVideoComposer()
         let videoURL = try await composer.makeVideo(
             frames: images,
             fps: fps,
-            size: images[0].size,
+            size: pixelSize,
             audio: audioURL
         )
         progress.completedUnitCount = progress.totalUnitCount

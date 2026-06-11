@@ -8,7 +8,7 @@ Capture the world in depth. DeepSi visualizes your device's depth sensors (LiDAR
 
 | Intent | What it does | Hardware |
 | --- | --- | --- |
-| **Make Video from Frames** | Composes image files into an mp4 (1–120 fps, optional audio) via DeepSi's video pipeline; returns the file. | Any |
+| **Make Video from Frames** | Composes image files into an mp4 (1–120 fps, optional audio) via DeepSi's video pipeline; returns the file. Frames encode in exact input order at the source's pixel dimensions, bitrate scaled to resolution (~0.2 bits/pixel/frame). | Any |
 | **Get Latest Captures** | Exports recent DeepSi album captures (photos/videos) as files. | Any (needs Photos access) |
 | **Get / Set Setting** | Read or change the depth Color Theme; a live session recolors instantly. | Any |
 | Live depth capture | Not exposed — requires an active camera + depth-sensor session. | Device-only |
