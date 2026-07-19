@@ -21,6 +21,12 @@
 # Skips cleanly (exit 0) when no iOS simulator runtime is available, so an
 # archive-only Xcode Cloud workflow stays green.
 #
+# UNSIGNED is deliberate here and, unlike Embr/Mi Speaks, safe: DeepSi touches
+# no keychain, no App Group and no other entitlement-gated surface, so there is
+# nothing an unsigned test host can silently no-op. (Embr's and Mi Speaks's
+# copies of this script DO sign — running those unsigned makes entitlement-
+# backed tests fail for reasons unrelated to the code.)
+#
 # Env:
 #   MIN_COVERAGE   gate threshold, integer percent (default: ratchet below)
 
@@ -37,13 +43,50 @@ XCRESULT="/tmp/deepsi-coverage-$$.xcresult"
 
 echo "=== Deepsi app-logic coverage gate (min ${MIN_COVERAGE}%) ==="
 
-SIM_NAME="$(xcrun simctl list devices available 2>/dev/null \
-    | grep -E '^\s+iPhone' | head -1 | sed -E 's/^ +//; s/ \([0-9A-F-]+\).*//')"
-if [ -z "$SIM_NAME" ]; then
+# ── Simulator selection ──────────────────────────────────────────────────────
+# Resolve a CONCRETE device UDID instead of passing a bare `name=`. Machines
+# routinely carry several iOS runtimes exposing identically-named devices (this
+# one has 26.5 plus two distinct 27.0 builds, all with an "iPhone 17 Pro"), and
+# an unpinned name makes the destination ambiguous: xcodebuild either hangs
+# before the first test or dies with
+#   "Mach error -308 - (ipc/mig) server died - Failed to install or launch the
+#    test runner".
+# A UDID is unambiguous by construction. Selection prefers the newest iOS
+# runtime, then the device names below, with a stable UDID tiebreak so repeat
+# runs land on the same simulator.
+SIM_SELECT_PY='
+import json, re, sys
+PREFERRED = ["iPhone 17 Pro Max", "iPhone 17 Pro", "iPhone 17", "iPhone 17e"]
+try:
+    devices = json.load(sys.stdin).get("devices", {})
+except Exception:
+    sys.exit(0)
+best = None
+for runtime, devs in devices.items():
+    m = re.search(r"SimRuntime\.iOS-(\d+)-(\d+)", runtime)
+    if not m:
+        continue
+    version = (int(m.group(1)), int(m.group(2)))
+    for d in devs:
+        name = d.get("name", "")
+        if not d.get("isAvailable") or not name.startswith("iPhone"):
+            continue
+        rank = PREFERRED.index(name) if name in PREFERRED else len(PREFERRED)
+        key = (version, -rank, d["udid"])
+        if best is None or key > best[0]:
+            best = (key, d["udid"], "%s (iOS %d.%d)" % (name, version[0], version[1]))
+if best:
+    print("%s\t%s" % (best[1], best[2]))
+'
+SIM_LINE="$(xcrun simctl list devices available --json 2>/dev/null \
+    | python3 -c "$SIM_SELECT_PY" 2>/dev/null || true)"
+SIM_UDID="${SIM_LINE%%	*}"
+SIM_LABEL="${SIM_LINE#*	}"
+if [ -z "$SIM_UDID" ]; then
     echo "  no iOS simulator available → skipping coverage gate (exit 0)."
     exit 0
 fi
-echo "  simulator: $SIM_NAME"
+echo "  simulator: $SIM_LABEL — $SIM_UDID"
 
 rm -rf "$XCRESULT"
 cd "$ROOT"
@@ -52,7 +95,7 @@ if ! xcodebuild test \
         -project Deepsi.xcodeproj \
         -scheme Deepsi \
         -only-testing:DeepsiTests \
-        -destination "platform=iOS Simulator,name=$SIM_NAME" \
+        -destination "platform=iOS Simulator,id=$SIM_UDID" \
         -enableCodeCoverage YES \
         -parallel-testing-enabled NO \
         -derivedDataPath "$DD" \

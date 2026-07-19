@@ -22,15 +22,6 @@ export default {
   suites: {
     // ── The hermetic unit suite (126 tests: VideoWriter, PhotoManager, AudioRecorder,
     //    DepthCaptureFormat, FileNamer, ScreenshotMode, the App Intents layer).
-    //
-    //    NOT wired to scripts/coverage-check.sh even though that is the archive-time
-    //    gate (.local-ci.conf PREBUILD_CMD). The script picks its simulator with
-    //    `simctl list … | grep iPhone | head -1` and passes it to xcodebuild by NAME
-    //    with no OS pin — and this machine has three iOS runtimes exposing the same
-    //    device names (26.5, plus TWO distinct 27.0 builds), so the ambiguous
-    //    destination hangs or dies with "Mach error -308". Pinning `OS=latest` here
-    //    makes the destination unambiguous. Fixing the script's sim selection would
-    //    let the ratchet be wired back in as a third suite.
     unit: {
       type: 'xcodebuild-test',
       project: 'Deepsi.xcodeproj',
@@ -58,6 +49,27 @@ export default {
       extraArgs: ['-only-testing:DeepsiUITests', '-parallel-testing-enabled', 'NO'],
       description: 'DeepsiUITests on the iPhone 17 Pro Max simulator',
     },
+
+    // ── The app-logic coverage ratchet, and also the archive-time gate
+    //    (.local-ci.conf PREBUILD_CMD) — same script, one source of truth, so a
+    //    drop is caught here rather than at archive time. It runs DeepsiTests a
+    //    second time with coverage on; that duplicate run is the price of the
+    //    ratchet and is why it is a separate suite rather than folded into `unit`.
+    //
+    //    The script resolves a concrete simulator UDID rather than passing a bare
+    //    `name=`: this machine carries three iOS runtimes (26.5 plus TWO distinct
+    //    27.0 builds) exposing identically-named devices, and the unpinned name it
+    //    used to pass made the destination ambiguous — the run hung or died with
+    //    "Mach error -308 (ipc/mig) server died" before a single test executed.
+    //
+    //    Unsigned, deliberately, and safe here for the same reason as `ui` above:
+    //    DeepSi touches no keychain, App Group or other entitlement-gated surface.
+    //    (Embr's and Mi Speaks's copies of the script DO sign — they have one.)
+    coverage: {
+      type: 'cmd',
+      cmd: './scripts/coverage-check.sh',
+      description: 'app-logic coverage ratchet (min 34%)',
+    },
   },
 
   // DeepSi has no migration surface (no persisted schema, no upgrade path — captures
@@ -67,5 +79,5 @@ export default {
   // Release gate: both suites green. Note that live depth capture itself is
   // DEVICE-ONLY (LiDAR/TrueDepth), so neither suite exercises the real capture
   // pipeline — that still needs a hardware pass before shipping.
-  release: { requireGreen: ['unit', 'ui'] },
+  release: { requireGreen: ['unit', 'ui', 'coverage'] },
 };
