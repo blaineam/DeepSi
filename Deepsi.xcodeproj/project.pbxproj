@@ -353,7 +353,7 @@
 			);
 			mainGroup = BC30679D2A1AB73900115ABB;
 			packageReferences = (
-				636D0E64949C71A14D3C49C4 /* XCLocalSwiftPackageReference "MillerKit" */,
+				636D0E64949C71A14D3C49C4 /* XCRemoteSwiftPackageReference "MillerKit" */,
 			);
 			productRefGroup = BC3067A72A1AB73900115ABB /* Products */;
 			projectDirPath = "";
@@ -678,7 +678,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_ASSET_PATHS = "\"Deepsi/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -698,7 +698,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Deepsi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -720,7 +720,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_ASSET_PATHS = "\"Deepsi/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -740,7 +740,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Deepsi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -794,17 +794,21 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		636D0E64949C71A14D3C49C4 /* XCLocalSwiftPackageReference "MillerKit" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../../Libraries/MillerKit;
+/* Begin XCRemoteSwiftPackageReference section */
+		636D0E64949C71A14D3C49C4 /* XCRemoteSwiftPackageReference "MillerKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/blaineam/MillerKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
 		};
-/* End XCLocalSwiftPackageReference section */
+/* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		83D151241CEE394A02998366 /* MillerKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 636D0E64949C71A14D3C49C4 /* XCLocalSwiftPackageReference "MillerKit" */;
+			package = 636D0E64949C71A14D3C49C4 /* XCRemoteSwiftPackageReference "MillerKit" */;
 			productName = MillerKit;
 		};
 /* End XCSwiftPackageProductDependency section */

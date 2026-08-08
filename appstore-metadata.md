@@ -44,11 +44,17 @@ night vision, lidar, depth, camera, depth map, colors, offline
 A camera that captures depth data instead of light!
 
 ## whats_new
-* Shortcuts & Siri support: Make Video from Frames composes your images into an mp4 (1-120 fps, optional audio) and Get Latest Captures exports your newest DeepSi photos and videos for use in other actions.
-* Read or change the depth Color Theme from Shortcuts - a live capture session recolors instantly.
-* "Get my latest DeepSi capture" App Shortcut works from Spotlight and Siri.
-* Your selected color theme now persists across launches.
-* Fixed a crash when making a video from an empty set of frames.
+Now fully localized in 8 languages: Simplified Chinese, Japanese, German, French, Spanish, Korean, Brazilian Portuguese, and Italian. Capture, themes, and every screen now read naturally in your language.
+
+New Feedback & Support:
+- A new About screen lets you contact the developer directly from the app to ask a question or report an issue.
+- Spotted an awkward translation? Send translation feedback in one tap and help make DeepSi better in your language.
+
+Rating improvements:
+- The rate-DeepSi prompt now appears at a sensible moment and no longer disables itself forever after one dismissal.
+
+Also in this release:
+- Stability and reliability improvements throughout.
 
 ## marketing_url
 https://wemiller.com/apps/deepsi/
