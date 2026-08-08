@@ -192,8 +192,8 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         if device == nil {
             device = AVCaptureDevice.default(.builtInDualCamera, for: .depthData, position: .back)
             if device != nil {
-                let alert = UIAlertController(title: "Poor Depth Capture Quality", message: "Your device does not have the neccessary technology for True Depth, so it cannot opperate in complete darkness because it relies on comparing the data read from 2 regular rear cameras. This is still supported but with greatly reduced quality.", preferredStyle: .alert)
-                alert.addAction(UIAlertAction(title: "Ok", style: .default, handler: { (_) in
+                let alert = UIAlertController(title: String(localized: "Poor Depth Capture Quality"), message: String(localized: "Your device does not have the necessary technology for True Depth, so it cannot operate in complete darkness because it relies on comparing the data read from 2 regular rear cameras. This is still supported but with greatly reduced quality."), preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: String(localized: "OK"), style: .default, handler: { (_) in
                      }))
                 self.present(alert, animated: true, completion: nil)
             }
@@ -204,8 +204,8 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         }
         
         guard device != nil else {
-            let lastAlert = UIAlertController(title: "Incompatible Device", message: "Your device does not appear to have the hardware needed to capture depth videos and photos. Your device needs to have either dual rear cameras, FaceID or LiDAR on the back of your device. Please install DeepSi only on compatible devices.", preferredStyle: .alert)
-            lastAlert.addAction(UIAlertAction(title: "Dismiss", style: .cancel, handler: { (_) in
+            let lastAlert = UIAlertController(title: String(localized: "Incompatible Device"), message: String(localized: "Your device does not appear to have the hardware needed to capture depth videos and photos. Your device needs to have either dual rear cameras, Face ID or LiDAR on the back of your device. Please install DeepSi only on compatible devices."), preferredStyle: .alert)
+            lastAlert.addAction(UIAlertAction(title: String(localized: "Dismiss"), style: .cancel, handler: { (_) in
                  }))
             self.present(lastAlert, animated: true, completion: nil)
             return

@@ -14,6 +14,7 @@
 		5C4400022E7E000000000002 /* DepthColorizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C4400122E7E000000000012 /* DepthColorizer.swift */; };
 		5C4400032E7E000000000003 /* ScreenshotModeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C4400132E7E000000000013 /* ScreenshotModeTests.swift */; };
 		738B91F3473718B1FF662544 /* MillerKit in Frameworks */ = {isa = PBXBuildFile; productRef = 83D151241CEE394A02998366 /* MillerKit */; };
+		9FADABEC995E47DF50BE796F /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 39A815B60706279B6CF726DC /* AppShortcuts.xcstrings */; };
 		AABBCC012E7A000000000001 /* FileNamerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC112E7A000000000001 /* FileNamerTests.swift */; };
 		AABBCC022E7A000000000002 /* AppStoreRatingManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC122E7A000000000002 /* AppStoreRatingManagerTests.swift */; };
 		AABBCC032E7A000000000003 /* PhotoManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABBCC132E7A000000000003 /* PhotoManagerTests.swift */; };
@@ -38,9 +39,11 @@
 		BC7A221C2A1D44090006001B /* UIInterfaceOrientation+Ext.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC7A221B2A1D44090006001B /* UIInterfaceOrientation+Ext.swift */; };
 		BCE473BF2A1C142D00987E5B /* AudioRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCE473BE2A1C142D00987E5B /* AudioRecorder.swift */; };
 		BCE473C12A1C387E00987E5B /* FileNamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCE473C02A1C387E00987E5B /* FileNamer.swift */; };
+		C8F6DD75BE43383602198C92 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5135532112068A8ED467BC2C /* InfoPlist.xcstrings */; };
 		CAFE00012E7C000000000001 /* DeepsiIntentServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAFE00112E7C000000000011 /* DeepsiIntentServices.swift */; };
 		CAFE00022E7C000000000002 /* DeepsiIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAFE00122E7C000000000012 /* DeepsiIntents.swift */; };
 		CAFE00032E7C000000000003 /* AppIntentsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAFE00132E7C000000000013 /* AppIntentsTests.swift */; };
+		D28000F82C21379C6EF9A587 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6507B0931BA7419FFE29B17A /* Localizable.xcstrings */; };
 		FD5C00012E7D000000000001 /* DepthCaptureFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD5C00112E7D000000000011 /* DepthCaptureFormat.swift */; };
 		FD5C00022E7D000000000002 /* DepthCaptureFormatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD5C00122E7D000000000012 /* DepthCaptureFormatTests.swift */; };
 /* End PBXBuildFile section */
@@ -68,9 +71,12 @@
 		0D455C5E2C37233900DB0272 /* FloatUtils.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = FloatUtils.c; sourceTree = "<group>"; };
 		0DC5CD612E79241000CBEE89 /* DeepSi.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = DeepSi.icon; sourceTree = "<group>"; };
 		333C77FB2260469A8BABC74D /* AppStoreRatingManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreRatingManager.swift; sourceTree = "<group>"; };
+		39A815B60706279B6CF726DC /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
+		5135532112068A8ED467BC2C /* InfoPlist.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		5C4400112E7E000000000011 /* ScreenshotMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotMode.swift; sourceTree = "<group>"; };
 		5C4400122E7E000000000012 /* DepthColorizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthColorizer.swift; sourceTree = "<group>"; };
 		5C4400132E7E000000000013 /* ScreenshotModeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotModeTests.swift; sourceTree = "<group>"; };
+		6507B0931BA7419FFE29B17A /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		AABBCC112E7A000000000001 /* FileNamerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileNamerTests.swift; sourceTree = "<group>"; };
 		AABBCC122E7A000000000002 /* AppStoreRatingManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreRatingManagerTests.swift; sourceTree = "<group>"; };
 		AABBCC132E7A000000000003 /* PhotoManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoManagerTests.swift; sourceTree = "<group>"; };
@@ -205,6 +211,9 @@
 				0D455C5D2C37233900DB0272 /* FloatUtils.h */,
 				0D455C5E2C37233900DB0272 /* FloatUtils.c */,
 				0D455C5C2C37233900DB0272 /* Deepsi-Bridging-Header.h */,
+				6507B0931BA7419FFE29B17A /* Localizable.xcstrings */,
+				5135532112068A8ED467BC2C /* InfoPlist.xcstrings */,
+				39A815B60706279B6CF726DC /* AppShortcuts.xcstrings */,
 			);
 			path = Deepsi;
 			sourceTree = "<group>";
@@ -333,6 +342,14 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
+				ja,
+				de,
+				fr,
+				es,
+				ko,
+				"pt-BR",
+				it,
 			);
 			mainGroup = BC30679D2A1AB73900115ABB;
 			packageReferences = (
@@ -372,6 +389,9 @@
 				0DC5CD622E79241000CBEE89 /* DeepSi.icon in Resources */,
 				BC3067B12A1AB73900115ABB /* Preview Assets.xcassets in Resources */,
 				BC3067AE2A1AB73900115ABB /* Assets.xcassets in Resources */,
+				D28000F82C21379C6EF9A587 /* Localizable.xcstrings in Resources */,
+				C8F6DD75BE43383602198C92 /* InfoPlist.xcstrings in Resources */,
+				9FADABEC995E47DF50BE796F /* AppShortcuts.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -8,6 +8,7 @@
 import SwiftUI
 import Photos
 import AVKit
+import MillerKit
 
 struct ContentView: View {
     enum SwipeHVDirection: String {
@@ -34,6 +35,7 @@ struct ContentView: View {
     @State private var cameraIcon: String = "record.circle"
     // Screenshot mode's gallery scene opens the gallery sheet at launch.
     @State private var showGallery: Bool = ScreenshotMode.scene == .gallery
+    @State private var showAbout: Bool = false
 
     private var currentOrientation: UIInterfaceOrientation? {
         guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene else {
@@ -142,10 +144,25 @@ struct ContentView: View {
                     }
                 }
             }
+            VStack {
+                HStack {
+                    Spacer()
+                    Button(action: {
+                        showAbout = true
+                    }) {
+                        Image(systemName: "info").resizable().padding(12)
+                    }.frame(width: 40, height: 40).glassEffect(.regular, in: .circle)
+                    .accessibilityLabel(Text("About DeepSi"))
+                }
+                Spacer()
+            }.padding()
         }
         .tint(.accentColor)
         .sheet(isPresented: $showGallery) {
             GalleryView(isPresented: $showGallery)
+        }
+        .sheet(isPresented: $showAbout) {
+            AboutView(isPresented: $showAbout)
         }
     }
     var ShutterButton: some View {
@@ -165,6 +182,28 @@ struct ContentView: View {
                 self.cameraIcon = "stop.circle"
                 NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.startRecording"), object: nil)
             }))
+    }
+}
+
+/// About/Support sheet: the app's only settings-adjacent surface, so the
+/// MillerKit support + rating sections live here.
+struct AboutView: View {
+    @Binding var isPresented: Bool
+
+    var body: some View {
+        NavigationView {
+            Form {
+                SupportSection(app: .deepSi)
+                LoveThisAppSection(app: .deepSi)
+            }
+            .navigationTitle(Text("About DeepSi"))
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarItems(trailing: Button(action: {
+                isPresented = false
+            }) {
+                Text("Done")
+            })
+        }
     }
 }
 

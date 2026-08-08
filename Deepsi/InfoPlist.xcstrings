@@ -1,0 +1,183 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi needs access to your camera to display a live feed of your environment from your devices lidar sensors"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi 需要访问你的相机，以显示由设备激光雷达传感器采集的环境实时画面"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsiは、デバイスのLiDARセンサーから周囲のライブ映像を表示するために、カメラへのアクセスが必要です"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi benötigt Zugriff auf deine Kamera, um eine Live-Ansicht deiner Umgebung über die LiDAR-Sensoren deines Geräts anzuzeigen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi a besoin d'accéder à votre appareil photo pour afficher en direct votre environnement à partir des capteurs lidar de votre appareil"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi necesita acceder a tu cámara para mostrar una vista en directo de tu entorno mediante los sensores lidar de tu dispositivo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi에서 기기의 라이다 센서로 주변 환경을 실시간으로 표시하려면 카메라 접근 권한이 필요합니다"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Deepsi precisa acessar sua câmera para exibir uma visualização ao vivo do ambiente a partir dos sensores LiDAR do seu dispositivo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi ha bisogno di accedere alla fotocamera per mostrare in tempo reale l'ambiente circostante rilevato dai sensori lidar del dispositivo"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi can use your microphone to add audio to the videos captured using your devices Lidar Sensors"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi 可以使用你的麦克风，为使用设备激光雷达传感器拍摄的视频添加音频"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsiは、デバイスのLiDARセンサーで撮影したビデオに音声を追加するために、マイクを使用できます"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi kann dein Mikrofon verwenden, um Ton zu Videos hinzuzufügen, die mit den LiDAR-Sensoren deines Geräts aufgenommen wurden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi peut utiliser votre micro pour ajouter du son aux vidéos capturées avec les capteurs lidar de votre appareil"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi puede usar tu micrófono para añadir audio a los vídeos capturados con los sensores lidar de tu dispositivo"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi에서 기기의 라이다 센서로 촬영한 비디오에 오디오를 추가하기 위해 마이크를 사용할 수 있습니다"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Deepsi pode usar seu microfone para adicionar áudio aos vídeos capturados com os sensores LiDAR do seu dispositivo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi può usare il microfono per aggiungere audio ai video acquisiti con i sensori Lidar del dispositivo"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi needs access to your photos library to save videos and images captured using the Depth Sensors on your device."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi 需要访问你的照片图库，以保存使用设备深度传感器拍摄的视频和图像。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsiは、デバイスの深度センサーで撮影したビデオや画像を保存するために、写真ライブラリへのアクセスが必要です。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi benötigt Zugriff auf deine Fotomediathek, um Videos und Bilder zu sichern, die mit den Tiefensensoren deines Geräts aufgenommen wurden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi a besoin d'accéder à votre photothèque pour enregistrer les vidéos et les images capturées avec les capteurs de profondeur de votre appareil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi necesita acceder a tu fototeca para guardar vídeos e imágenes capturados con los sensores de profundidad de tu dispositivo."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi에서 기기의 심도 센서로 촬영한 비디오와 이미지를 저장하려면 사진 보관함 접근 권한이 필요합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Deepsi precisa acessar sua biblioteca de fotos para salvar vídeos e imagens capturados com os sensores de profundidade do seu dispositivo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deepsi ha bisogno di accedere alla libreria foto per salvare i video e le immagini acquisiti con i sensori di profondità del dispositivo."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
