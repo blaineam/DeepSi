@@ -44,6 +44,8 @@ night vision, lidar, depth, camera, depth map, colors, offline
 A camera that captures depth data instead of light!
 
 ## whats_new
+Corrected the in-app Privacy Policy and Support links. Both pointed at pages that no longer existed, so neither one opened. They now reach the real privacy policy and a support mailbox that is actually read, and the About screen shows the correct version and build number.
+
 Now fully localized in 8 languages: Simplified Chinese, Japanese, German, French, Spanish, Korean, Brazilian Portuguese, and Italian. Capture, themes, and every screen now read naturally in your language.
 
 New Feedback & Support:
