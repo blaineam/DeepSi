@@ -195,6 +195,9 @@ struct AboutView: View {
             Form {
                 SupportSection(app: .deepSi)
                 LoveThisAppSection(app: .deepSi)
+                // A sheet titled "About DeepSi" that never showed a version or
+                // a privacy policy. AboutSection supplies both.
+                AboutSection(app: .deepSi)
             }
             .navigationTitle(Text("About DeepSi"))
             .navigationBarTitleDisplayMode(.inline)
