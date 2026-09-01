@@ -108,10 +108,12 @@ for entry in "${DEVICES[@]}"; do
     launch_scene() {
         xcrun simctl terminate "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
         sleep 0.4
+        # shellcheck disable=SC2206
+        local extra=(${CAP_EXTRA_LAUNCH_ARGS:-})
         xcrun simctl launch "$UDID" "$BUNDLE_ID" \
             -DeepsiScreenshotMode 1 \
             -DeepsiScreenshotScene "$1" \
-            -DeepsiScreenshotFixtures "$FIXTURES" >/dev/null
+            -DeepsiScreenshotFixtures "$FIXTURES" ${extra[@]+"${extra[@]}"} >/dev/null
     }
     shot() { cap_screenshot "$UDID" "$DEVICE_OUT/$1.png" "${2:-$SETTLE}"; }
 
@@ -130,6 +132,19 @@ for entry in "${DEVICES[@]}"; do
 
     # 3. The DeepSi album (sheet animation → longer settle)
     launch_scene gallery;   shot 03-gallery 8
+
+
+    # Localized hero captures (CAP_LOCALES=big8) → <rawKey>/<locale>/
+    if [[ "$OUTPUT_KEY" == iphone* ]] && [ -n "$(cap_locales)" ]; then
+        for LOCALE in $(cap_locales); do
+            echo "  — locale $LOCALE"
+            mkdir -p "$DEVICE_OUT/$LOCALE"
+            export CAP_EXTRA_LAUNCH_ARGS="$(cap_locale_args "$LOCALE")"
+            launch_scene live-blue; cap_screenshot "$UDID" "$DEVICE_OUT/$LOCALE/01-live-blue.png" "$SETTLE"
+            launch_scene live-alt;  cap_screenshot "$UDID" "$DEVICE_OUT/$LOCALE/02-live-alt.png" "$SETTLE"
+            unset CAP_EXTRA_LAUNCH_ARGS
+        done
+    fi
 
     cap_teardown "$UDID" "$BUNDLE_ID"
     # Dedicated capture device: park it again so it doesn't sit booted.
