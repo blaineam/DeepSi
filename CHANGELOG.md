@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.3.1] — 2026-09-01
+
+Maintenance release: refreshed, fully localized App Store screenshots across all eight additional languages, and small under-the-hood refinements.
+
 ## Unreleased — 1.2.0 (build 8)
 
 ### Internal (screenshot tooling)

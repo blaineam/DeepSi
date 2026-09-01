@@ -44,19 +44,7 @@ night vision, lidar, depth, camera, depth map, colors, offline
 A camera that captures depth data instead of light!
 
 ## whats_new
-Corrected the in-app Privacy Policy and Support links. Both pointed at pages that no longer existed, so neither one opened. They now reach the real privacy policy and a support mailbox that is actually read, and the About screen shows the correct version and build number.
-
-Now fully localized in 8 languages: Simplified Chinese, Japanese, German, French, Spanish, Korean, Brazilian Portuguese, and Italian. Capture, themes, and every screen now read naturally in your language.
-
-New Feedback & Support:
-- A new About screen lets you contact the developer directly from the app to ask a question or report an issue.
-- Spotted an awkward translation? Send translation feedback in one tap and help make DeepSi better in your language.
-
-Rating improvements:
-- The rate-DeepSi prompt now appears at a sensible moment and no longer disables itself forever after one dismissal.
-
-Also in this release:
-- Stability and reliability improvements throughout.
+Small fixes and refinements under the hood.
 
 ## marketing_url
 https://wemiller.com/apps/deepsi/

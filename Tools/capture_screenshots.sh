@@ -139,13 +139,14 @@ for entry in "${DEVICES[@]}"; do
 
 
     # Localized hero captures (CAP_LOCALES=big8) → <rawKey>/<locale>/
-    if [[ "$OUTPUT_KEY" == iphone* ]] && [ -n "$(cap_locales)" ]; then
+    if [ -n "$(cap_locales)" ]; then
         for LOCALE in $(cap_locales); do
             echo "  — locale $LOCALE"
             mkdir -p "$DEVICE_OUT/$LOCALE"
             export CAP_EXTRA_LAUNCH_ARGS="$(cap_locale_args "$LOCALE")"
             launch_scene live-blue; cap_screenshot "$UDID" "$DEVICE_OUT/$LOCALE/01-live-blue.png" "$SETTLE"
             launch_scene live-alt;  cap_screenshot "$UDID" "$DEVICE_OUT/$LOCALE/02-live-alt.png" "$SETTLE"
+            launch_scene gallery;   cap_screenshot "$UDID" "$DEVICE_OUT/$LOCALE/03-gallery.png" 8
             unset CAP_EXTRA_LAUNCH_ARGS
         done
     fi

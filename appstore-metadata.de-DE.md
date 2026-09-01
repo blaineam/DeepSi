@@ -46,19 +46,7 @@ Nachtsicht,LiDAR,Tiefe,Kamera,Tiefenkarte,3D Scan,Farben,offline
 Eine Kamera, die Tiefendaten statt Licht erfasst!
 
 ## whats_new
-Die In-App-Links zu Datenschutzrichtlinie und Support wurden korrigiert. Beide verwiesen auf Seiten, die es nicht mehr gab, sodass sich keiner der beiden öffnen ließ. Sie führen jetzt zur echten Datenschutzrichtlinie und zu einem Support-Postfach, das tatsächlich gelesen wird. Außerdem zeigt der „Über"-Bildschirm die korrekte Versions- und Build-Nummer an.
-
-Jetzt vollständig in 8 Sprachen lokalisiert: Chinesisch (vereinfacht), Japanisch, Deutsch, Französisch, Spanisch, Koreanisch, brasilianisches Portugiesisch und Italienisch. Aufnahme, Farbschemata und jeder Bildschirm lesen sich jetzt natürlich in deiner Sprache.
-
-Neu: Feedback & Support
-- Ein neuer „Über"-Bildschirm ermöglicht es dir, den Entwickler direkt aus der App zu kontaktieren – für Fragen oder Problemmeldungen.
-- Eine Übersetzung klingt holprig? Sende mit einem Tippen Feedback zur Übersetzung und hilf mit, DeepSi in deiner Sprache besser zu machen.
-
-Verbesserte Bewertungsabfrage:
-- Die Aufforderung zum Bewerten von DeepSi erscheint jetzt zu einem passenden Zeitpunkt und deaktiviert sich nicht mehr für immer, wenn du sie einmal ausblendest.
-
-Außerdem in dieser Version:
-- Verbesserungen bei Stabilität und Zuverlässigkeit in der gesamten App.
+Kleine Korrekturen und Verfeinerungen unter der Haube.
 
 ## marketing_url
 https://wemiller.com/apps/deepsi/

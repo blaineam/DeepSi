@@ -46,19 +46,7 @@ vision nocturne,lidar,profondeur,carte de profondeur,caméra 3D,couleurs,hors li
 Un appareil photo qui capture la profondeur au lieu de la lumière !
 
 ## whats_new
-Corrigé les liens Politique de confidentialité et Assistance dans l'app. Tous deux pointaient vers des pages qui n'existaient plus et ne s'ouvraient donc pas. Ils mènent désormais à la véritable politique de confidentialité et à une boîte d'assistance réellement consultée, et l'écran À propos affiche le bon numéro de version et de build.
-
-Désormais entièrement localisée en 8 langues : chinois simplifié, japonais, allemand, français, espagnol, coréen, portugais brésilien et italien. La capture, les thèmes et chaque écran s'affichent naturellement dans votre langue.
-
-Retours et assistance :
-- Un nouvel écran À propos vous permet de contacter directement le développeur depuis l'app pour poser une question ou signaler un problème.
-- Une traduction vous semble maladroite ? Envoyez vos remarques d'un simple geste et aidez-nous à améliorer DeepSi dans votre langue.
-
-Améliorations de la demande d'avis :
-- L'invitation à noter DeepSi apparaît désormais au bon moment et ne se désactive plus définitivement après un premier refus.
-
-Également dans cette version :
-- Améliorations de la stabilité et de la fiabilité dans toute l'app.
+Petites corrections et améliorations internes.
 
 ## marketing_url
 https://wemiller.com/apps/deepsi/
