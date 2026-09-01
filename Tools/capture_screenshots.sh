@@ -36,6 +36,10 @@ cd "$PROJECT_ROOT"
 source "$PROJECT_ROOT/../../_shared/screenshots/capture-lib.sh"
 
 BUNDLE_ID="com.blainemiller.Deepsi"
+# iPadOS prints the FOREGROUND app's own name in the status bar — name it so
+# the OCR leak guard only rejects OTHER apps' names (DeepSi iPad legs were
+# false-positiving on their own name).
+export CAP_APP_NAME="DeepSi"
 SCHEME="Deepsi"
 PROJECT="Deepsi.xcodeproj"
 FIXTURES="$PROJECT_ROOT/docs/screenshot-fixtures"
