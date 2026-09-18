@@ -67,4 +67,4 @@ new_territories: yes
 
 ## price
 <!-- Base-territory (USA) customer price — applied by: rocket price "Deepsi" --apply -->
-1.99
+free
