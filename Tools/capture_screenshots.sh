@@ -83,6 +83,71 @@ sys.exit('device type \"$dtype_name\" not found')
     echo "$udid"
 }
 
+# Every listing locale gets its OWN complete set: <rawKey>/<locale>/ uploads
+# as that locale's whole set (the uploader deletes first), so all three
+# scenes are captured per locale. Default is the full Big-8 — a run without
+# it used to wipe the locale dirs and leave English-only raws behind.
+CAP_LOCALES="${CAP_LOCALES:-big8}"
+
+# System language per locale (not just -AppleLanguages): the iPad status
+# bar prints the weekday/date in the SYSTEM language, and system chrome
+# must match the app. Needs a reboot to take.
+set_system_locale() {
+    local udid="$1" loc="$2" lang region
+    case "$loc" in
+        en-US)   lang="en";      region="en_US" ;;
+        zh-Hans) lang="zh-Hans"; region="zh_CN" ;;
+        pt-BR)   lang="pt-BR";   region="pt_BR" ;;
+        it)      lang="it";      region="it_IT" ;;
+        ja)      lang="ja";      region="ja_JP" ;;
+        ko)      lang="ko";      region="ko_KR" ;;
+        *)       lang="${loc%%-*}"; region="${loc//-/_}" ;;
+    esac
+    xcrun simctl spawn "$udid" defaults write -g AppleLanguages -array "$lang"
+    xcrun simctl spawn "$udid" defaults write -g AppleLocale -string "$region"
+    xcrun simctl shutdown "$udid" >/dev/null 2>&1 || true
+    xcrun simctl boot "$udid"
+    xcrun simctl bootstatus "$udid" >/dev/null 2>&1 || true
+    sleep 3
+    cap_clean_statusbar "$udid" "$BUNDLE_ID"
+    # Brand look: dark appearance → the depth gradient runs black → theme.
+    xcrun simctl ui "$udid" appearance dark
+}
+
+# Keep a frame only once two consecutive captures are byte-identical (no
+# sheet/Dynamic-Island animation mid-flight), and refuse blank/splash frames.
+stable_shot() {
+    local udid="$1" out="$2" settle="$3" tmpd prev="" cur i
+    tmpd="$(mktemp -d)"
+    sleep "$settle"
+    for i in $(seq 1 12); do
+        xcrun simctl io "$udid" screenshot "$tmpd/$i.png" >/dev/null 2>&1 \
+            || { echo "  ✗ simctl screenshot failed" >&2; rm -rf "$tmpd"; return 1; }
+        cur="$(md5 -q "$tmpd/$i.png")"
+        if [ -n "$prev" ] && [ "$cur" = "$prev" ]; then
+            python3 - "$tmpd/$i.png" <<'PY' || { echo "  ✗ $(basename "$out"): blank/splash frame" >&2; rm -rf "$tmpd"; return 1; }
+import sys
+from PIL import Image, ImageStat
+im = Image.open(sys.argv[1]).convert("L")
+w, h = im.size
+body = im.crop((0, int(h * 0.08), w, h))
+sys.exit(0 if ImageStat.Stat(body).stddev[0] > 6 else 1)
+PY
+            mkdir -p "$(dirname "$out")"
+            mv -f "$tmpd/$i.png" "$out"
+            rm -rf "$tmpd"
+            cap_verify_statusbar "$out" || { echo "  ✗ $(basename "$out") status-bar leak" >&2; return 1; }
+            echo "  → ${out#$OUT_DIR/}"
+            return 0
+        fi
+        prev="$cur"
+        sleep 2
+    done
+    rm -rf "$tmpd"
+    echo "  ✗ $(basename "$out"): never settled (two identical frames)" >&2
+    return 1
+}
+
 for entry in "${DEVICES[@]}"; do
     DEVICE_NAME="${entry%%:*}"
     OUTPUT_KEY="${entry##*:}"
@@ -93,10 +158,10 @@ for entry in "${DEVICES[@]}"; do
     echo "==> $DEVICE_NAME"
     UDID="$(resolve_shot_udid "$DEVICE_NAME")"
     echo "  UDID: $UDID (DeepSi Shots)"
+    # Always shut the dedicated device down, even when a capture aborts.
+    trap 'xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true' EXIT
     cap_boot "$UDID"
     cap_clean_statusbar "$UDID"
-    # Brand look: dark appearance → the depth gradient runs black → theme.
-    xcrun simctl ui "$UDID" appearance dark
 
     echo "  Building…"
     # Derived data in /tmp (never inside the repo working tree).
@@ -114,46 +179,49 @@ for entry in "${DEVICES[@]}"; do
         sleep 0.4
         # shellcheck disable=SC2206
         local extra=(${CAP_EXTRA_LAUNCH_ARGS:-})
-        xcrun simctl launch "$UDID" "$BUNDLE_ID" \
-            -DeepsiScreenshotMode 1 \
-            -DeepsiScreenshotScene "$1" \
-            -DeepsiScreenshotFixtures "$FIXTURES" ${extra[@]+"${extra[@]}"} >/dev/null
-    }
-    shot() { cap_screenshot "$UDID" "$DEVICE_OUT/$1.png" "${2:-$SETTLE}"; }
-
-    # Fresh-boot warm-up: SpringBoard replays one-shot banners ("Ready for
-    # Apple Intelligence", …) right after boot — let them appear and
-    # auto-dismiss over a throwaway launch instead of a capture.
-    echo "  Warm-up (post-boot banners)…"
-    launch_scene live-blue
-    sleep 15
-
-    # 1. Live depth view, the wave, default blue theme, capture UI visible
-    launch_scene live-blue; shot 01-live-blue
-
-    # 2. Same capture, orange theme (the swipe-to-retheme story)
-    launch_scene live-alt;  shot 02-live-alt
-
-    # 3. The DeepSi album (sheet animation → longer settle)
-    launch_scene gallery;   shot 03-gallery 8
-
-
-    # Localized hero captures (CAP_LOCALES=big8) → <rawKey>/<locale>/
-    if [ -n "$(cap_locales)" ]; then
-        for LOCALE in $(cap_locales); do
-            echo "  — locale $LOCALE"
-            mkdir -p "$DEVICE_OUT/$LOCALE"
-            export CAP_EXTRA_LAUNCH_ARGS="$(cap_locale_args "$LOCALE")"
-            launch_scene live-blue; cap_screenshot "$UDID" "$DEVICE_OUT/$LOCALE/01-live-blue.png" "$SETTLE"
-            launch_scene live-alt;  cap_screenshot "$UDID" "$DEVICE_OUT/$LOCALE/02-live-alt.png" "$SETTLE"
-            launch_scene gallery;   cap_screenshot "$UDID" "$DEVICE_OUT/$LOCALE/03-gallery.png" 8
-            unset CAP_EXTRA_LAUNCH_ARGS
+        # Right after a reboot SpringBoard can refuse the open (FBS code 4)
+        # for a few seconds — retry instead of aborting the run.
+        local n
+        for n in 1 2 3 4 5 6; do
+            if xcrun simctl launch "$UDID" "$BUNDLE_ID" \
+                -DeepsiScreenshotMode 1 \
+                -DeepsiScreenshotScene "$1" \
+                -DeepsiScreenshotFixtures "$FIXTURES" ${extra[@]+"${extra[@]}"} >/dev/null 2>&1; then
+                return 0
+            fi
+            echo "  launch refused ($n/6) — retrying" >&2
+            sleep 5
         done
-    fi
+        echo "  ✗ could not launch $BUNDLE_ID" >&2
+        return 1
+    }
 
+    # en-US base set at <rawKey>/, then each locale's complete set at
+    # <rawKey>/<locale>/.
+    for LOCALE in en-US $(cap_locales); do
+        if [ "$LOCALE" = "en-US" ]; then DEST="$DEVICE_OUT"; else DEST="$DEVICE_OUT/$LOCALE"; fi
+        echo "  — locale $LOCALE"
+        set_system_locale "$UDID" "$LOCALE"
+        export CAP_EXTRA_LAUNCH_ARGS="$(cap_locale_args "$LOCALE")"
+        # Post-boot warm-up: SpringBoard replays one-shot banners right after
+        # boot — let them play out over a throwaway launch.
+        launch_scene live-blue; sleep 12
+        # 1. Live depth view, the wave, default blue theme, capture UI visible
+        launch_scene live-blue; stable_shot "$UDID" "$DEST/01-live-blue.png" "$SETTLE"
+        # 2. Same capture, orange theme (the swipe-to-retheme story)
+        launch_scene live-alt;  stable_shot "$UDID" "$DEST/02-live-alt.png" "$SETTLE"
+        # 3. The DeepSi album (sheet animation → longer settle)
+        launch_scene gallery;   stable_shot "$UDID" "$DEST/03-gallery.png" 8
+        unset CAP_EXTRA_LAUNCH_ARGS
+    done
+
+    # Leave the device in English for the next run.
+    xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array en
+    xcrun simctl spawn "$UDID" defaults write -g AppleLocale -string en_US
     cap_teardown "$UDID" "$BUNDLE_ID"
     # Dedicated capture device: park it again so it doesn't sit booted.
     xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true
+    trap - EXIT
 done
 
 echo ""

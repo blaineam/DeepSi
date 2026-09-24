@@ -9,33 +9,33 @@ DeepSi
 Night Vision Camera
 
 ## description
-DeepSi is a simple utility app for current generation iPhone that have built in Lidar and TrueDepth cameras that allows you to capture moments where light is not present.
-I turns the depth data from these extra sensors on certain iPhones and iPads into fun photos and videos that demonstrate the shape of various subject matter in front of your device.
+DeepSi is a camera that captures depth instead of light. It turns the depth data from your iPhone or iPad's depth hardware into colorful photos and videos that show the shape of whatever is in front of your device, even in complete darkness.
 
-It can capture photos by single tapping the shutter button.
-It can capture videos by press and holding the shutter button.
-It can change the colors of the video by swiping left or right.
-The colors are also dynamic against your system setting of Light or Dark Mode
-It can switch between a front facing  True Depth camera and a rear  facing True Depth camera.
-It saves all the media to a DeepSi album in your phones photos library.
+DeepSi works with:
+- the LiDAR Scanner on the back of LiDAR-equipped iPhone and iPad models
+- the front TrueDepth camera on Face ID devices
+- dual rear cameras, at lower quality (dual cameras compare two regular images, so they need some light and can't see in complete darkness)
 
-This app uses no third party libraries and does not even make a single network call, it can be used completely offline.
+How it works:
+- Tap the shutter button to take a depth photo.
+- Press and hold the shutter button to record a depth video.
+- Swipe left or right to switch between 12 color themes. Your theme is remembered between launches.
+- The colors follow your system Light or Dark Mode setting.
+- Switch between the front and rear depth cameras with one tap.
+- Everything is saved to a DeepSi album in your Photos library.
 
-It can be used as a rudimentary "night vision" viewfinder.
+It also works as a simple "night vision" viewfinder.
 
 DeepSi also works with Shortcuts and Siri:
-
 - Make Video from Frames turns a set of images into an mp4 (choose 1-120 fps, optionally add an audio track) using DeepSi's own video pipeline.
 - Get Latest Captures hands your most recent DeepSi photos and videos to other Shortcuts actions as files.
 - Read or change the depth Color Theme from Shortcuts - all 12 themes, and a live capture session recolors immediately.
 - "Get my latest DeepSi capture" is available from Spotlight and Siri with no setup.
 
-Your selected color theme now also sticks across launches.
-
-The app is pay once, no subscription and there will never be a subscription.
+No accounts, no tracking and no third-party libraries. DeepSi makes no network calls of its own and works completely offline.
 
 Acknowledgments:
-App Icon Octopus Shape -  Image by Freepik
+App Icon Octopus Shape - Image by Freepik
 
 ## keywords
 night vision, lidar, depth, camera, depth map, colors, offline
@@ -44,7 +44,7 @@ night vision, lidar, depth, camera, depth map, colors, offline
 A camera that captures depth data instead of light!
 
 ## whats_new
-Small fixes and refinements under the hood.
+DeepSi now shows its name with a capital S on your Home Screen, and the App Store screenshots are refreshed in all nine languages. The description now spells out which depth cameras DeepSi works with.
 
 ## marketing_url
 https://wemiller.com/apps/deepsi/

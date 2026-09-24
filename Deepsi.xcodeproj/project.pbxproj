@@ -683,7 +683,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Deepsi/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Deepsi;
+				INFOPLIST_KEY_CFBundleDisplayName = DeepSi;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Deepsi needs access to your camera to display a live feed of your environment from your devices lidar sensors";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Deepsi can use your microphone to add audio to the videos captured using your devices Lidar Sensors";
@@ -698,7 +698,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3.1;
+				MARKETING_VERSION = 1.3.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Deepsi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -725,7 +725,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Deepsi/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Deepsi;
+				INFOPLIST_KEY_CFBundleDisplayName = DeepSi;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Deepsi needs access to your camera to display a live feed of your environment from your devices lidar sensors";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Deepsi can use your microphone to add audio to the videos captured using your devices Lidar Sensors";
@@ -740,7 +740,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3.1;
+				MARKETING_VERSION = 1.3.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Deepsi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.3.2] — 2026-09-24
+
+### Changed
+- **Home Screen name is now "DeepSi"** (capital S, matching the App Store name); it previously read "Deepsi".
+- **App Store screenshots localized for real in all nine listing languages** (iPhone 6.5" and iPad 13"). Every locale now has its own complete set captured with the simulator's system language set to that locale, so the gallery sheet and the iPad status bar render in that language.
+- **Store description rewritten to be accurate**: it lists the three depth sources DeepSi supports (rear LiDAR, the front TrueDepth camera, and dual rear cameras at lower quality that need some light), the 12 color themes, tap for a photo and hold for a video. The old copy described a "rear TrueDepth camera" and a one-time purchase; DeepSi is free.
+
+### Internal (screenshot tooling)
+- `Tools/capture_screenshots.sh` now captures every Big-8 locale by default (a run without `CAP_LOCALES` used to wipe the locale folders and leave English-only raws), sets the simulator's system language per locale and reboots, keeps a frame only after two byte-identical captures, rejects blank/splash frames, retries a launch SpringBoard refuses right after a reboot, and always shuts its simulator down.
+
 ## [1.3.1] — 2026-09-01
 
 Maintenance release: refreshed, fully localized App Store screenshots across all eight additional languages, and small under-the-hood refinements.
