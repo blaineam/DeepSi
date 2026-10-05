@@ -149,21 +149,32 @@ protocol CaptureLibrary {
     func latestCaptures(limit: Int, kind: CaptureKind) async throws -> [CaptureItem]
 }
 
+/// One album fetch result: how many assets matched, and an exporter for
+/// the asset at an index (newest first). A seam so the library logic is
+/// testable without PhotoKit.
+protocol CaptureAssetList {
+    var count: Int { get }
+    func export(at index: Int) async throws -> CaptureItem?
+}
+
+/// The PhotoKit calls DeepsiCaptureLibrary depends on.
+protocol CaptureAssetSource {
+    func requestAuthorization() async -> PHAuthorizationStatus
+    /// Assets of the named album matching `options`, or nil when no such
+    /// album exists.
+    func assets(inAlbumNamed name: String, options: PHFetchOptions) -> CaptureAssetList?
+}
+
 final class DeepsiCaptureLibrary: CaptureLibrary {
     private let albumName = "DeepSi"
+    private let source: CaptureAssetSource
 
-    func latestCaptures(limit: Int, kind: CaptureKind) async throws -> [CaptureItem] {
-        let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
-        guard status == .authorized || status == .limited else {
-            throw DeepsiIntentError.photosNotAuthorized
-        }
+    init(source: CaptureAssetSource = PhotoKitCaptureSource()) {
+        self.source = source
+    }
 
-        let albumOptions = PHFetchOptions()
-        albumOptions.predicate = NSPredicate(format: "title = %@", albumName)
-        guard let album = PHAssetCollection.fetchAssetCollections(with: .album, subtype: .any, options: albumOptions).firstObject else {
-            throw DeepsiIntentError.noCaptures
-        }
-
+    /// Newest-first, optionally filtered to one media type.
+    static func assetFetchOptions(kind: CaptureKind) -> PHFetchOptions {
         let assetOptions = PHFetchOptions()
         assetOptions.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
         switch kind {
@@ -171,20 +182,57 @@ final class DeepsiCaptureLibrary: CaptureLibrary {
         case .videos: assetOptions.predicate = NSPredicate(format: "mediaType = %d", PHAssetMediaType.video.rawValue)
         case .any: break
         }
-        let fetchResult = PHAsset.fetchAssets(in: album, options: assetOptions)
+        return assetOptions
+    }
+
+    static func filename(localIdentifier: String, isVideo: Bool) -> String {
+        "DeepSi \(localIdentifier.prefix(8)).\(isVideo ? "mp4" : "jpg")"
+    }
+
+    func latestCaptures(limit: Int, kind: CaptureKind) async throws -> [CaptureItem] {
+        let status = await source.requestAuthorization()
+        guard status == .authorized || status == .limited else {
+            throw DeepsiIntentError.photosNotAuthorized
+        }
+
+        guard let fetchResult = source.assets(inAlbumNamed: albumName, options: Self.assetFetchOptions(kind: kind)) else {
+            throw DeepsiIntentError.noCaptures
+        }
 
         var items: [CaptureItem] = []
         for index in 0..<min(limit, fetchResult.count) {
-            let asset = fetchResult.object(at: index)
-            if let item = try await export(asset: asset) {
+            if let item = try await fetchResult.export(at: index) {
                 items.append(item)
             }
         }
         guard !items.isEmpty else { throw DeepsiIntentError.noCaptures }
         return items
     }
+}
 
-    private func export(asset: PHAsset) async throws -> CaptureItem? {
+/// Production CaptureAssetSource: PHPhotoLibrary + PHImageManager.
+struct PhotoKitCaptureSource: CaptureAssetSource {
+    func requestAuthorization() async -> PHAuthorizationStatus {
+        await PHPhotoLibrary.requestAuthorization(for: .readWrite)
+    }
+
+    func assets(inAlbumNamed name: String, options: PHFetchOptions) -> CaptureAssetList? {
+        let albumOptions = PHFetchOptions()
+        albumOptions.predicate = NSPredicate(format: "title = %@", name)
+        guard let album = PHAssetCollection.fetchAssetCollections(with: .album, subtype: .any, options: albumOptions).firstObject else {
+            return nil
+        }
+        return PhotoKitAssetList(fetchResult: PHAsset.fetchAssets(in: album, options: options))
+    }
+}
+
+struct PhotoKitAssetList: CaptureAssetList {
+    let fetchResult: PHFetchResult<PHAsset>
+
+    var count: Int { fetchResult.count }
+
+    func export(at index: Int) async throws -> CaptureItem? {
+        let asset = fetchResult.object(at: index)
         if asset.mediaType == .video {
             let options = PHVideoRequestOptions()
             options.isNetworkAccessAllowed = true
@@ -194,7 +242,7 @@ final class DeepsiCaptureLibrary: CaptureLibrary {
                 }
             }
             guard let url, let data = try? Data(contentsOf: url) else { return nil }
-            return CaptureItem(filename: "DeepSi \(asset.localIdentifier.prefix(8)).mp4", data: data, isVideo: true)
+            return CaptureItem(filename: DeepsiCaptureLibrary.filename(localIdentifier: asset.localIdentifier, isVideo: true), data: data, isVideo: true)
         } else {
             let options = PHImageRequestOptions()
             options.deliveryMode = .highQualityFormat
@@ -206,7 +254,7 @@ final class DeepsiCaptureLibrary: CaptureLibrary {
                 }
             }
             guard let data else { return nil }
-            return CaptureItem(filename: "DeepSi \(asset.localIdentifier.prefix(8)).jpg", data: data, isVideo: false)
+            return CaptureItem(filename: DeepsiCaptureLibrary.filename(localIdentifier: asset.localIdentifier, isVideo: false), data: data, isVideo: false)
         }
     }
 }
