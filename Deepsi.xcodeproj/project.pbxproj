@@ -7,6 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C0BFBD65002A8FEE9DFC6757 /* ShareReadinessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BEBD65002A8FEE9DFC6757 /* ShareReadinessTests.swift */; };
+		C0BF7C05580E97277BA8DBF1 /* CaptureLibraryAndIntentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BE7C05580E97277BA8DBF1 /* CaptureLibraryAndIntentTests.swift */; };
+		C0BF9D91B5BEA473B4DA89E7 /* VideoWriterAudioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BE9D91B5BEA473B4DA89E7 /* VideoWriterAudioTests.swift */; };
+		C0BFDB7BDD53CA19245076C1 /* DepthPipelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BEDB7BDD53CA19245076C1 /* DepthPipelineTests.swift */; };
+		C0BFC34408EB54EA85396DB5 /* ColorThemeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BEC34408EB54EA85396DB5 /* ColorThemeTests.swift */; };
+		C0BF9323873BEA378B82AC9D /* DepthMapViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BE9323873BEA378B82AC9D /* DepthMapViewControllerTests.swift */; };
 		C0BF992CAFEAE0E838E03F05 /* PhotoManagerSaveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BE992CAFEAE0E838E03F05 /* PhotoManagerSaveTests.swift */; };
 		0D455C5F2C37233900DB0272 /* FloatUtils.c in Sources */ = {isa = PBXBuildFile; fileRef = 0D455C5E2C37233900DB0272 /* FloatUtils.c */; };
 		0DC5CD622E79241000CBEE89 /* DeepSi.icon in Resources */ = {isa = PBXBuildFile; fileRef = 0DC5CD612E79241000CBEE89 /* DeepSi.icon */; };
@@ -67,6 +73,12 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		C0BEBD65002A8FEE9DFC6757 /* ShareReadinessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareReadinessTests.swift; sourceTree = "<group>"; };
+		C0BE7C05580E97277BA8DBF1 /* CaptureLibraryAndIntentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureLibraryAndIntentTests.swift; sourceTree = "<group>"; };
+		C0BE9D91B5BEA473B4DA89E7 /* VideoWriterAudioTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoWriterAudioTests.swift; sourceTree = "<group>"; };
+		C0BEDB7BDD53CA19245076C1 /* DepthPipelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthPipelineTests.swift; sourceTree = "<group>"; };
+		C0BEC34408EB54EA85396DB5 /* ColorThemeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorThemeTests.swift; sourceTree = "<group>"; };
+		C0BE9323873BEA378B82AC9D /* DepthMapViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthMapViewControllerTests.swift; sourceTree = "<group>"; };
 		C0BE992CAFEAE0E838E03F05 /* PhotoManagerSaveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoManagerSaveTests.swift; sourceTree = "<group>"; };
 		0D455C5C2C37233900DB0272 /* Deepsi-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Deepsi-Bridging-Header.h"; sourceTree = "<group>"; };
 		0D455C5D2C37233900DB0272 /* FloatUtils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FloatUtils.h; sourceTree = "<group>"; };
@@ -143,6 +155,12 @@
 		AABBCC502E7A000000000050 /* DeepsiTests */ = {
 			isa = PBXGroup;
 			children = (
+				C0BEBD65002A8FEE9DFC6757 /* ShareReadinessTests.swift */,
+				C0BE7C05580E97277BA8DBF1 /* CaptureLibraryAndIntentTests.swift */,
+				C0BE9D91B5BEA473B4DA89E7 /* VideoWriterAudioTests.swift */,
+				C0BEDB7BDD53CA19245076C1 /* DepthPipelineTests.swift */,
+				C0BEC34408EB54EA85396DB5 /* ColorThemeTests.swift */,
+				C0BE9323873BEA378B82AC9D /* DepthMapViewControllerTests.swift */,
 				C0BE992CAFEAE0E838E03F05 /* PhotoManagerSaveTests.swift */,
 				CAFE00132E7C000000000013 /* AppIntentsTests.swift */,
 				AABBCC522E7A000000000052 /* Extensions */,
@@ -405,6 +423,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0BFBD65002A8FEE9DFC6757 /* ShareReadinessTests.swift in Sources */,
+				C0BF7C05580E97277BA8DBF1 /* CaptureLibraryAndIntentTests.swift in Sources */,
+				C0BF9D91B5BEA473B4DA89E7 /* VideoWriterAudioTests.swift in Sources */,
+				C0BFDB7BDD53CA19245076C1 /* DepthPipelineTests.swift in Sources */,
+				C0BFC34408EB54EA85396DB5 /* ColorThemeTests.swift in Sources */,
+				C0BF9323873BEA378B82AC9D /* DepthMapViewControllerTests.swift in Sources */,
 				C0BF992CAFEAE0E838E03F05 /* PhotoManagerSaveTests.swift in Sources */,
 				AABBCC012E7A000000000001 /* FileNamerTests.swift in Sources */,
 				CAFE00032E7C000000000003 /* AppIntentsTests.swift in Sources */,

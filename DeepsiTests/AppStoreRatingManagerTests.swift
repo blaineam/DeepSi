@@ -194,4 +194,73 @@ final class AppStoreRatingManagerTests: XCTestCase {
 
         XCTAssertTrue(instance1 === instance2, "Shared instances should be the same object")
     }
+
+    // MARK: - Positive path / cooldown
+
+    private func meetAllThresholds() {
+        UserDefaults.standard.set(Date(timeIntervalSinceNow: -8 * 24 * 60 * 60), forKey: firstLaunchDateKey)
+        for _ in 0..<10 { manager.incrementLaunchCount() }
+        for _ in 0..<3 { manager.incrementSignificantActionCount() }
+    }
+
+    func testAllThresholdsMet_requestsReviewAndRecordsIt() {
+        meetAllThresholds()
+        XCTAssertFalse(UserDefaults.standard.bool(forKey: hasRequestedReviewKey))
+
+        manager.requestReviewIfAppropriate()
+
+        XCTAssertTrue(UserDefaults.standard.bool(forKey: hasRequestedReviewKey))
+        let stamped = UserDefaults.standard.object(forKey: lastReviewRequestDateKey) as? Date
+        XCTAssertNotNil(stamped)
+        XCTAssertLessThan(abs(stamped?.timeIntervalSinceNow ?? .infinity), 60)
+    }
+
+    func testExactlyAtThresholds_requests() {
+        // 10 launches, 7 days, 3 actions are inclusive minimums.
+        UserDefaults.standard.set(Date(timeIntervalSinceNow: -7 * 24 * 60 * 60 - 60), forKey: firstLaunchDateKey)
+        for _ in 0..<10 { manager.incrementLaunchCount() }
+        for _ in 0..<3 { manager.incrementSignificantActionCount() }
+        manager.requestReviewIfAppropriate()
+        XCTAssertNotNil(UserDefaults.standard.object(forKey: lastReviewRequestDateKey))
+    }
+
+    func testSecondRequestWithinCooldown_doesNotReRequest() {
+        meetAllThresholds()
+        manager.requestReviewIfAppropriate()
+        let first = UserDefaults.standard.object(forKey: lastReviewRequestDateKey) as? Date
+        XCTAssertNotNil(first)
+
+        for _ in 0..<5 { manager.incrementSignificantActionCount() }
+        manager.requestReviewIfAppropriate()
+
+        XCTAssertEqual(UserDefaults.standard.object(forKey: lastReviewRequestDateKey) as? Date, first,
+                       "a second prompt inside the 120-day cooldown must not be requested")
+    }
+
+    func testRequestAllowedAgainAfterCooldown() {
+        meetAllThresholds()
+        let old = Date(timeIntervalSinceNow: -121 * 24 * 60 * 60)
+        UserDefaults.standard.set(true, forKey: hasRequestedReviewKey)
+        UserDefaults.standard.set(old, forKey: lastReviewRequestDateKey)
+
+        manager.requestReviewIfAppropriate()
+
+        let stamped = UserDefaults.standard.object(forKey: lastReviewRequestDateKey) as? Date
+        XCTAssertNotEqual(stamped, old)
+        XCTAssertLessThan(abs(stamped?.timeIntervalSinceNow ?? .infinity), 60)
+    }
+
+    func testLegacyRequestedFlagWithoutDate_seedsCooldownInsteadOfRequesting() {
+        meetAllThresholds()
+        UserDefaults.standard.set(true, forKey: hasRequestedReviewKey)
+        UserDefaults.standard.removeObject(forKey: lastReviewRequestDateKey)
+
+        manager.requestReviewIfAppropriate()
+
+        let seeded = UserDefaults.standard.object(forKey: lastReviewRequestDateKey) as? Date
+        XCTAssertNotNil(seeded, "the cooldown clock starts for legacy installs")
+        // And the seeded date now blocks an immediate retry.
+        manager.requestReviewIfAppropriate()
+        XCTAssertEqual(UserDefaults.standard.object(forKey: lastReviewRequestDateKey) as? Date, seeded)
+    }
 }

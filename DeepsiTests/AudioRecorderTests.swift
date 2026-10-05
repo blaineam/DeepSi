@@ -115,4 +115,53 @@ final class AudioRecorderTests: XCTestCase {
         XCTAssertNotNil(audioRecorder as AVAudioRecorderDelegate?,
                         "AudioRecorder should conform to AVAudioRecorderDelegate")
     }
+
+    // MARK: - Delegate -> completion
+
+    /// An idle AVAudioRecorder to pass as the delegate's sender (never records).
+    private func dummyRecorder(_ url: URL) -> AVAudioRecorder {
+        try! AVAudioRecorder(url: url, settings: [
+            AVFormatIDKey: kAudioFormatMPEG4AAC,
+            AVSampleRateKey: 44_100.0,
+            AVNumberOfChannelsKey: 2,
+        ])
+    }
+
+    func testFinishedSuccessfully_completesWithTheRecordedFile() {
+        let file = URL(fileURLWithPath: "/tmp/DEEPSI-Audio-x.m4a")
+        audioRecorder.audioFilename = file
+        var received: URL?
+        audioRecorder.completion = { received = $0 }
+
+        audioRecorder.audioRecorderDidFinishRecording(dummyRecorder(file), successfully: true)
+
+        XCTAssertEqual(received, file)
+    }
+
+    func testFinishedUnsuccessfully_completesWithNil() {
+        let file = URL(fileURLWithPath: "/tmp/DEEPSI-Audio-y.m4a")
+        audioRecorder.audioFilename = file
+        var called = false
+        var received: URL? = file
+        audioRecorder.completion = { called = true; received = $0 }
+
+        audioRecorder.audioRecorderDidFinishRecording(dummyRecorder(file), successfully: false)
+
+        XCTAssertTrue(called, "completion must fire")
+        XCTAssertNil(received, "a failed recording yields no file")
+    }
+
+    func testStopReplacesThePreviousCompletion() {
+        var firstCalls = 0, secondCalls = 0
+        audioRecorder.stop { _ in firstCalls += 1 }
+        audioRecorder.stop { _ in secondCalls += 1 }
+        XCTAssertEqual(firstCalls, 1)
+        XCTAssertEqual(secondCalls, 1)
+
+        // A late delegate callback goes only to the most recent stop().
+        audioRecorder.audioFilename = URL(fileURLWithPath: "/tmp/z.m4a")
+        audioRecorder.audioRecorderDidFinishRecording(dummyRecorder(URL(fileURLWithPath: "/tmp/z.m4a")), successfully: true)
+        XCTAssertEqual(firstCalls, 1)
+        XCTAssertEqual(secondCalls, 2)
+    }
 }
