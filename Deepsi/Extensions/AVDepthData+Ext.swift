@@ -69,6 +69,10 @@ extension CVPixelBuffer {
          let maxValue = vDSP.maximum(targetVector)
          let minValue = vDSP.minimum(targetVector)
          let subtractVector = vDSP.add(-minValue, targetVector)
+         // A flat map (max == min, e.g. a covered front camera) has no
+         // range to stretch: dividing by zero filled it with NaN. Every
+         // value equals the minimum, so it normalizes to 0.
+         guard maxValue > minValue else { return subtractVector }
 
          let result = vDSP.divide(subtractVector, maxValue - minValue)
         return result
