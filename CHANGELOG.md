@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Saving a capture no longer waits forever when Photos access is denied or the DeepSi album can't be created; the save now reports the failure.
+- A front-camera frame with no depth variation (e.g. a covered camera) no longer renders as invalid (NaN) depth.
+- A second video composed within the same second as the previous one (a quick re-recording or two Make Video shortcut runs) no longer fails with "Cannot Save".
+
+### Internal (tests)
+- Unit suite grew from 126 to 229 tests: the recording/photo state machine, the depth colorize pipeline over synthetic depth data, color theme cycling and persistence, PhotoManager and the capture library through injected fakes, the VideoWriter audio mux and the real video composer.
+- UI tests rewritten with real assertions in the hermetic screenshot mode, now also run on iPad; new offline localization lint.
+
 ## [1.3.2] — 2026-09-24
 
 ### Changed

@@ -20,34 +20,69 @@ export default {
   root: fileURLToPath(new URL('.', import.meta.url)),
 
   suites: {
-    // ── The hermetic unit suite (126 tests: VideoWriter, PhotoManager, AudioRecorder,
-    //    DepthCaptureFormat, FileNamer, ScreenshotMode, the App Intents layer).
+    // Destinations are pinned to a concrete runtime (OS=27.0): this machine
+    // carries several iOS runtimes exposing identically-named devices, and an
+    // unpinned `OS=latest` name was ambiguous enough to hang xcodebuild before
+    // the first test (see scripts/coverage-check.sh, which resolves a UDID).
+
+    // ── The hermetic unit suite: capture/recording state machine (stubbed
+    //    capture), depth colorize pipeline over synthetic AVDepthData, color
+    //    themes, PhotoManager via a fake PhotoLibraryClient, VideoWriter incl.
+    //    the audio mux, the real DeepsiVideoComposer, DeepsiCaptureLibrary via a
+    //    fake asset source, App Intents, AudioRecorder, rating prompt.
     unit: {
       type: 'xcodebuild-test',
       project: 'Deepsi.xcodeproj',
       scheme: 'Deepsi',
-      destination: 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=latest',
+      destination: 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=27.0',
+      derivedDataPath: '/tmp/coverage-dd-deepsi-unit',
       extraArgs: ['-only-testing:DeepsiTests', '-parallel-testing-enabled', 'NO'],
-      description: 'DeepsiTests hermetic unit suite (126 tests)',
+      description: 'DeepsiTests hermetic unit suite (iPhone 17 Pro Max, iOS 27.0)',
     },
 
-    // ── The UI suite. These are REAL XCUITest assertions (shutter/gallery/detail
-    //    navigation, rotation, zoom, share sheet) — not a screenshot rig. The
-    //    screenshot capture tool is a separate shell entry point
-    //    (Tools/capture_screenshots.sh, driven by -DeepsiScreenshotMode) and is
-    //    deliberately NOT a suite: it is a capture tool, not a test.
+    // ── The UI suite: XCUITests launched in the hermetic screenshot mode
+    //    (-DeepsiScreenshotMode 1: no AVCaptureSession, so no hardware alert;
+    //    the depth view and the mock gallery render the real fixture captures
+    //    in docs/screenshot-fixtures). Asserts control placement in portrait
+    //    and both landscapes, About (version) and Gallery sheets + Done, the
+    //    mock album grid / video badge, theme cycling by swipe, and the
+    //    shutter's long-press record / tap stop state. The asset detail/share
+    //    screen needs real PHAssets and is covered at unit level instead.
+    //    The screenshot capture tool (Tools/capture_screenshots.sh) is a
+    //    separate entry point and deliberately NOT a suite.
     //
     //    Unsigned is fine here — DeepSi touches no keychain, no App Group, and no
     //    entitlement-gated surface, so there is nothing for an unsigned build to
-    //    silently no-op. Parallel testing is off to match the repo's own runner
-    //    (the UI tests share one app instance and one Photos state).
+    //    silently no-op. Parallel testing is off to match the repo's own runner.
     ui: {
       type: 'xcodebuild-test',
       project: 'Deepsi.xcodeproj',
       scheme: 'Deepsi',
-      destination: 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=latest',
+      destination: 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=27.0',
       extraArgs: ['-only-testing:DeepsiUITests', '-parallel-testing-enabled', 'NO'],
-      description: 'DeepsiUITests on the iPhone 17 Pro Max simulator',
+      tags: ['ui'],
+      description: 'DeepsiUITests on the iPhone 17 Pro Max simulator (iOS 27.0)',
+    },
+
+    // ── iPadOS ships too, and its sheet presentation and rotation layouts
+    //    differ from the phone's — same UI tests on an iPad.
+    'ui-ipad': {
+      type: 'xcodebuild-test',
+      project: 'Deepsi.xcodeproj',
+      scheme: 'Deepsi',
+      destination: 'platform=iOS Simulator,name=iPad Pro 13-inch (M5),OS=27.0',
+      extraArgs: ['-only-testing:DeepsiUITests', '-parallel-testing-enabled', 'NO'],
+      tags: ['ui'],
+      description: 'DeepsiUITests on iPad Pro 13-inch (M5) (landscape/sheet layouts)',
+    },
+
+    // ── String-catalog completeness for the eight shipped translations, format
+    //    specifier parity, and the camera/microphone/photo-library usage
+    //    strings (a missing one is a review rejection and a TCC crash).
+    l10n: {
+      type: 'cmd',
+      cmd: './scripts/check-l10n.sh',
+      description: 'xcstrings completeness for the Big-8 + usage strings',
     },
 
     // ── The app-logic coverage ratchet, and also the archive-time gate
@@ -57,9 +92,9 @@ export default {
     //    ratchet and is why it is a separate suite rather than folded into `unit`.
     //
     //    The script resolves a concrete simulator UDID rather than passing a bare
-    //    `name=`: this machine carries three iOS runtimes (26.5 plus TWO distinct
-    //    27.0 builds) exposing identically-named devices, and the unpinned name it
-    //    used to pass made the destination ambiguous — the run hung or died with
+    //    `name=`: this machine carries several iOS runtimes exposing
+    //    identically-named devices, and the unpinned name it used to pass made the
+    //    destination ambiguous — the run hung or died with
     //    "Mach error -308 (ipc/mig) server died" before a single test executed.
     //
     //    Unsigned, deliberately, and safe here for the same reason as `ui` above:
@@ -68,7 +103,7 @@ export default {
     coverage: {
       type: 'cmd',
       cmd: './scripts/coverage-check.sh',
-      description: 'app-logic coverage ratchet (min 34%)',
+      description: 'app-logic coverage ratchet (see MIN_COVERAGE in the script)',
     },
   },
 
@@ -76,8 +111,9 @@ export default {
   // go straight to the Photos library), so `soren migrate Deepsi` has nothing to run.
   // Left unset intentionally rather than pointed at an unrelated suite.
 
-  // Release gate: both suites green. Note that live depth capture itself is
-  // DEVICE-ONLY (LiDAR/TrueDepth), so neither suite exercises the real capture
-  // pipeline — that still needs a hardware pass before shipping.
-  release: { requireGreen: ['unit', 'ui', 'coverage'] },
+  // Release gate: every suite green. Live depth capture itself is DEVICE-ONLY
+  // (LiDAR/TrueDepth/dual camera — AVCaptureSession, DepthFormatPicker's
+  // device format walk, the hardware alerts), so no suite exercises the real
+  // sensor stream; that still needs a hardware pass before shipping.
+  release: { requireGreen: ['unit', 'ui', 'ui-ipad', 'l10n', 'coverage'] },
 };

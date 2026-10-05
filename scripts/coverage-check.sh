@@ -34,8 +34,10 @@ set -euo pipefail
 
 # ── The ratchet. Only raise, never lower. ──
 # Measured 34.75% app-logic on 2026-06-11 (after the VideoWriter end-to-end
-# tests landed: 2% → 38% on that file). MIN = floor of the measurement.
-MIN_COVERAGE="${MIN_COVERAGE:-34}"
+# tests landed: 2% → 38% on that file). Measured 81.81% on 2026-10-05 after
+# the capture state machine / depth pipeline / PhotoManager / audio mux /
+# capture library tests landed (from 45.20%). MIN = floor of the measurement.
+MIN_COVERAGE="${MIN_COVERAGE:-81}"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DD="/tmp/deepsi-coverage-dd"
