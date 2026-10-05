@@ -73,15 +73,16 @@ class PhotoManager {
         library.fetchAlbum(named: albumName)
     }
 
-    private func createAlbum(completion: @escaping (Bool) -> ()) {
+    private func createAlbum(completion: @escaping (Bool, Error?) -> ()) {
         library.createAlbum(named: self.albumName) { (result, error) in
             if let error = error {
                 #if DEBUG
                 print("error: \(error.localizedDescription)")
                 #endif
+                completion(false, error)
             } else {
                 self.album = self.getAlbum()
-                completion(result)
+                completion(result, nil)
             }
         }
     }
@@ -97,7 +98,9 @@ class PhotoManager {
     func save(_ image: UIImage, completion: @escaping (Bool, Error?) -> ()) {
         library.requestAuthorization { status in
             guard status == .authorized else {
-                // fail and redirect to app settings
+                // Report the failure — previously the completion was never
+                // called here, so callers waited forever.
+                completion(false, nil)
                 return
             }
 
@@ -108,7 +111,13 @@ class PhotoManager {
                 return
             }
 
-            self.createAlbum(completion: { _ in
+            self.createAlbum(completion: { _, createError in
+                if let createError {
+                    // Album creation failed: report it instead of silently
+                    // dropping the completion.
+                    completion(false, createError)
+                    return
+                }
                 self.add(image: image) { (result, error) in
                     completion(result, error)
                 }
@@ -119,7 +128,9 @@ class PhotoManager {
     func save(_ url: URL, completion: @escaping (Bool, Error?) -> ()) {
         library.requestAuthorization { status in
             guard status == .authorized else {
-                // fail and redirect to app settings
+                // Report the failure — previously the completion was never
+                // called here, so callers waited forever.
+                completion(false, nil)
                 return
             }
 
@@ -130,7 +141,13 @@ class PhotoManager {
                 return
             }
 
-            self.createAlbum(completion: { _ in
+            self.createAlbum(completion: { _, createError in
+                if let createError {
+                    // Album creation failed: report it instead of silently
+                    // dropping the completion.
+                    completion(false, createError)
+                    return
+                }
                 self.add(url: url) { (result, error) in
                     completion(result, error)
                 }
