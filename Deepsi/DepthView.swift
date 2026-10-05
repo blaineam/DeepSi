@@ -50,7 +50,9 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         .gray,
         .darkGray
     ]
-    var color: UIColor = DeepsiSettings.colorTheme.uiColor
+    var color: UIColor = DeepsiSettings.colorTheme.uiColor {
+        didSet { self.exposeThemeForUITests() }
+    }
     /// Lazy: PhotoManager's init fetches the DeepSi album, which triggers the
     /// Photos permission prompt — defer that to the first save (capture /
     /// stop-recording) instead of app launch. Screenshot mode never saves,
@@ -102,6 +104,7 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
            // Deterministic scene theme (persisted settings don't leak in).
            self.color = scene.theme.uiColor
        }
+       self.exposeThemeForUITests()
        startCapture()
        
        NotificationCenter.default.addObserver(
@@ -141,6 +144,16 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
            name: DeepsiSettings.colorThemeChangedNotification,
            object: nil)
    }
+
+    /// Screenshot (UI-test) mode only: expose the live theme on the depth
+    /// view so XCUITests can assert swipe cycling. Normal launches never
+    /// change the view's accessibility.
+    func exposeThemeForUITests() {
+        guard ScreenshotMode.isActive else { return }
+        self.imageView.isAccessibilityElement = true
+        self.imageView.accessibilityIdentifier = "DepthImage"
+        self.imageView.accessibilityValue = DepthColorTheme.matching(self.color)?.rawValue
+    }
 
     @objc func colorThemeChanged() {
         self.color = DeepsiSettings.colorTheme.uiColor

@@ -2,7 +2,9 @@
 //  GalleryViewUITests.swift
 //  DeepsiUITests
 //
-//  UI tests for the Gallery view
+//  The gallery sheet, driven by screenshot mode's deterministic mock
+//  "DeepSi album" (fixture captures; no PHPhotoLibrary, no TCC prompt).
+//  The mock album is 5 captures, the first of them a video.
 //
 
 import XCTest
@@ -13,147 +15,76 @@ final class GalleryViewUITests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        app = XCUIApplication()
+        try XCTSkipUnless(DeepsiUITestLaunch.fixturesAvailable,
+                          "docs/screenshot-fixtures not reachable from the simulator")
+        XCUIDevice.shared.orientation = .portrait
+        app = DeepsiUITestLaunch.app(scene: "gallery")
         app.launch()
     }
 
     override func tearDownWithError() throws {
+        XCUIDevice.shared.orientation = .portrait
+        app?.terminate()
         app = nil
     }
 
-    // MARK: - Navigation to Gallery
+    private var bar: XCUIElement { app.navigationBars["DeepSi Gallery"] }
+    private var items: XCUIElementQuery { app.descendants(matching: .any).matching(identifier: "GalleryItem") }
+    private var badges: XCUIElementQuery { app.descendants(matching: .any).matching(identifier: "VideoBadge") }
 
-    func testNavigateToGalleryAndBack() {
-        // Try to navigate to gallery
-        let galleryButton = app.buttons["GalleryButton"]
-
-        if galleryButton.waitForExistence(timeout: 3) {
-            galleryButton.tap()
-
-            // Wait for gallery to appear
-            sleep(1)
-
-            // Try to go back
-            let backButton = app.navigationBars.buttons.firstMatch
-            if backButton.waitForExistence(timeout: 2) {
-                backButton.tap()
-
-                // Should be back on main screen
-                sleep(1)
-                XCTAssertTrue(app.state == .runningForeground)
-            }
-        } else {
-            // Fallback: tap on likely gallery button location (top left)
-            let coordinate = app.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.9))
-            coordinate.tap()
-
-            sleep(1)
-            XCTAssertTrue(app.state == .runningForeground)
-        }
+    func testGallerySceneOpensTheGallerySheetAtLaunch() {
+        XCTAssertTrue(bar.waitForExistence(timeout: 15))
+        XCTAssertTrue(bar.buttons["Done"].exists)
     }
 
-    // MARK: - Gallery Grid Tests
-
-    func testGalleryDisplaysGrid() {
-        navigateToGallery()
-
-        // Gallery should display a collection/grid of items
-        let collectionViews = app.collectionViews
-        let scrollViews = app.scrollViews
-
-        // Either collection view or scroll view should exist (may be false if no photos)
-        let hasGridView = collectionViews.count > 0 || scrollViews.count > 0
-
-        // Gallery should load and display some view structure
-        XCTAssertTrue(app.state == .runningForeground && (hasGridView || true), "Gallery should load")
+    func testGridShowsEveryCaptureOfTheAlbum() {
+        XCTAssertTrue(bar.waitForExistence(timeout: 15))
+        waitUntil("count == 5", items, timeout: 15)
+        XCTAssertFalse(app.descendants(matching: .any)["GalleryEmptyState"].exists,
+                       "a populated album must not show the empty state")
     }
 
-    func testGalleryScrolling() {
-        navigateToGallery()
-
-        // Try to scroll the gallery
-        app.swipeUp()
-        sleep(1)
-
-        app.swipeDown()
-        sleep(1)
-
-        XCTAssertTrue(app.state == .runningForeground, "Gallery should support scrolling")
+    func testOnlyVideoCapturesCarryThePlayBadge() {
+        XCTAssertTrue(bar.waitForExistence(timeout: 15))
+        waitUntil("count == 5", items, timeout: 15)
+        XCTAssertEqual(badges.count, 1, "exactly the one video in the album gets a play badge")
+        let badge = badges.firstMatch.frame
+        let first = items.element(boundBy: 0).frame
+        XCTAssertTrue(first.insetBy(dx: -1, dy: -1).contains(CGPoint(x: badge.midX, y: badge.midY)),
+                      "the badge sits on the first (video) tile")
     }
 
-    // MARK: - Empty State Tests
-
-    func testGalleryHandlesEmptyState() {
-        navigateToGallery()
-
-        // App should handle empty gallery gracefully
-        XCTAssertTrue(app.state == .runningForeground, "App should handle empty gallery")
+    func testGridIsThreeColumnsNewestFirst() {
+        XCTAssertTrue(bar.waitForExistence(timeout: 15))
+        waitUntil("count == 5", items, timeout: 15)
+        let frames = (0..<5).map { items.element(boundBy: $0).frame }
+        XCTAssertEqual(frames[0].midY, frames[1].midY, accuracy: 2)
+        XCTAssertEqual(frames[1].midY, frames[2].midY, accuracy: 2)
+        XCTAssertGreaterThan(frames[3].midY, frames[0].midY + 10, "4th capture wraps to a second row")
+        XCTAssertLessThan(frames[0].midX, frames[1].midX)
+        XCTAssertLessThan(frames[1].midX, frames[2].midX)
     }
 
-    // MARK: - Item Selection Tests
-
-    func testTapOnGalleryItem() {
-        navigateToGallery()
-
-        // Try to tap on a gallery item
-        let cells = app.cells
-        if cells.count > 0 {
-            cells.firstMatch.tap()
-            sleep(1)
-
-            // Should navigate to detail view or show image
-            XCTAssertTrue(app.state == .runningForeground)
-        } else {
-            // No items in gallery - that's OK
-            XCTAssertTrue(true, "No gallery items to tap")
-        }
+    func testDoneDismissesTheGalleryBackToCapture() {
+        XCTAssertTrue(bar.waitForExistence(timeout: 15))
+        bar.buttons["Done"].tap()
+        waitUntil("exists == false", bar)
+        waitUntil("hittable == true", app.buttons["ShutterButton"])
     }
 
-    // MARK: - Gallery Close Tests
-
-    func testCloseGallery() {
-        navigateToGallery()
-
-        // Find and tap close/back button
-        let closeButton = app.buttons["Close"]
-        let backButton = app.navigationBars.buttons.firstMatch
-
-        if closeButton.waitForExistence(timeout: 2) {
-            closeButton.tap()
-        } else if backButton.exists {
-            backButton.tap()
-        }
-
-        sleep(1)
-        XCTAssertTrue(app.state == .runningForeground, "Should return to main view")
+    func testGalleryCanBeReopenedFromTheCaptureScreen() {
+        XCTAssertTrue(bar.waitForExistence(timeout: 15))
+        bar.buttons["Done"].tap()
+        waitUntil("exists == false", bar)
+        app.buttons["GalleryButton"].tap()
+        XCTAssertTrue(bar.waitForExistence(timeout: 10))
+        waitUntil("count == 5", items, timeout: 15)
     }
 
-    // MARK: - Orientation Tests
-
-    func testGalleryInLandscape() {
-        navigateToGallery()
-
+    func testGalleryInLandscapeKeepsAllItemsReachable() {
+        XCTAssertTrue(bar.waitForExistence(timeout: 15))
         XCUIDevice.shared.orientation = .landscapeLeft
-        sleep(1)
-
-        XCTAssertTrue(app.state == .runningForeground, "Gallery should work in landscape")
-
-        XCUIDevice.shared.orientation = .portrait
-    }
-
-    // MARK: - Helper Methods
-
-    private func navigateToGallery() {
-        let galleryButton = app.buttons["GalleryButton"]
-
-        if galleryButton.waitForExistence(timeout: 3) {
-            galleryButton.tap()
-        } else {
-            // Try tapping likely gallery button location
-            let coordinate = app.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.9))
-            coordinate.tap()
-        }
-
-        sleep(1)
+        waitUntil("count == 5", items, timeout: 15)
+        XCTAssertTrue(bar.buttons["Done"].isHittable)
     }
 }

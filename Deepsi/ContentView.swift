@@ -85,10 +85,12 @@ struct ContentView: View {
                             }) {
                                 Image(systemName: "photo").resizable().padding(15)
                             }.frame(width: 50, height: 50).glassEffect(.regular, in: .circle)
+                            .accessibilityIdentifier("GalleryButton")
                             Spacer()
                             Button(action: {}) {
                                 Image(systemName: self.cameraIcon).resizable().padding(15)
                             }.frame(width: 70, height: 70).glassEffect(.regular, in: .circle)
+                            .accessibilityIdentifier("ShutterButton")
                             .simultaneousGesture(TapGesture().onEnded({ _ in
                                 if recording {
                                     self.recording = false
@@ -108,6 +110,7 @@ struct ContentView: View {
                             }) {
                                 Image(systemName: "arrow.triangle.2.circlepath.camera").resizable().padding(15)
                             }.frame(width: 50, height: 50).glassEffect(.regular, in: .circle)
+                            .accessibilityIdentifier("CameraToggleButton")
                             Spacer()
                         }
                     }
@@ -123,6 +126,7 @@ struct ContentView: View {
                                 }) {
                                     Image(systemName: "arrow.triangle.2.circlepath.camera").resizable().padding(15)
                                 }.frame(width: 50, height: 50).glassEffect(.regular, in: .circle)
+                                .accessibilityIdentifier("CameraToggleButton")
                                 Spacer()
                                 self.ShutterButton
                                 Spacer()
@@ -131,6 +135,7 @@ struct ContentView: View {
                                 }) {
                                     Image(systemName: "photo").resizable().padding(15)
                                 }.frame(width: 50, height: 50).glassEffect(.regular, in: .circle)
+                                .accessibilityIdentifier("GalleryButton")
                                 Spacer()
                             }
                         }
@@ -142,6 +147,7 @@ struct ContentView: View {
                                 }) {
                                     Image(systemName: "photo.circle").resizable().padding(15)
                                 }.frame(width: 50, height: 50).glassEffect(.regular, in: .circle)
+                                .accessibilityIdentifier("GalleryButton")
                                 Spacer()
                                 self.ShutterButton
                                 Spacer()
@@ -150,6 +156,7 @@ struct ContentView: View {
                                 }) {
                                     Image(systemName: "arrow.triangle.2.circlepath.camera").resizable().padding(15)
                                 }.frame(width: 50, height: 50).glassEffect(.regular, in: .circle)
+                                .accessibilityIdentifier("CameraToggleButton")
                                 Spacer()
                             }
                             Spacer()
@@ -166,6 +173,7 @@ struct ContentView: View {
                         Image(systemName: "info").resizable().padding(12)
                     }.frame(width: 40, height: 40).glassEffect(.regular, in: .circle)
                     .accessibilityLabel(Text("About DeepSi"))
+                    .accessibilityIdentifier("AboutButton")
                 }
                 Spacer()
             }.padding()
@@ -182,6 +190,7 @@ struct ContentView: View {
         return Button(action: {}) {
             Image(systemName: self.cameraIcon).resizable().padding(15)
         }.frame(width: 70, height: 70).glassEffect(.regular, in: .circle)
+            .accessibilityIdentifier("ShutterButton")
             .simultaneousGesture(TapGesture().onEnded({ _ in
                 if recording {
                     self.recording = false
@@ -268,6 +277,7 @@ struct GalleryView: View {
                             .foregroundColor(.gray)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .accessibilityIdentifier("GalleryEmptyState")
                 } else {
                     ScrollView {
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 8) {
@@ -363,11 +373,14 @@ struct MockGalleryItemView: View {
                         Image(systemName: "play.circle.fill")
                             .foregroundColor(.white)
                             .font(.title2)
+                            .accessibilityIdentifier("VideoBadge")
                         Spacer()
                     }
                     .padding(8)
                 } : nil
             )
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("GalleryItem")
     }
 }
 
@@ -395,6 +408,7 @@ struct GalleryItemView: View {
                                 Image(systemName: "play.circle.fill")
                                     .foregroundColor(.white)
                                     .font(.title2)
+                                    .accessibilityIdentifier("VideoBadge")
                                 Spacer()
                             }
                             .padding(8)
