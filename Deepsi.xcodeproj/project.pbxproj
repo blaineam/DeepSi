@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C0BF992CAFEAE0E838E03F05 /* PhotoManagerSaveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BE992CAFEAE0E838E03F05 /* PhotoManagerSaveTests.swift */; };
 		0D455C5F2C37233900DB0272 /* FloatUtils.c in Sources */ = {isa = PBXBuildFile; fileRef = 0D455C5E2C37233900DB0272 /* FloatUtils.c */; };
 		0DC5CD622E79241000CBEE89 /* DeepSi.icon in Resources */ = {isa = PBXBuildFile; fileRef = 0DC5CD612E79241000CBEE89 /* DeepSi.icon */; };
 		205E2AEEC38F4FB58B817304 /* AppStoreRatingManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 333C77FB2260469A8BABC74D /* AppStoreRatingManager.swift */; };
@@ -66,6 +67,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		C0BE992CAFEAE0E838E03F05 /* PhotoManagerSaveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoManagerSaveTests.swift; sourceTree = "<group>"; };
 		0D455C5C2C37233900DB0272 /* Deepsi-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Deepsi-Bridging-Header.h"; sourceTree = "<group>"; };
 		0D455C5D2C37233900DB0272 /* FloatUtils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FloatUtils.h; sourceTree = "<group>"; };
 		0D455C5E2C37233900DB0272 /* FloatUtils.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = FloatUtils.c; sourceTree = "<group>"; };
@@ -141,6 +143,7 @@
 		AABBCC502E7A000000000050 /* DeepsiTests */ = {
 			isa = PBXGroup;
 			children = (
+				C0BE992CAFEAE0E838E03F05 /* PhotoManagerSaveTests.swift */,
 				CAFE00132E7C000000000013 /* AppIntentsTests.swift */,
 				AABBCC522E7A000000000052 /* Extensions */,
 				AABBCC112E7A000000000001 /* FileNamerTests.swift */,
@@ -402,6 +405,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0BF992CAFEAE0E838E03F05 /* PhotoManagerSaveTests.swift in Sources */,
 				AABBCC012E7A000000000001 /* FileNamerTests.swift in Sources */,
 				CAFE00032E7C000000000003 /* AppIntentsTests.swift in Sources */,
 				AABBCC022E7A000000000002 /* AppStoreRatingManagerTests.swift in Sources */,
