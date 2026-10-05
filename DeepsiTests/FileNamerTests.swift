@@ -121,4 +121,17 @@ final class FileNamerTests: XCTestCase {
         XCTAssertTrue(url.isFileURL, "Should return a file URL")
         XCTAssertFalse(url.lastPathComponent.isEmpty, "Filename should not be empty")
     }
+
+    func testSameSecondNameDoesNotReuseAnExistingFile() throws {
+        let first = fileNamer.new(name: "Collide", ext: "mp4")
+        try Data([1]).write(to: first)
+        defer { try? FileManager.default.removeItem(at: first) }
+
+        let second = fileNamer.new(name: "Collide", ext: "mp4")
+
+        XCTAssertNotEqual(second, first, "a file already at the path must never be targeted again")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: second.path))
+        XCTAssertTrue(second.lastPathComponent.hasPrefix("DEEPSI-Collide-"))
+        XCTAssertEqual(second.pathExtension, "mp4")
+    }
 }
