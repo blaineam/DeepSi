@@ -153,7 +153,15 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         // capped throughput at ~22-24 fps while the output discarded the
         // late backlog. Only the final UIImageView assignment touches main.
         guard let image = depthData.depthMapTransformedImage(orientation: self.capturedOrientation, viewPort: self.capturedViewPort, colorTheme: self.color, rearCamera: self.rearCamera) else { return }
-        if self.recording, let presentationTime = self.frameClock.presentationTime(forDeliveredSeconds: timestamp.seconds) {
+        self.handleColorizedFrame(image, deliveredSeconds: timestamp.seconds)
+    }
+
+    /// Per-frame bookkeeping after colorize, on `dataOutputQueue`: appends
+    /// the frame to the recording (when one is running) and shows it.
+    /// Split out of the delegate callback so the recording state machine is
+    /// testable without camera hardware.
+    func handleColorizedFrame(_ image: UIImage, deliveredSeconds: Double) {
+        if self.recording, let presentationTime = self.frameClock.presentationTime(forDeliveredSeconds: deliveredSeconds) {
             // Real delivery PTS (not an assumed 1/60 grid) — playback speed
             // is correct at whatever rate the sensor actually achieved.
             self.frames.append([

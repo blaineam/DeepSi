@@ -16,19 +16,35 @@ struct ContentView: View {
     }
 
     func detectDirection(value: DragGesture.Value) -> SwipeHVDirection {
-          if value.startLocation.x < value.location.x - 24 {
+        Self.direction(from: value.startLocation, to: value.location)
+    }
+
+    /// Pure gesture classification (24 pt threshold, horizontal first).
+    /// NB: the case names are historical — a finger moving RIGHT yields
+    /// `.left` (→ previous color) and moving LEFT yields `.right` (→ next).
+    static func direction(from start: CGPoint, to end: CGPoint) -> SwipeHVDirection {
+          if start.x < end.x - 24 {
             return .left
           }
-          if value.startLocation.x > value.location.x + 24 {
+          if start.x > end.x + 24 {
             return .right
           }
-          if value.startLocation.y < value.location.y - 24 {
+          if start.y < end.y - 24 {
             return .down
           }
-          if value.startLocation.y > value.location.y + 24 {
+          if start.y > end.y + 24 {
             return .up
           }
         return .none
+    }
+
+    /// The color-cycling notification a classified swipe posts, if any.
+    static func colorNotification(for direction: SwipeHVDirection) -> Notification.Name? {
+        switch direction {
+        case .left: return Notification.Name("DEEPSI.previousColor")
+        case .right: return Notification.Name("DEEPSI.nextColor")
+        default: return nil
+        }
     }
     
     @State private var recording: Bool = false
@@ -53,11 +69,8 @@ struct ContentView: View {
                 print("value ",value.translation.width)
                 #endif
                   let direction = self.detectDirection(value: value)
-                    if direction == .left {
-                        NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.previousColor"), object: nil)
-                    }
-                    if direction == .right {
-                        NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.nextColor"), object: nil)
+                    if let name = Self.colorNotification(for: direction) {
+                        NotificationCenter.default.post(name: name, object: nil)
                     }
                 }
             )
@@ -509,9 +522,21 @@ struct AssetDetailView: View {
     }
     
     private func isMediaReadyForSharing() -> Bool {
-        if asset.mediaType == .image {
-            return image != nil
-        } else if asset.mediaType == .video {
+        Self.isMediaReadyForSharing(mediaType: asset.mediaType,
+                                    imageLoaded: image != nil,
+                                    videoURL: videoURL,
+                                    isLoadingVideo: isLoadingVideo)
+    }
+
+    /// Share-button readiness. Images need their full-size image loaded.
+    /// Videos are ready once loaded OR whenever no load is in flight: a
+    /// video without a URL is (re)requested lazily by shareAsset(), so a
+    /// failed initial load still leaves the button usable as a retry.
+    static func isMediaReadyForSharing(mediaType: PHAssetMediaType, imageLoaded: Bool,
+                                       videoURL: URL?, isLoadingVideo: Bool) -> Bool {
+        if mediaType == .image {
+            return imageLoaded
+        } else if mediaType == .video {
             return videoURL != nil || (!isLoadingVideo && videoURL == nil)
         }
         return false
