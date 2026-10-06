@@ -69,17 +69,33 @@ export default {
     // ── The UI suite: XCUITests launched in the hermetic screenshot mode
     //    (-DeepsiScreenshotMode 1: no AVCaptureSession, so no hardware alert;
     //    the depth view and the mock gallery render the real fixture captures
-    //    in docs/screenshot-fixtures). Asserts control placement in portrait
-    //    and both landscapes, About (version) and Gallery sheets + Done, the
-    //    mock album grid / video badge, theme cycling by swipe, and the
-    //    shutter's long-press record / tap stop state. The asset detail/share
-    //    screen needs real PHAssets and is covered at unit level instead.
+    //    in docs/screenshot-fixtures) with the DEBUG-only UI-test mode layered
+    //    on top (-DeepsiUITestMode 1, Deepsi/Utilities/UITestMode.swift):
+    //    saves go to an in-memory photo library (counted on a "CapturedCount"
+    //    probe — no Photos prompt, nothing written to the simulator's
+    //    library), the microphone is never opened, a recording is fed
+    //    deterministic frames through the real VideoWriter, settings live in a
+    //    volatile defaults suite, the rating prompt is off, animations are
+    //    off, and About's openURL hand-offs are captured ("LastOpenedURL")
+    //    instead of leaving the app.
+    //
+    //    Covers: control placement in portrait and both landscapes; photo
+    //    capture and video record/stop/save (incl. across a rotation); theme
+    //    cycling (full 12-theme wrap) and that swipes don't leak between
+    //    launches; the About sheet's every section/row and each row's URL;
+    //    the gallery grid, video badge, empty state (-DeepsiUITestGallery
+    //    empty); the asset detail screen for a photo and for the fixture
+    //    video, and its share sheet (opened and closed, never used); and the
+    //    bare screenshot rig's scene themes (no UI-test mode).
     //    The screenshot capture tool (Tools/capture_screenshots.sh) is a
     //    separate entry point and deliberately NOT a suite.
     //
     //    Unsigned is fine here — DeepSi touches no keychain, no App Group, and no
     //    entitlement-gated surface, so there is nothing for an unsigned build to
     //    silently no-op. Parallel testing is off to match the repo's own runner.
+    //    `-collect-test-diagnostics never`: xcodebuild otherwise runs `simctl
+    //    diagnose` after the run, which hung for its full 600 s on a loaded
+    //    host (2026-10-06) and turned a 4-minute suite into 14.
     ui: {
       type: 'xcodebuild-test',
       project: 'Deepsi.xcodeproj',
@@ -87,7 +103,8 @@ export default {
       destination: dedicatedSimulator('Deepsi UI iPhone 17 Pro Max', 'com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max')
         ?? 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=27.0',
       shutdownSimulator: true,
-      extraArgs: ['-only-testing:DeepsiUITests', '-parallel-testing-enabled', 'NO'],
+      derivedDataPath: '/tmp/coverage-dd-deepsi-ui',
+      extraArgs: ['-only-testing:DeepsiUITests', '-parallel-testing-enabled', 'NO', '-collect-test-diagnostics', 'never'],
       tags: ['ui'],
       description: 'DeepsiUITests on the iPhone 17 Pro Max simulator (iOS 27.0)',
     },
@@ -101,7 +118,8 @@ export default {
       destination: dedicatedSimulator('Deepsi UI iPad Pro 13-inch (M5)', 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB')
         ?? 'platform=iOS Simulator,name=iPad Pro 13-inch (M5),OS=27.0',
       shutdownSimulator: true,
-      extraArgs: ['-only-testing:DeepsiUITests', '-parallel-testing-enabled', 'NO'],
+      derivedDataPath: '/tmp/coverage-dd-deepsi-ui-ipad',
+      extraArgs: ['-only-testing:DeepsiUITests', '-parallel-testing-enabled', 'NO', '-collect-test-diagnostics', 'never'],
       tags: ['ui'],
       description: 'DeepsiUITests on iPad Pro 13-inch (M5) (landscape/sheet layouts)',
     },
