@@ -11,6 +11,9 @@
 
 import XCTest
 import CoreImage
+import CoreMedia
+import Photos
+import UIKit
 @testable import Deepsi
 
 final class ScreenshotModeTests: XCTestCase {
@@ -175,3 +178,82 @@ final class ScreenshotModeTests: XCTestCase {
                       "no mock album outside screenshot mode")
     }
 }
+
+#if DEBUG
+/// The DEBUG-only UI-test mode layered on the screenshot rig.
+final class UITestModeTests: XCTestCase {
+
+    func testIsActiveRequiresItsOwnFlag() {
+        XCTAssertTrue(UITestMode.isActive(in: ["-DeepsiUITestMode", "1"]))
+        XCTAssertFalse(UITestMode.isActive(in: ["-DeepsiUITestMode", "0"]))
+        XCTAssertFalse(UITestMode.isActive(in: ["-DeepsiScreenshotMode", "1"]),
+                       "the screenshot rig alone is not UI-test mode")
+        XCTAssertFalse(UITestMode.isActive, "the unit-test host never runs in UI-test mode")
+    }
+
+    func testGalleryFixtureDefaultsToPopulated() {
+        XCTAssertEqual(UITestMode.gallery(in: []), .populated)
+        XCTAssertEqual(UITestMode.gallery(in: ["-DeepsiUITestGallery", "empty"]), .empty)
+        XCTAssertEqual(UITestMode.gallery(in: ["-DeepsiUITestGallery", "bogus"]), .populated)
+    }
+
+    func testSyntheticFramesAreOnAnExact30fpsGrid() {
+        let still = UIGraphicsImageRenderer(size: CGSize(width: 4, height: 4)).image { _ in }
+        let frames = UITestMode.syntheticFrames(from: still, count: 4)
+        XCTAssertEqual(frames.count, 4)
+        let seconds = frames.compactMap { ($0["time"] as? CMTime)?.seconds }
+        XCTAssertEqual(seconds, [0, 1.0 / 30, 2.0 / 30, 3.0 / 30].map { ($0 * 600).rounded(.down) / 600 })
+        XCTAssertTrue(frames.allSatisfy { ($0["image"] as? UIImage) === still })
+    }
+
+    func testFixtureVideoURLFindsTheDepthVideo() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let args = ["-DeepsiScreenshotFixtures", dir.path]
+        XCTAssertNil(UITestMode.fixtureVideoURL(in: args))
+        FileManager.default.createFile(atPath: dir.appendingPathComponent("frame-01.png").path, contents: Data())
+        FileManager.default.createFile(atPath: dir.appendingPathComponent("DEEPSI-Video-x.mp4").path, contents: Data())
+        XCTAssertEqual(UITestMode.fixtureVideoURL(in: args)?.lastPathComponent, "DEEPSI-Video-x.mp4")
+    }
+
+    func testInMemoryLibrarySavesThroughPhotoManager() throws {
+        let library = InMemoryPhotoLibrary()
+        let manager = PhotoManager(albumName: "DeepSi", library: library)
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 2, height: 2)).image { _ in }
+        let saved = expectation(description: "image saved")
+        manager.save(image) { ok, error in
+            XCTAssertTrue(ok)
+            XCTAssertNil(error)
+            saved.fulfill()
+        }
+        wait(for: [saved], timeout: 5)
+        XCTAssertEqual(library.savedImages.count, 1)
+
+        let missing = expectation(description: "missing video rejected")
+        manager.save(URL(fileURLWithPath: "/nonexistent/video.mp4")) { ok, _ in
+            XCTAssertFalse(ok, "a video that was never written is not a save")
+            missing.fulfill()
+        }
+        wait(for: [missing], timeout: 5)
+        XCTAssertTrue(library.savedVideos.isEmpty)
+    }
+
+    func testSilentRecorderReportsNoAudio() {
+        let recorder = SilentAudioRecorder()
+        recorder.start()
+        let stopped = expectation(description: "stopped")
+        recorder.stop { url in
+            XCTAssertNil(url)
+            stopped.fulfill()
+        }
+        wait(for: [stopped], timeout: 1)
+    }
+
+    func testDetailMediaTypes() {
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 1, height: 1)).image { _ in }
+        XCTAssertEqual(DetailMedia.image(image).mediaType, .image)
+        XCTAssertEqual(DetailMedia.video(URL(fileURLWithPath: "/tmp/x.mp4")).mediaType, .video)
+    }
+}
+#endif

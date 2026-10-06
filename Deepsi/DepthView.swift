@@ -18,7 +18,7 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
     
     var captureSession: AVCaptureSession?
     var depthOutput: AVCaptureDepthDataOutput?
-    var audioRecorder: AudioRecorder = AudioRecorder()
+    var audioRecorder: AudioRecorder = DepthMapViewController.makeAudioRecorder()
     var imageView: UIImageView = UIImageView()
     /// Confined to `dataOutputQueue` (with `recording`/`frameClock`): the
     /// depth callback appends frames there, start/stopRecording hop onto it.
@@ -57,7 +57,32 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
     /// Photos permission prompt — defer that to the first save (capture /
     /// stop-recording) instead of app launch. Screenshot mode never saves,
     /// so its scenes stay free of TCC dialogs.
-    lazy var photoManager: PhotoManager = PhotoManager(albumName: "DeepSi")
+    lazy var photoManager: PhotoManager = DepthMapViewController.makePhotoManager()
+
+    static func makePhotoManager() -> PhotoManager {
+        #if DEBUG
+        if UITestMode.isActive {
+            return PhotoManager(albumName: "DeepSi", library: InMemoryPhotoLibrary.shared)
+        }
+        #endif
+        return PhotoManager(albumName: "DeepSi")
+    }
+
+    static func makeAudioRecorder() -> AudioRecorder {
+        #if DEBUG
+        if UITestMode.isActive { return SilentAudioRecorder() }
+        #endif
+        return AudioRecorder()
+    }
+
+    /// A capture landed in the library: count it toward the rating prompt.
+    private func noteSuccessfulCapture() {
+        #if DEBUG
+        if UITestMode.isActive { return }
+        #endif
+        AppStoreRatingManager.shared.incrementSignificantActionCount()
+        AppStoreRatingManager.shared.requestReviewIfAppropriate()
+    }
     
     var orientation: UIInterfaceOrientation {
         guard let orientation = self.view.window?.windowScene?.effectiveGeometry.interfaceOrientation else {
@@ -285,11 +310,24 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         // Snapshot the recording state on the capture queue — its sync
         // domain — so no frame append races the hand-off to the writer.
         var captured: [[String:Any]] = []
+        #if DEBUG
+        var wasRecording = false
+        #endif
         self.dataOutputQueue.sync {
+            #if DEBUG
+            wasRecording = self.recording
+            #endif
             self.recording = false
             captured = self.frames
             self.frames = []
         }
+        #if DEBUG
+        // No sensor in the simulator: give a UI-test recording deterministic
+        // frames of the current still so the real VideoWriter path runs.
+        if wasRecording, captured.isEmpty, UITestMode.isActive, let still = self.imageView.image {
+            captured = UITestMode.syntheticFrames(from: still)
+        }
+        #endif
         self.audioRecorder.stop { audioUrl in
             if captured.count > 0 {
                 // Honest metadata: encode at the rate the sensor actually
@@ -314,8 +352,7 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
                         }
                         if saved {
                             // Track successful depth video capture for app store rating
-                            AppStoreRatingManager.shared.incrementSignificantActionCount()
-                            AppStoreRatingManager.shared.requestReviewIfAppropriate()
+                            self.noteSuccessfulCapture()
 
                             DispatchQueue.main.async {
                                 self.imageView.image = self.imageView.image?.withColor(.white)
@@ -336,8 +373,7 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         photoManager.save(image) { saved, error in
             if saved {
                 // Track successful depth photo capture for app store rating
-                AppStoreRatingManager.shared.incrementSignificantActionCount()
-                AppStoreRatingManager.shared.requestReviewIfAppropriate()
+                self.noteSuccessfulCapture()
 
                 DispatchQueue.main.async {
                     self.imageView.image = image.withColor(.white)

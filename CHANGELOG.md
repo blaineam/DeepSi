@@ -10,6 +10,7 @@
 ### Internal (tests)
 - Unit suite grew from 126 to 229 tests: the recording/photo state machine, the depth colorize pipeline over synthetic depth data, color theme cycling and persistence, PhotoManager and the capture library through injected fakes, the VideoWriter audio mux and the real video composer.
 - UI tests rewritten with real assertions in the hermetic screenshot mode, now also run on iPad; new offline localization lint.
+- UI suite grew from 19 to 34 tests per device (iPhone + iPad) via a DEBUG-only UI-test mode: photo capture and video record/stop/save through the real VideoWriter into an in-memory library, the full theme cycle and theme isolation between launches, every About row's destination, the gallery's empty state, and the asset detail screen (photo, video player, share sheet). Screenshot-mode UI runs no longer write theme swipes into the install's settings or prompt for the microphone.
 
 ## [1.3.2] — 2026-09-24
 

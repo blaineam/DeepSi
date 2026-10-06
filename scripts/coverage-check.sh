@@ -14,6 +14,10 @@
 #     DeepsiApp.swift): their coverage comes incidentally from the test HOST
 #     app launching and rendering, which is nondeterministic run-to-run —
 #     unusable under a ratchet, and view bodies aren't unit-testable logic
+#   - the DEBUG-only UI-test harness (Deepsi/Utilities/UITestMode.swift):
+#     test infrastructure that never ships, mostly SwiftUI probe views; the
+#     UI suites exercise it end to end (its parsing and fakes also have unit
+#     tests in UITestModeTests, they just aren't gated here)
 #   - generated code (*/DerivedSources/*, *GeneratedAssetSymbols*)
 #   - previews: no standalone preview files exist; #Preview blocks inside
 #     retained logic files still count against coverage (acceptable noise)
@@ -121,6 +125,7 @@ EXCLUDE = [
     "*/Deepsi/ContentView.swift",
     "*/Deepsi/DepthView.swift",
     "*/Deepsi/DeepsiApp.swift",
+    "*/Deepsi/Utilities/UITestMode.swift",
     "*/DerivedSources/*", "*GeneratedAssetSymbols*",
 ]
 files = {}

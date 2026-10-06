@@ -5,7 +5,11 @@
 //  The main capture screen, launched in the hermetic screenshot mode
 //  (-DeepsiScreenshotMode 1): no AVCaptureSession, so no "Incompatible
 //  Device" alert in the simulator, and the depth view renders a real
-//  fixture capture. Controls are found by accessibility identifier.
+//  fixture capture. On top of it the DEBUG-only UI-test mode
+//  (-DeepsiUITestMode 1, Deepsi/Utilities/UITestMode.swift) swaps in an
+//  in-memory photo library, a silent microphone, volatile settings and an
+//  openURL capture, so nothing leaves the app or prompts for permission.
+//  Controls are found by accessibility identifier.
 //
 
 import XCTest
@@ -23,13 +27,30 @@ enum DeepsiUITestLaunch {
         FileManager.default.fileExists(atPath: fixturesPath + "/frame-01.png")
     }
 
-    static func app(scene: String) -> XCUIApplication {
+    /// - Parameters:
+    ///   - uiTestMode: layer the hermetic UI-test mode over screenshot mode.
+    ///     Pass false only to check the bare screenshot rig itself.
+    ///   - gallery: the UI-test mock album, "populated" (default) or "empty".
+    ///   - scene: the screenshot scene; nil launches screenshot mode with no
+    ///     scene, so the depth view starts on the PERSISTED theme.
+    static func app(scene: String?, uiTestMode: Bool = true, gallery: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = [
+        var arguments = [
             "-DeepsiScreenshotMode", "1",
-            "-DeepsiScreenshotScene", scene,
             "-DeepsiScreenshotFixtures", fixturesPath,
+            "-AppleLanguages", "(en)",
+            "-AppleLocale", "en_US",
         ]
+        if let scene {
+            arguments += ["-DeepsiScreenshotScene", scene]
+        }
+        if uiTestMode {
+            arguments += ["-DeepsiUITestMode", "1"]
+        }
+        if let gallery {
+            arguments += ["-DeepsiUITestGallery", gallery]
+        }
+        app.launchArguments = arguments
         return app
     }
 }
@@ -48,14 +69,16 @@ extension XCTestCase {
         XCTAssertEqual(result, .completed, "timed out waiting for \(predicate)", file: file, line: line)
     }
 
-    /// Dismisses a system permission alert (e.g. microphone) if one shows.
-    func dismissSystemAlertIfPresent(timeout: TimeInterval = 3) {
-        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let alert = springboard.alerts.firstMatch
-        if alert.waitForExistence(timeout: timeout) {
-            // First button is the deny choice ("Don't Allow").
-            alert.buttons.element(boundBy: 0).tap()
-        }
+    /// The UI-test mode's accessibility-only probe elements
+    /// ("CapturedCount", "LastOpenedURL").
+    func probe(_ identifier: String, in app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+    }
+
+    /// Waits until `element`'s accessibility value equals `value`.
+    func waitForValue(_ value: String, of element: XCUIElement, timeout: TimeInterval = 10,
+                      file: StaticString = #filePath, line: UInt = #line) {
+        waitUntil(NSPredicate(format: "value == %@", value), element, timeout: timeout, file: file, line: line)
     }
 }
 
@@ -212,17 +235,19 @@ final class ContentViewUITests: XCTestCase {
 
     func testLongPressStartsRecordingAndTapStopsIt() {
         let shutter = app.buttons["ShutterButton"]
+        XCTAssertEqual(shutter.value as? String, "idle")
         let idleLabel = shutter.label
         XCTAssertFalse(idleLabel.isEmpty)
 
+        // UI-test mode's silent recorder never asks for the microphone, so
+        // no system alert can cover the shutter.
         shutter.press(forDuration: 0.8)
-        dismissSystemAlertIfPresent()
-        waitUntil(NSPredicate(format: "label != %@", idleLabel), shutter)
-        let recordingLabel = shutter.label
-        XCTAssertNotEqual(recordingLabel, idleLabel, "long press switches the shutter to its stop icon")
+        waitForValue("recording", of: shutter)
+        XCTAssertNotEqual(shutter.label, idleLabel, "long press switches the shutter to its stop icon")
 
         shutter.tap()
-        waitUntil(NSPredicate(format: "label == %@", idleLabel), shutter)
+        waitForValue("idle", of: shutter)
+        XCTAssertEqual(shutter.label, idleLabel)
         XCTAssertEqual(app.alerts.count, 0)
     }
 
@@ -232,5 +257,26 @@ final class ContentViewUITests: XCTestCase {
         XCTAssertFalse(app.alerts.firstMatch.waitForExistence(timeout: 2),
                        "toggling must not surface the hardware alert in screenshot mode")
         assertAllControlsHittable()
+    }
+}
+
+/// The bare screenshot rig (Tools/capture_screenshots.sh launches it without
+/// UI-test mode): its scenes must keep rendering the theme they promise.
+final class ScreenshotRigUITests: XCTestCase {
+
+    func testScreenshotSceneLiveAltStartsOnOrange() throws {
+        try XCTSkipUnless(DeepsiUITestLaunch.fixturesAvailable,
+                          "docs/screenshot-fixtures not reachable from the simulator")
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
+        let app = DeepsiUITestLaunch.app(scene: "live-alt", uiTestMode: false)
+        app.launch()
+        defer { app.terminate() }
+        let depth = app.images["DepthImage"]
+        XCTAssertTrue(depth.waitForExistence(timeout: 15))
+        XCTAssertEqual(depth.value as? String, "orange", "scene 02 renders the orange theme")
+        XCTAssertFalse(app.descendants(matching: .any)["CapturedCount"].exists,
+                       "UI-test instrumentation stays off in the bare rig")
+        XCTAssertEqual(app.alerts.count, 0)
     }
 }

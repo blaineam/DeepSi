@@ -91,6 +91,9 @@ struct ContentView: View {
                                 Image(systemName: self.cameraIcon).resizable().padding(15)
                             }.frame(width: 70, height: 70).glassEffect(.regular, in: .circle)
                             .accessibilityIdentifier("ShutterButton")
+                            #if DEBUG
+                            .uiTestValue(recording ? "recording" : "idle")
+                            #endif
                             .simultaneousGesture(TapGesture().onEnded({ _ in
                                 if recording {
                                     self.recording = false
@@ -179,6 +182,9 @@ struct ContentView: View {
             }.padding()
         }
         .tint(.accentColor)
+        #if DEBUG
+        .uiTestInstrumented()
+        #endif
         .sheet(isPresented: $showGallery) {
             GalleryView(isPresented: $showGallery)
         }
@@ -191,6 +197,9 @@ struct ContentView: View {
             Image(systemName: self.cameraIcon).resizable().padding(15)
         }.frame(width: 70, height: 70).glassEffect(.regular, in: .circle)
             .accessibilityIdentifier("ShutterButton")
+            #if DEBUG
+            .uiTestValue(recording ? "recording" : "idle")
+            #endif
             .simultaneousGesture(TapGesture().onEnded({ _ in
                 if recording {
                     self.recording = false
@@ -221,14 +230,19 @@ struct AboutView: View {
                 // a privacy policy. AboutSection supplies both.
                 AboutSection(app: .deepSi)
             }
+            .accessibilityIdentifier("AboutForm")
             .navigationTitle(Text("About DeepSi"))
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarItems(trailing: Button(action: {
                 isPresented = false
             }) {
                 Text("Done")
-            })
+            }
+            .accessibilityIdentifier("AboutDoneButton"))
         }
+        #if DEBUG
+        .uiTestInstrumented()
+        #endif
     }
 }
 
@@ -244,6 +258,10 @@ struct GalleryView: View {
     @State private var isLoading = true
     // Screenshot mode's mock "DeepSi album" (no PHPhotoLibrary access).
     @State private var mockItems: [ScreenshotMode.GalleryItem] = []
+    #if DEBUG
+    /// UI-test mode: the mock tile whose detail is open.
+    @State private var mockDetail: UITestDetailItem?
+    #endif
     @Binding var isPresented: Bool
 
     private let imageManager = PHImageManager.default()
@@ -255,15 +273,25 @@ struct GalleryView: View {
                 if isLoading {
                     ProgressView("Loading photos...")
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .accessibilityIdentifier("GalleryLoading")
                 } else if !mockItems.isEmpty {
                     ScrollView {
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 8) {
                             ForEach(mockItems) { item in
                                 MockGalleryItemView(item: item)
+                                #if DEBUG
+                                    .onTapGesture {
+                                        // Screenshot mode alone keeps the tiles inert.
+                                        guard UITestMode.isActive,
+                                              let media = UITestMode.detailMedia(for: item) else { return }
+                                        mockDetail = UITestDetailItem(media: media)
+                                    }
+                                #endif
                             }
                         }
                         .padding()
                     }
+                    .accessibilityIdentifier("GalleryGrid")
                 } else if assets.isEmpty {
                     VStack {
                         Image(systemName: "photo")
@@ -289,13 +317,15 @@ struct GalleryView: View {
                         }
                         .padding()
                     }
+                    .accessibilityIdentifier("GalleryGrid")
                 }
             }
             .navigationTitle("DeepSi Gallery")
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarItems(trailing: Button("Done") {
                 isPresented = false
-            })
+            }
+            .accessibilityIdentifier("GalleryDoneButton"))
         }
         .sheet(item: Binding<IdentifiableAsset?>(
             get: { selectedAsset.map(IdentifiableAsset.init) },
@@ -303,6 +333,11 @@ struct GalleryView: View {
         )) { identifiableAsset in
             AssetDetailView(asset: identifiableAsset.asset)
         }
+        #if DEBUG
+        .sheet(item: $mockDetail) { detail in
+            AssetDetailView(media: detail.media)
+        }
+        #endif
         .onAppear {
             loadPhotos()
         }
@@ -312,6 +347,14 @@ struct GalleryView: View {
         // Screenshot mode: mock the album fetch entirely — PHPhotoLibrary is
         // never touched, so no permission prompt can cover the scene.
         if ScreenshotMode.isActive {
+            #if DEBUG
+            if UITestMode.isActive, UITestMode.gallery() == .empty {
+                // An empty (or denied / missing) album: the empty state.
+                self.mockItems = []
+                self.isLoading = false
+                return
+            }
+            #endif
             self.mockItems = ScreenshotMode.galleryItems()
             self.isLoading = false
             return
@@ -444,8 +487,25 @@ struct GalleryItemView: View {
     }
 }
 
+/// What AssetDetailView shows. Production always passes a Photos asset; the
+/// in-memory cases let the DEBUG UI-test mode drive the same screen from the
+/// fixture captures (no PHAsset can be minted without the Photos library).
+enum DetailMedia {
+    case asset(PHAsset)
+    case image(UIImage)
+    case video(URL)
+
+    var mediaType: PHAssetMediaType {
+        switch self {
+        case .asset(let asset): return asset.mediaType
+        case .image: return .image
+        case .video: return .video
+        }
+    }
+}
+
 struct AssetDetailView: View {
-    let asset: PHAsset
+    let media: DetailMedia
     @State private var image: UIImage?
     @State private var videoURL: URL?
     @State private var isLoadingVideo = false
@@ -454,21 +514,32 @@ struct AssetDetailView: View {
     @State private var isPreparingShare = false
     
     private let imageManager = PHImageManager.default()
+
+    init(asset: PHAsset) {
+        self.media = .asset(asset)
+    }
+
+    init(media: DetailMedia) {
+        self.media = media
+    }
+
+    private var mediaType: PHAssetMediaType { media.mediaType }
     
     var body: some View {
         NavigationView {
             VStack {
-                if asset.mediaType == .image {
+                if mediaType == .image {
                     if let image = image {
                         Image(uiImage: image)
                             .resizable()
                             .aspectRatio(contentMode: .fit)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .accessibilityIdentifier("AssetDetailImage")
                     } else {
                         ProgressView("Loading image...")
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
-                } else if asset.mediaType == .video {
+                } else if mediaType == .video {
                     if let videoURL = videoURL {
                         VideoPlayerView(url: videoURL)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -490,21 +561,29 @@ struct AssetDetailView: View {
                         .font(.title2)
                 }
             }
+            .accessibilityIdentifier("AssetDetailShareButton")
             .disabled(!isMediaReadyForSharing() || isPreparingShare))
         }
         .sheet(isPresented: $showShareSheet) {
             ShareSheet(activityItems: shareItems)
         }
         .onAppear {
-            if asset.mediaType == .image {
-                loadFullImage()
-            } else if asset.mediaType == .video {
-                loadVideo()
+            switch media {
+            case .asset(let asset):
+                if asset.mediaType == .image {
+                    loadFullImage(asset)
+                } else if asset.mediaType == .video {
+                    loadVideo(asset)
+                }
+            case .image(let loaded):
+                image = loaded
+            case .video(let url):
+                videoURL = url
             }
         }
     }
     
-    private func loadFullImage() {
+    private func loadFullImage(_ asset: PHAsset) {
         let options = PHImageRequestOptions()
         options.deliveryMode = .highQualityFormat
         options.isNetworkAccessAllowed = true
@@ -516,7 +595,7 @@ struct AssetDetailView: View {
         }
     }
     
-    private func loadVideo() {
+    private func loadVideo(_ asset: PHAsset) {
         isLoadingVideo = true
         let options = PHVideoRequestOptions()
         options.isNetworkAccessAllowed = true
@@ -536,7 +615,7 @@ struct AssetDetailView: View {
     }
     
     private func isMediaReadyForSharing() -> Bool {
-        Self.isMediaReadyForSharing(mediaType: asset.mediaType,
+        Self.isMediaReadyForSharing(mediaType: mediaType,
                                     imageLoaded: image != nil,
                                     videoURL: videoURL,
                                     isLoadingVideo: isLoadingVideo)
@@ -566,7 +645,7 @@ struct AssetDetailView: View {
         
         isPreparingShare = true
         
-        if asset.mediaType == .image {
+        if mediaType == .image {
             guard let loadedImage = image else {
                 #if DEBUG
                 print("Image not loaded")
@@ -580,7 +659,7 @@ struct AssetDetailView: View {
             shareItems = [loadedImage]
             isPreparingShare = false
             showShareSheet = true
-        } else if asset.mediaType == .video {
+        } else if mediaType == .video {
             if let loadedVideoURL = videoURL {
                 #if DEBUG
                 print("Sharing video URL")
@@ -590,6 +669,11 @@ struct AssetDetailView: View {
                 showShareSheet = true
             } else {
                 // For videos that haven't been loaded yet, load and share
+                // (only a Photos asset can be missing its URL here).
+                guard case .asset(let asset) = media else {
+                    isPreparingShare = false
+                    return
+                }
                 #if DEBUG
                 print("Loading video for sharing")
                 #endif
@@ -619,6 +703,7 @@ struct VideoPlayerView: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> AVPlayerViewController {
         let controller = AVPlayerViewController()
         controller.player = AVPlayer(url: url)
+        controller.view.accessibilityIdentifier = "AssetDetailVideoPlayer"
         return controller
     }
     
