@@ -14,6 +14,32 @@
 // explicitly to this file's own directory rather than left to default.
 
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+
+// DEDICATED UI SIMULATORS. The default "iPhone 17 Pro Max" / "iPad Pro 13-inch
+// (M5)" devices are shared by every app's suites, and several agents (and Hopps)
+// run UI suites at once; on 2026-10-05 another run's UI tests rotating and
+// relaunching on the same device failed Luma's and Embr's UI suites. The UI
+// suites here run on simulators only Deepsi uses, created on first use on the
+// newest iOS runtime and shut down afterwards (`shutdownSimulator`).
+function dedicatedSimulator(name, deviceType) {
+  try {
+    const list = (...a) => JSON.parse(execFileSync('xcrun', ['simctl', 'list', ...a, '--json'], { encoding: 'utf8' }));
+    for (const devs of Object.values(list('devices').devices)) {
+      const hit = devs.find((d) => d.name === name && d.isAvailable);
+      if (hit) return `platform=iOS Simulator,id=${hit.udid}`;
+    }
+    const runtime = list('runtimes').runtimes
+      .filter((r) => r.platform === 'iOS' && r.isAvailable)
+      .sort((x, y) => x.version.localeCompare(y.version, undefined, { numeric: true }))
+      .pop();
+    if (runtime) {
+      const udid = execFileSync('xcrun', ['simctl', 'create', name, deviceType, runtime.identifier], { encoding: 'utf8' }).trim();
+      return `platform=iOS Simulator,id=${udid}`;
+    }
+  } catch { /* no simctl on this host — fall through */ }
+  return null;
+}
 
 export default {
   name: 'Deepsi',
@@ -58,7 +84,9 @@ export default {
       type: 'xcodebuild-test',
       project: 'Deepsi.xcodeproj',
       scheme: 'Deepsi',
-      destination: 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=27.0',
+      destination: dedicatedSimulator('Deepsi UI iPhone 17 Pro Max', 'com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max')
+        ?? 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=27.0',
+      shutdownSimulator: true,
       extraArgs: ['-only-testing:DeepsiUITests', '-parallel-testing-enabled', 'NO'],
       tags: ['ui'],
       description: 'DeepsiUITests on the iPhone 17 Pro Max simulator (iOS 27.0)',
@@ -70,7 +98,9 @@ export default {
       type: 'xcodebuild-test',
       project: 'Deepsi.xcodeproj',
       scheme: 'Deepsi',
-      destination: 'platform=iOS Simulator,name=iPad Pro 13-inch (M5),OS=27.0',
+      destination: dedicatedSimulator('Deepsi UI iPad Pro 13-inch (M5)', 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB')
+        ?? 'platform=iOS Simulator,name=iPad Pro 13-inch (M5),OS=27.0',
+      shutdownSimulator: true,
       extraArgs: ['-only-testing:DeepsiUITests', '-parallel-testing-enabled', 'NO'],
       tags: ['ui'],
       description: 'DeepsiUITests on iPad Pro 13-inch (M5) (landscape/sheet layouts)',
