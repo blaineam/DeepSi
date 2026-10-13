@@ -53,6 +53,16 @@ struct ContentView: View {
     @State private var showGallery: Bool = ScreenshotMode.scene == .gallery
     @State private var showAbout: Bool = false
 
+    /// Where the landscape control column (shutter, gallery, camera flip) goes. On a phone it follows the
+    /// device like the stock Camera's controls do: trailing in `landscapeRight`, leading in `landscapeLeft`.
+    /// On a tablet-sized canvas — the unfolded iPhone Duo's inner display (~669 pt tall), an iPad — the stock
+    /// Camera keeps the shutter on the RIGHT whichever way it is held, and so does Deepsi: the primary
+    /// controls sit under the right thumb, below the Duo's status column, never on the far left.
+    static func controlsOnTrailingEdge(orientation: UIInterfaceOrientation?, canvas: CGSize) -> Bool {
+        if min(canvas.width, canvas.height) >= 600 { return true }
+        return orientation == .landscapeRight
+    }
+
     private var currentOrientation: UIInterfaceOrientation? {
         guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene else {
             return nil
@@ -119,7 +129,7 @@ struct ContentView: View {
                     }
                 } else {
                     HStack {
-                        if currentOrientation == UIInterfaceOrientation.landscapeRight {
+                        if Self.controlsOnTrailingEdge(orientation: currentOrientation, canvas: geometry.size) {
                             Spacer()
                             
                             VStack {
@@ -142,7 +152,8 @@ struct ContentView: View {
                                 Spacer()
                             }
                         }
-                        if currentOrientation == UIInterfaceOrientation.landscapeLeft {
+                        if currentOrientation == UIInterfaceOrientation.landscapeLeft,
+                           !Self.controlsOnTrailingEdge(orientation: currentOrientation, canvas: geometry.size) {
                             VStack {
                                 Spacer()
                                 Button(action: {
