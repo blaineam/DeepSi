@@ -417,4 +417,39 @@ final class VideoWriterTests: XCTestCase {
         let naturalSize = try await track.load(.naturalSize)
         XCTAssertEqual(naturalSize, size, "Encoded dimensions must equal the source frame dimensions")
     }
+
+    // MARK: - Temp-file hygiene
+
+    private func tempVideoFiles() -> Set<String> {
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: FileManager.default.temporaryDirectory.path)) ?? []
+        return Set(names.filter { $0.hasPrefix("DEEPSI-Video-") })
+    }
+
+    /// A failed composition must not leave a partial mp4 (user media) in tmp.
+    func testFailedWriteLeavesNoPartialVideoBehind() {
+        let before = tempVideoFiles()
+        let exp = expectation(description: "write failed")
+        // Frame 1 has no image: the writer aborts after the file was started.
+        let frames: [[String: Any]] = [
+            ["image": createTestImage(size: CGSize(width: 32, height: 32)), "time": CMTime(value: 0, timescale: 30)],
+            ["time": CMTime(value: 1, timescale: 30)],
+        ]
+        videoWriter.saveVideo(imageArray: frames, fps: 30, size: CGSize(width: 32, height: 32), audio: nil) { url, error in
+            XCTAssertNil(url)
+            XCTAssertNotNil(error)
+            exp.fulfill()
+        }
+        wait(for: [exp], timeout: 30)
+        XCTAssertEqual(tempVideoFiles().subtracting(before), [], "partial video left in the temp directory")
+    }
+
+    func testRemoveTemporaryMediaDeletesFilesAndToleratesNil() throws {
+        let a = FileManager.default.temporaryDirectory.appendingPathComponent("rm-\(UUID().uuidString).mp4")
+        let b = FileManager.default.temporaryDirectory.appendingPathComponent("rm-\(UUID().uuidString).m4a")
+        try Data([1]).write(to: a)
+        try Data([2]).write(to: b)
+        DepthMapViewController.removeTemporaryMedia(a, nil, b)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: a.path))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: b.path))
+    }
 }

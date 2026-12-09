@@ -343,8 +343,14 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
                         print(error.debugDescription)
                         #endif
                     }
-                    guard let videoUrl = url else { return }
+                    guard let videoUrl = url else {
+                        Self.removeTemporaryMedia(audioUrl)
+                        return
+                    }
                     self.photoManager.save(videoUrl) { saved, error in
+                        // The capture now lives in Photos (or the save failed):
+                        // don't leave the raw recording and mic audio in tmp.
+                        Self.removeTemporaryMedia(videoUrl, audioUrl)
                         if error != nil {
                             #if DEBUG
                             print(error.debugDescription)
@@ -361,10 +367,19 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
                     }
                 }
             } else {
+                Self.removeTemporaryMedia(audioUrl)
                 #if DEBUG
                 print("Zero frames captured")
                 #endif
             }
+        }
+    }
+
+    /// Deletes intermediate recordings (mic audio, composed mp4) from the
+    /// temp directory once they are no longer needed.
+    static func removeTemporaryMedia(_ urls: URL?...) {
+        for case let url? in urls {
+            try? FileManager.default.removeItem(at: url)
         }
     }
     

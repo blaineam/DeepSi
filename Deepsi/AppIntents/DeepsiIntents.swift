@@ -56,32 +56,30 @@ struct MakeDepthVideoIntent: AppIntent, ProgressReportingIntent {
 
     func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
         guard !frames.isEmpty else { throw DeepsiIntentError.noFrames }
+        // Every limit is checked BEFORE anything is decoded, written or encoded.
+        guard frames.count <= MakeVideoLimits.maxFrames else { throw DeepsiIntentError.tooManyFrames }
+        guard MakeVideoLimits.fpsRange.contains(fps) else { throw DeepsiIntentError.invalidFrameRate }
+        if let audio, audio.data.count > MakeVideoLimits.maxAudioBytes {
+            throw DeepsiIntentError.audioTooLarge
+        }
         progress.totalUnitCount = Int64(frames.count) + 1
 
         // Load frames sequentially (never concurrently) so the composed
         // video uses EXACTLY the order Shortcuts provided in `frames`.
+        // Every frame (not just the first) is bounded: each one is later
+        // drawn into a full-size pixel buffer.
         var images: [UIImage] = []
         for file in frames {
             guard let image = UIImage(data: file.data) else {
                 throw DeepsiIntentError.invalidImage
             }
+            let frameSize = CGSize(width: image.size.width * image.scale,
+                                   height: image.size.height * image.scale)
+            guard MakeVideoLimits.isValid(frameSize: frameSize) else {
+                throw DeepsiIntentError.imageTooLarge
+            }
             images.append(image)
             progress.completedUnitCount += 1
-        }
-
-        var audioURL: URL?
-        if let audio {
-            // The extension comes from an untrusted, caller-supplied filename:
-            // allow-list it instead of splicing it into a path.
-            let rawExt = (audio.filename as NSString).pathExtension.lowercased()
-            let allowedExts: Set<String> = ["m4a", "aac", "wav", "mp3", "caf", "aif", "aiff", "mp4"]
-            let url = FileNamer().new(name: "IntentAudio", ext: allowedExts.contains(rawExt) ? rawExt : "m4a")
-            do {
-                try audio.data.write(to: url)
-            } catch {
-                throw DeepsiIntentError.invalidAudio
-            }
-            audioURL = url
         }
 
         // UIImage.size is in points: multiply by scale so the video is
@@ -92,27 +90,46 @@ struct MakeDepthVideoIntent: AppIntent, ProgressReportingIntent {
             width: first.size.width * first.scale,
             height: first.size.height * first.scale
         )
-        // Untrusted input: refuse absurd dimensions that would exhaust
-        // memory in the encoder instead of crashing the app.
-        guard pixelSize.width >= 1, pixelSize.height >= 1,
-              pixelSize.width <= 16384, pixelSize.height <= 16384 else {
-            throw DeepsiIntentError.invalidImage
+        guard MakeVideoLimits.estimatedOutputBytes(frameSize: pixelSize, frameCount: images.count, fps: fps)
+                <= Double(MakeVideoLimits.maxEstimatedOutputBytes) else {
+            throw DeepsiIntentError.videoTooLarge
         }
+
+        // Intermediates live in the temp directory; do not leave user media
+        // behind on ANY exit path (success, thrown error or cancellation).
+        var audioURL: URL?
+        var videoURL: URL?
+        defer {
+            if let videoURL { try? FileManager.default.removeItem(at: videoURL) }
+            if let audioURL { try? FileManager.default.removeItem(at: audioURL) }
+        }
+
+        if let audio {
+            // The extension comes from an untrusted, caller-supplied filename:
+            // allow-list it instead of splicing it into a path.
+            let rawExt = (audio.filename as NSString).pathExtension.lowercased()
+            let allowedExts: Set<String> = ["m4a", "aac", "wav", "mp3", "caf", "aif", "aiff", "mp4"]
+            let url = FileNamer().new(name: "IntentAudio", ext: allowedExts.contains(rawExt) ? rawExt : "m4a")
+            audioURL = url
+            do {
+                try audio.data.write(to: url)
+            } catch {
+                throw DeepsiIntentError.invalidAudio
+            }
+        }
+
         let composer = DeepsiIntentServices.makeVideoComposer()
-        let videoURL = try await composer.makeVideo(
+        let composed = try await composer.makeVideo(
             frames: images,
             fps: fps,
             size: pixelSize,
             audio: audioURL
         )
+        videoURL = composed
         progress.completedUnitCount = progress.totalUnitCount
 
-        // Intermediates live in the temp directory; do not leave user media behind.
-        defer {
-            try? FileManager.default.removeItem(at: videoURL)
-            if let audioURL { try? FileManager.default.removeItem(at: audioURL) }
-        }
-        guard let data = try? Data(contentsOf: videoURL) else {
+        // Mapped, not copied: the encoded file can be large.
+        guard let data = try? Data(contentsOf: composed, options: .mappedIfSafe) else {
             throw DeepsiIntentError.videoWriteFailed
         }
         return .result(value: IntentFile(data: data, filename: "DeepSi Video.mp4", type: .mpeg4Movie))
@@ -143,6 +160,10 @@ struct GetLatestCapturesIntent: AppIntent {
         inclusiveRange: (1, 50)
     )
     var count: Int
+
+    /// Exports the user's private photos/videos as files: never allow it
+    /// to run from a locked device (Siri / Shortcuts on the Lock Screen).
+    static var authenticationPolicy: IntentAuthenticationPolicy { .requiresAuthentication }
 
     static var parameterSummary: some ParameterSummary {
         Summary("Get the \(\.$count) latest \(\.$kind) captures")

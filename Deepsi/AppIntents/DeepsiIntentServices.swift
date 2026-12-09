@@ -25,6 +25,11 @@ enum DeepsiIntentError: Error, CustomLocalizedStringResourceConvertible {
     case photosNotAuthorized
     case noCaptures
     case invalidColorTheme(String)
+    case tooManyFrames
+    case imageTooLarge
+    case audioTooLarge
+    case videoTooLarge
+    case invalidFrameRate
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
@@ -40,9 +45,50 @@ enum DeepsiIntentError: Error, CustomLocalizedStringResourceConvertible {
             return "DeepSi doesn't have access to your Photos library. Grant access in Settings."
         case .noCaptures:
             return "No captures were found in your DeepSi album."
+        case .tooManyFrames:
+            return "Too many frames were provided for one video."
+        case .imageTooLarge:
+            return "One of the frame images is too large to make into a video."
+        case .audioTooLarge:
+            return "The audio file is too large."
+        case .videoTooLarge:
+            return "The video would be too large. Use fewer frames or smaller images."
+        case .invalidFrameRate:
+            return "The frame rate must be between 1 and 120."
         case .invalidColorTheme(let value):
             return "\"\(value)\" isn't a DeepSi color theme. Use one of: \(DepthColorTheme.allCases.map(\.rawValue).joined(separator: ", "))."
         }
+    }
+}
+
+// MARK: - Make Video input limits
+
+/// Bounds for the Make Video intent. Its frames and audio come from
+/// whatever a Shortcut (or another app's Shortcuts action) passes in, and the
+/// intent runs in a memory-limited process: unbounded input crashes the
+/// app/extension (jetsam) instead of failing with an error.
+enum MakeVideoLimits {
+    static let maxFrames = 1800
+    /// Longest side of a frame, in pixels.
+    static let maxFrameDimension: CGFloat = 8192
+    /// Pixels per frame (8192 x 4096). One 32-bit pixel buffer of this size is 128 MiB.
+    static let maxFramePixels: CGFloat = 33_554_432
+    static let maxAudioBytes = 128 * 1024 * 1024
+    static let maxEstimatedOutputBytes = 512 * 1024 * 1024
+    static let fpsRange = 1...120
+
+    static func isValid(frameSize size: CGSize) -> Bool {
+        size.width >= 1 && size.height >= 1
+            && size.width <= maxFrameDimension && size.height <= maxFrameDimension
+            && size.width * size.height <= maxFramePixels
+    }
+
+    /// Upper-bound estimate of the encoded file: the writer's average bitrate
+    /// (VideoWriter.bitsPerPixelPerFrame, 1 Mbps floor) over the duration.
+    static func estimatedOutputBytes(frameSize size: CGSize, frameCount: Int, fps: Int) -> Double {
+        let bitrate = max(Double(VideoWriter.minimumAverageBitRate),
+                          VideoWriter.bitsPerPixelPerFrame * Double(size.width) * Double(size.height) * Double(fps))
+        return bitrate / 8 * Double(frameCount) / Double(max(1, fps))
     }
 }
 
@@ -108,6 +154,7 @@ protocol VideoComposing {
 final class DeepsiVideoComposer: VideoComposing {
     func makeVideo(frames: [UIImage], fps: Int, size: CGSize, audio: URL?) async throws -> URL {
         guard !frames.isEmpty else { throw DeepsiIntentError.noFrames }
+        guard MakeVideoLimits.fpsRange.contains(fps) else { throw DeepsiIntentError.invalidFrameRate }
         let scale = CMTimeScale(600)
         let imageArray: [[String: Any]] = frames.enumerated().map { index, image in
             [
@@ -241,7 +288,8 @@ struct PhotoKitAssetList: CaptureAssetList {
                     continuation.resume(returning: (avAsset as? AVURLAsset)?.url)
                 }
             }
-            guard let url, let data = try? Data(contentsOf: url) else { return nil }
+            // Mapped, not copied: a video can be hundreds of MB and up to 50 are exported.
+            guard let url, let data = try? Data(contentsOf: url, options: .mappedIfSafe) else { return nil }
             return CaptureItem(filename: DeepsiCaptureLibrary.filename(localIdentifier: asset.localIdentifier, isVideo: true), data: data, isVideo: true)
         } else {
             let options = PHImageRequestOptions()

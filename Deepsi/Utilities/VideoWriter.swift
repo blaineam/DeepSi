@@ -79,6 +79,11 @@ class VideoWriter {
         let videoURL = fileNamer.new(name: "Video", ext: "mp4")
         self.prepareWriterAndInput(imageArray:imageArray, fps: fps, size:size, videoURL: videoURL, completionHandler: { error in
             guard error == nil else {
+                // Stop the writer/reader and never leave a partial video (user
+                // media) behind in the temp directory.
+                self.assetReader?.cancelReading()
+                self.assetWriter?.cancelWriting()
+                try? FileManager.default.removeItem(at: videoURL)
                 completion(nil, error)
                 return
             }
@@ -87,12 +92,14 @@ class VideoWriter {
                     #if DEBUG
                     print("video save failed")
                     #endif
+                    try? FileManager.default.removeItem(at: videoURL)
                     completion(nil, nil)
                     return }
                 if let writtenError = self.assetWriter?.error {
                     #if DEBUG
                     print("AssetWriter Error: \(writtenError)")
                     #endif
+                    try? FileManager.default.removeItem(at: url)
                     completion(nil, nil)
                     return
                 }

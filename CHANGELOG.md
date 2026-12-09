@@ -4,6 +4,13 @@
 
 ### Security
 - Make Video shortcut: audio file extension is allow-listed, frame dimensions are bounded, and temporary video/audio files are deleted after export.
+- Make Video shortcut limits (second audit): at most 1800 frames, every frame (not only the first) at most 8192 px per side and 8192x4096 px in area (the earlier 16384 px cap still allowed a 1 GiB pixel buffer), audio at most 128 MiB, frame rate re-checked in the intent, and an estimated-output-size cap. Violations fail with a clear error instead of crashing the app.
+- Make Video shortcut no longer leaves the temporary audio file behind when a limit check or the encoder fails (the earlier cleanup only ran on success); a failed encode also cancels the writer and deletes the partial mp4.
+- Get Latest Captures shortcut now requires the device to be unlocked, so Siri/Shortcuts on the Lock Screen cannot export your private DeepSi photos and videos. Exported videos are memory-mapped instead of copied.
+- Recording a depth video now deletes the temporary mp4 and microphone audio once saved to Photos (or if saving fails).
+
+### Fixed (tests)
+- The Make Video audio test asserted the temp audio file still existed after the intent returned, which the earlier cleanup made false; it now checks the file during composition and that it is removed afterwards.
 
 ### Fixed
 - Saving a capture no longer waits forever when Photos access is denied or the DeepSi album can't be created; the save now reports the failure.

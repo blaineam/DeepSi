@@ -19,12 +19,17 @@ final class MockVideoComposer: VideoComposing {
     private(set) var lastFps: Int?
     private(set) var lastSize: CGSize?
     private(set) var lastAudio: URL?
+    /// Whether the audio temp file existed (with these bytes) when the composer ran.
+    private(set) var audioExistedDuringCompose = false
+    var callCount = 0
 
     func makeVideo(frames: [UIImage], fps: Int, size: CGSize, audio: URL?) async throws -> URL {
         lastFrames = frames
         lastFps = fps
         lastSize = size
         lastAudio = audio
+        callCount += 1
+        audioExistedDuringCompose = audio.map { FileManager.default.fileExists(atPath: $0.path) } ?? false
         guard let result else { throw DeepsiIntentError.videoWriteFailed }
         return result
     }
@@ -141,9 +146,142 @@ final class AppIntentsTests: XCTestCase {
         _ = try await intent.perform()
 
         let audioURL = try XCTUnwrap(composer.lastAudio)
-        XCTAssertTrue(FileManager.default.fileExists(atPath: audioURL.path))
+        XCTAssertTrue(composer.audioExistedDuringCompose, "the audio file must exist while the composer runs")
         XCTAssertEqual(audioURL.pathExtension, "m4a")
-        try? FileManager.default.removeItem(at: audioURL)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: audioURL.path), "the audio temp file must be removed after export")
+    }
+
+    // MARK: Make Video input limits / temp cleanup (security hardening)
+
+    private func performExpecting(_ intent: MakeDepthVideoIntent, _ expected: (DeepsiIntentError) -> Bool,
+                                  file: StaticString = #filePath, line: UInt = #line) async {
+        do {
+            _ = try await intent.perform()
+            XCTFail("Expected the intent to throw", file: file, line: line)
+        } catch let error as DeepsiIntentError {
+            XCTAssertTrue(expected(error), "Wrong error: \(error)", file: file, line: line)
+        } catch {
+            XCTFail("Wrong error type: \(error)", file: file, line: line)
+        }
+    }
+
+    func testMakeDepthVideo_tooManyFrames_rejectedBeforeDecoding() async throws {
+        composer.result = try makeTempVideoURL()
+        let one = makeImageFile()
+        let intent = MakeDepthVideoIntent()
+        intent.frames = Array(repeating: one, count: MakeVideoLimits.maxFrames + 1)
+        intent.fps = 30
+        await performExpecting(intent, { if case .tooManyFrames = $0 { return true } else { return false } })
+        XCTAssertEqual(composer.callCount, 0)
+    }
+
+    func testMakeDepthVideo_maxFramesIsAccepted() async throws {
+        composer.result = try makeTempVideoURL()
+        let intent = MakeDepthVideoIntent()
+        intent.frames = Array(repeating: makeImageFile(width: 2, height: 2), count: MakeVideoLimits.maxFrames)
+        intent.fps = 120
+        _ = try await intent.perform()
+        XCTAssertEqual(composer.lastFrames.count, MakeVideoLimits.maxFrames)
+    }
+
+    /// The old size check only looked at the FIRST frame; a later oversized
+    /// frame went straight into a full-size pixel buffer.
+    func testMakeDepthVideo_oversizedLaterFrame_isRejected() async throws {
+        composer.result = try makeTempVideoURL()
+        let intent = MakeDepthVideoIntent()
+        intent.frames = [makeImageFile(), makeImageFile(width: MakeVideoLimits.maxFrameDimension + 1, height: 1)]
+        intent.fps = 30
+        await performExpecting(intent, { if case .imageTooLarge = $0 { return true } else { return false } })
+        XCTAssertEqual(composer.callCount, 0)
+    }
+
+    func testMakeDepthVideo_oversizedFirstFrame_isRejected() async throws {
+        composer.result = try makeTempVideoURL()
+        let intent = MakeDepthVideoIntent()
+        intent.frames = [makeImageFile(width: MakeVideoLimits.maxFrameDimension + 1, height: 1)]
+        intent.fps = 30
+        await performExpecting(intent, { if case .imageTooLarge = $0 { return true } else { return false } })
+    }
+
+    func testMakeVideoLimits_frameSizeBounds() {
+        XCTAssertTrue(MakeVideoLimits.isValid(frameSize: CGSize(width: 3840, height: 2160)))
+        XCTAssertTrue(MakeVideoLimits.isValid(frameSize: CGSize(width: 8192, height: 4096)))
+        XCTAssertFalse(MakeVideoLimits.isValid(frameSize: CGSize(width: 8192, height: 8192)), "area cap: 256 MiB per pixel buffer")
+        XCTAssertFalse(MakeVideoLimits.isValid(frameSize: CGSize(width: 16384, height: 16384)))
+        XCTAssertFalse(MakeVideoLimits.isValid(frameSize: CGSize(width: 8193, height: 1)))
+        XCTAssertFalse(MakeVideoLimits.isValid(frameSize: CGSize(width: 0, height: 100)))
+    }
+
+    func testMakeVideoLimits_estimatedOutputIsBounded() {
+        let sane = MakeVideoLimits.estimatedOutputBytes(frameSize: CGSize(width: 1920, height: 1080), frameCount: 600, fps: 60)
+        XCTAssertLessThan(sane, Double(MakeVideoLimits.maxEstimatedOutputBytes))
+        let huge = MakeVideoLimits.estimatedOutputBytes(frameSize: CGSize(width: 8192, height: 4096), frameCount: MakeVideoLimits.maxFrames, fps: 60)
+        XCTAssertGreaterThan(huge, Double(MakeVideoLimits.maxEstimatedOutputBytes))
+    }
+
+    func testMakeDepthVideo_invalidFps_isRejected() async throws {
+        composer.result = try makeTempVideoURL()
+        for badFps in [0, -5, 121] {
+            let intent = MakeDepthVideoIntent()
+            intent.frames = [makeImageFile()]
+            intent.fps = badFps
+            await performExpecting(intent, { if case .invalidFrameRate = $0 { return true } else { return false } })
+        }
+        XCTAssertEqual(composer.callCount, 0)
+    }
+
+    func testMakeDepthVideo_oversizedAudio_isRejectedBeforeWriting() async throws {
+        composer.result = try makeTempVideoURL()
+        let intent = MakeDepthVideoIntent()
+        intent.frames = [makeImageFile()]
+        intent.fps = 30
+        intent.audio = IntentFile(data: Data(count: MakeVideoLimits.maxAudioBytes + 1), filename: "big.m4a", type: .mpeg4Audio)
+        await performExpecting(intent, { if case .audioTooLarge = $0 { return true } else { return false } })
+        XCTAssertEqual(composer.callCount, 0)
+    }
+
+    func testMakeDepthVideo_audioExtensionIsAllowListed() async throws {
+        composer.result = try makeTempVideoURL()
+        let intent = MakeDepthVideoIntent()
+        intent.frames = [makeImageFile()]
+        intent.fps = 30
+        intent.audio = IntentFile(data: Data([0x01]), filename: "../../evil.sh", type: .audio)
+        _ = try await intent.perform()
+        let audioURL = try XCTUnwrap(composer.lastAudio)
+        XCTAssertEqual(audioURL.pathExtension, "m4a")
+        XCTAssertEqual(audioURL.deletingLastPathComponent().standardizedFileURL,
+                       FileManager.default.temporaryDirectory.standardizedFileURL)
+    }
+
+    /// If the composer fails, the audio temp file written for it must not leak.
+    func testMakeDepthVideo_composerFailure_removesAudioTempFile() async throws {
+        composer.result = nil // makeVideo throws videoWriteFailed
+        let intent = MakeDepthVideoIntent()
+        intent.frames = [makeImageFile()]
+        intent.fps = 30
+        intent.audio = IntentFile(data: Data([0x01, 0x02]), filename: "track.m4a", type: .mpeg4Audio)
+        await performExpecting(intent, { if case .videoWriteFailed = $0 { return true } else { return false } })
+        let audioURL = try XCTUnwrap(composer.lastAudio)
+        XCTAssertTrue(composer.audioExistedDuringCompose)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: audioURL.path), "audio temp file leaked after a failed composition")
+    }
+
+    func testMakeDepthVideo_successRemovesComposedVideoTempFile() async throws {
+        let video = try makeTempVideoURL()
+        composer.result = video
+        let intent = MakeDepthVideoIntent()
+        intent.frames = [makeImageFile()]
+        intent.fps = 30
+        let result = try await intent.perform()
+        XCTAssertGreaterThan(try XCTUnwrap(result.value).data.count, 0)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: video.path), "composed mp4 temp file must be removed after export")
+    }
+
+    // MARK: Authentication
+
+    func testGetLatestCaptures_requiresDeviceUnlock() {
+        XCTAssertEqual(GetLatestCapturesIntent.authenticationPolicy, .requiresAuthentication,
+                       "exporting private photos/videos must not run from a locked device")
     }
 
     func testMakeDepthVideo_emptyFrames_throwsNoFrames() async {
