@@ -71,7 +71,11 @@ struct MakeDepthVideoIntent: AppIntent, ProgressReportingIntent {
 
         var audioURL: URL?
         if let audio {
-            let url = FileNamer().new(name: "IntentAudio", ext: (audio.filename as NSString).pathExtension.isEmpty ? "m4a" : (audio.filename as NSString).pathExtension)
+            // The extension comes from an untrusted, caller-supplied filename:
+            // allow-list it instead of splicing it into a path.
+            let rawExt = (audio.filename as NSString).pathExtension.lowercased()
+            let allowedExts: Set<String> = ["m4a", "aac", "wav", "mp3", "caf", "aif", "aiff", "mp4"]
+            let url = FileNamer().new(name: "IntentAudio", ext: allowedExts.contains(rawExt) ? rawExt : "m4a")
             do {
                 try audio.data.write(to: url)
             } catch {
@@ -88,6 +92,12 @@ struct MakeDepthVideoIntent: AppIntent, ProgressReportingIntent {
             width: first.size.width * first.scale,
             height: first.size.height * first.scale
         )
+        // Untrusted input: refuse absurd dimensions that would exhaust
+        // memory in the encoder instead of crashing the app.
+        guard pixelSize.width >= 1, pixelSize.height >= 1,
+              pixelSize.width <= 16384, pixelSize.height <= 16384 else {
+            throw DeepsiIntentError.invalidImage
+        }
         let composer = DeepsiIntentServices.makeVideoComposer()
         let videoURL = try await composer.makeVideo(
             frames: images,
@@ -97,6 +107,11 @@ struct MakeDepthVideoIntent: AppIntent, ProgressReportingIntent {
         )
         progress.completedUnitCount = progress.totalUnitCount
 
+        // Intermediates live in the temp directory; do not leave user media behind.
+        defer {
+            try? FileManager.default.removeItem(at: videoURL)
+            if let audioURL { try? FileManager.default.removeItem(at: audioURL) }
+        }
         guard let data = try? Data(contentsOf: videoURL) else {
             throw DeepsiIntentError.videoWriteFailed
         }

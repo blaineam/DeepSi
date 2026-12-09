@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Security
+- Make Video shortcut: audio file extension is allow-listed, frame dimensions are bounded, and temporary video/audio files are deleted after export.
+
 ### Fixed
 - Saving a capture no longer waits forever when Photos access is denied or the DeepSi album can't be created; the save now reports the failure.
 - A front-camera frame with no depth variation (e.g. a covered camera) no longer renders as invalid (NaN) depth.
