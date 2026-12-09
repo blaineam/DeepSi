@@ -82,7 +82,11 @@ class VideoWriter {
                 // Stop the writer/reader and never leave a partial video (user
                 // media) behind in the temp directory.
                 self.assetReader?.cancelReading()
-                self.assetWriter?.cancelWriting()
+                // cancelWriting is only valid on a started writer (audio
+                // errors can surface before startWriting).
+                if self.assetWriter?.status == .writing {
+                    self.assetWriter?.cancelWriting()
+                }
                 try? FileManager.default.removeItem(at: videoURL)
                 completion(nil, error)
                 return
