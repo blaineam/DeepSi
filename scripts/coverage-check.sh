@@ -36,6 +36,13 @@
 
 set -euo pipefail
 
+# On the owner's Mac the simulator gate runs in the silent Tart guest, never on the host:
+# gate-in-guest (~/.local/bin) syncs this repo to the guest and re-runs this very script there.
+# GATE_LOCAL=1 forces a local run; CI / machines without the helper run locally as before.
+if [[ -z "${GATE_IN_GUEST:-}" && -z "${GATE_LOCAL:-}" && -x "$HOME/.local/bin/gate-in-guest" ]]; then
+  exec "$HOME/.local/bin/gate-in-guest" "$0" "$@"
+fi
+
 # ── The ratchet. Only raise, never lower. ──
 # Measured 34.75% app-logic on 2026-06-11 (after the VideoWriter end-to-end
 # tests landed: 2% → 38% on that file). Measured 81.81% on 2026-10-05 after
@@ -122,6 +129,8 @@ min_cov = float(sys.argv[1])
 d = json.load(open(sys.argv[2]))
 EXCLUDE = [
     "*/DeepsiTests/*", "*/DeepsiUITests/*",
+    # Sibling Tether package (TetherKit, with its own tests) only appears in the release layout
+    "*/Tether/swift/*",
     "*/Deepsi/ContentView.swift",
     "*/Deepsi/DepthView.swift",
     "*/Deepsi/DeepsiApp.swift",

@@ -46,7 +46,7 @@ visione notturna,lidar,profondità,fotocamera,mappa profondità,colori,offline
 Una fotocamera che cattura la profondità, non la luce!
 
 ## whats_new
-DeepSi ora mostra il suo nome con la S maiuscola sulla schermata Home e gli screenshot dell'App Store sono stati rinnovati in tutte e nove le lingue. La descrizione ora indica con precisione con quali fotocamere di profondità funziona DeepSi.
+Sicurezza: il comando Ottieni ultime acquisizioni ora richiede che il dispositivo sia sbloccato, quindi Siri o Comandi dalla schermata di blocco non possono più esportare le tue foto e i tuoi video privati di DeepSi. Il comando Crea video controlla inoltre dimensioni e limiti ed elimina i file temporanei, e la registrazione di un video di profondità non lascia più copie temporanee.
 
 ## marketing_url
 https://wemiller.com/apps/deepsi/

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.3 — 2026-12-09
 
 ### Security
 - Make Video shortcut: audio file extension is allow-listed, frame dimensions are bounded, and temporary video/audio files are deleted after export.
@@ -36,7 +36,7 @@
 
 Maintenance release: refreshed, fully localized App Store screenshots across all eight additional languages, and small under-the-hood refinements.
 
-## Unreleased — 1.2.0 (build 8)
+## 1.3.3 — 2026-12-09 — 1.2.0 (build 8)
 
 ### Internal (screenshot tooling)
 - **First App Store screenshot pipeline** for DeepSi. Live capture is

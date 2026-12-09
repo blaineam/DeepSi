@@ -46,7 +46,7 @@ Nachtsicht,LiDAR,Tiefe,Kamera,Tiefenkarte,3D Scan,Farben,offline
 Eine Kamera, die Tiefendaten statt Licht erfasst!
 
 ## whats_new
-DeepSi zeigt seinen Namen jetzt mit großem S auf deinem Home-Bildschirm, und die Screenshots im App Store wurden in allen neun Sprachen erneuert. In der Beschreibung steht jetzt genau, mit welchen Tiefenkameras DeepSi zusammenarbeitet.
+Sicherheit: Die Kurzbefehl-Aktion „Neueste Aufnahmen abrufen“ erfordert jetzt ein entsperrtes Gerät, sodass Siri oder Kurzbefehle auf dem Sperrbildschirm deine privaten DeepSi-Fotos und -Videos nicht mehr exportieren können. Die Aktion „Video erstellen“ prüft außerdem Größen und Grenzen und räumt temporäre Dateien auf, und beim Aufnehmen eines Tiefenvideos bleiben keine temporären Kopien zurück.
 
 ## marketing_url
 https://wemiller.com/apps/deepsi/

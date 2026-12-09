@@ -44,7 +44,7 @@ night vision, lidar, depth, camera, depth map, colors, offline
 A camera that captures depth data instead of light!
 
 ## whats_new
-DeepSi now shows its name with a capital S on your Home Screen, and the App Store screenshots are refreshed in all nine languages. The description now spells out which depth cameras DeepSi works with.
+Security: the Get Latest Captures shortcut now needs your device to be unlocked, so Siri or Shortcuts on the Lock Screen can no longer export your private DeepSi photos and videos. The Make Video shortcut also checks sizes and limits and cleans up its temporary files, and recording a depth video no longer leaves temporary copies behind.
 
 ## marketing_url
 https://wemiller.com/apps/deepsi/

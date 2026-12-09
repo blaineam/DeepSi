@@ -46,7 +46,7 @@ vision nocturne,lidar,profondeur,carte de profondeur,caméra 3D,couleurs,hors li
 Un appareil photo qui capture la profondeur au lieu de la lumière !
 
 ## whats_new
-DeepSi affiche désormais son nom avec un S majuscule sur votre écran d'accueil, et les captures d'écran de l'App Store ont été actualisées dans les neuf langues. La description précise maintenant les caméras de profondeur compatibles avec DeepSi.
+Sécurité : le raccourci Obtenir les dernières captures exige désormais que l’appareil soit déverrouillé, si bien que Siri ou Raccourcis sur l’écran verrouillé ne peuvent plus exporter vos photos et vidéos privées DeepSi. Le raccourci Créer une vidéo vérifie aussi les tailles et limites et supprime ses fichiers temporaires, et l’enregistrement d’une vidéo de profondeur ne laisse plus de copies temporaires.
 
 ## marketing_url
 https://wemiller.com/apps/deepsi/
