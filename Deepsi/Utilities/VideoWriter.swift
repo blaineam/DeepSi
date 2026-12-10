@@ -82,12 +82,21 @@ class VideoWriter {
                 // Stop the writer/reader and never leave a partial video (user
                 // media) behind in the temp directory.
                 self.assetReader?.cancelReading()
-                // cancelWriting is only valid on a started writer (audio
-                // errors can surface before startWriting).
-                if self.assetWriter?.status == .writing {
+                // cancelWriting is valid on a started writer (.writing) and on one
+                // that already failed (.failed, which still holds its temp file);
+                // it must not be called before startWriting (audio errors can
+                // surface that early).
+                if let status = self.assetWriter?.status, status == .writing || status == .failed {
                     self.assetWriter?.cancelWriting()
                 }
                 try? FileManager.default.removeItem(at: videoURL)
+                // AVFoundation's safe-save sidecar ("<name>.mp4.sb-…") can outlive
+                // the cancel; a failed encode must leave nothing behind.
+                let dir = videoURL.deletingLastPathComponent()
+                let sidecarPrefix = videoURL.lastPathComponent + ".sb-"
+                for name in (try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? [] where name.hasPrefix(sidecarPrefix) {
+                    try? FileManager.default.removeItem(at: dir.appendingPathComponent(name))
+                }
                 completion(nil, error)
                 return
             }
