@@ -21,6 +21,8 @@ final class MockVideoComposer: VideoComposing {
     private(set) var lastAudio: URL?
     /// Whether the audio temp file existed (with these bytes) when the composer ran.
     private(set) var audioExistedDuringCompose = false
+    /// The audio bytes as they were when the composer ran (the intent deletes the temp file afterwards).
+    private(set) var audioBytesDuringCompose: Data?
     var callCount = 0
 
     func makeVideo(frames: [UIImage], fps: Int, size: CGSize, audio: URL?) async throws -> URL {
@@ -30,6 +32,7 @@ final class MockVideoComposer: VideoComposing {
         lastAudio = audio
         callCount += 1
         audioExistedDuringCompose = audio.map { FileManager.default.fileExists(atPath: $0.path) } ?? false
+        audioBytesDuringCompose = audio.flatMap { try? Data(contentsOf: $0) }
         guard let result else { throw DeepsiIntentError.videoWriteFailed }
         return result
     }

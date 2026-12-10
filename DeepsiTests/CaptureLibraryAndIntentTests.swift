@@ -226,7 +226,9 @@ final class IntentEdgeCaseTests: XCTestCase {
         let audio = try XCTUnwrap(composer.lastAudio)
         defer { try? FileManager.default.removeItem(at: audio) }
         XCTAssertEqual(audio.pathExtension, "m4a")
-        XCTAssertEqual(try Data(contentsOf: audio), Data([9, 8, 7]), "the audio bytes are passed through untouched")
+        let bytes = try XCTUnwrap(composer.audioBytesDuringCompose, "the audio file existed when the composer ran")
+        XCTAssertFalse(bytes.isEmpty)
+        XCTAssertEqual(bytes, Data([9, 8, 7]), "the audio bytes are passed through untouched")
     }
 
     func testAudioKeepsItsOwnExtension() async throws {
