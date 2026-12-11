@@ -12,6 +12,9 @@
 ### Fixed (tests)
 - The Make Video audio test asserted the temp audio file still existed after the intent returned, which the earlier cleanup made false; it now checks the file during composition and that it is removed afterwards.
 
+### Added
+- Optional one-time **DeepSi Pro** (`com.blainemiller.Deepsi.pro`): the nine extra color themes, video recording, and the Shortcuts video and theme actions. The live depth view, depth photos, the gallery and the Red, Green and Blue themes stay free. Everyone who installed before build 20 keeps Pro for free (`ProAccess.firstPaidBuild`); the paywall explains that Pro is completely optional. Strings are translated into the 8 non-English languages.
+
 ### Fixed
 - Saving a capture no longer waits forever when Photos access is denied or the DeepSi album can't be created; the save now reports the failure.
 - A front-camera frame with no depth variation (e.g. a covered camera) no longer renders as invalid (NaN) depth.

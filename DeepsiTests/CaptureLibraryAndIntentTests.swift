@@ -188,6 +188,7 @@ final class IntentEdgeCaseTests: XCTestCase {
         super.setUp()
         composer = MockVideoComposer()
         DeepsiIntentServices.makeVideoComposer = { [unowned self] in self.composer }
+        DeepsiIntentServices.isPro = { true }
         defaults = UserDefaults(suiteName: suite)
         defaults.removePersistentDomain(forName: suite)
         DeepsiSettings.defaults = defaults
@@ -195,6 +196,7 @@ final class IntentEdgeCaseTests: XCTestCase {
 
     override func tearDown() {
         DeepsiIntentServices.makeVideoComposer = { DeepsiVideoComposer() }
+        DeepsiIntentServices.isPro = { await MainActor.run { ProStore.shared.isPro } }
         DeepsiSettings.defaults = .standard
         defaults.removePersistentDomain(forName: suite)
         super.tearDown()

@@ -20,9 +20,11 @@ final class ColorThemeTests: XCTestCase {
         defaults = UserDefaults(suiteName: suite)
         defaults.removePersistentDomain(forName: suite)
         DeepsiSettings.defaults = defaults
+        MainActor.assumeIsolated { ProStore.shared.setProForTesting(true) }
     }
 
     override func tearDown() {
+        MainActor.assumeIsolated { ProStore.shared.setProForTesting(false) }
         DeepsiSettings.defaults = .standard
         defaults.removePersistentDomain(forName: suite)
         super.tearDown()

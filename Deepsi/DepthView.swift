@@ -50,7 +50,7 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         .gray,
         .darkGray
     ]
-    var color: UIColor = DeepsiSettings.colorTheme.uiColor {
+    var color: UIColor = ProAccess.effectiveTheme(saved: DeepsiSettings.colorTheme, isPro: ProStore.shared.isPro).uiColor {
         didSet { self.exposeThemeForUITests() }
     }
     /// Lazy: PhotoManager's init fetches the DeepSi album, which triggers the
@@ -181,7 +181,7 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
     }
 
     @objc func colorThemeChanged() {
-        self.color = DeepsiSettings.colorTheme.uiColor
+        self.color = ProAccess.effectiveTheme(saved: DeepsiSettings.colorTheme, isPro: ProStore.shared.isPro).uiColor
     }
     
     func depthDataOutput(_ output: AVCaptureDepthDataOutput, didOutput depthData: AVDepthData, timestamp: CMTime, connection: AVCaptureConnection) {
@@ -397,22 +397,21 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         }
     }
     
-    @objc func nextColor() {
-        var currentColorPosition = self.colors.firstIndex(of: self.color) ?? 0
-        if currentColorPosition + 1 > self.colors.count - 1 {
-            currentColorPosition = -1
-        }
-        self.color = self.colors[currentColorPosition + 1]
-        self.persistColorTheme()
-    }
+    @objc func nextColor() { self.stepColor(forward: true) }
 
-    @objc func previousColor() {
-        var currentColorPosition = self.colors.firstIndex(of: self.color) ?? self.colors.count
-        if currentColorPosition - 1 < 0 {
-            currentColorPosition = self.colors.count
+    @objc func previousColor() { self.stepColor(forward: false) }
+
+    /// Without DeepSi Pro a swipe moves through the free themes only and the
+    /// step past the last one opens the Pro sheet (ProAccess.step).
+    private func stepColor(forward: Bool) {
+        let current = DepthColorTheme.matching(self.color) ?? DeepsiSettings.colorTheme
+        switch ProAccess.step(from: current, forward: forward, order: DepthColorTheme.allCases, isPro: ProStore.shared.isPro) {
+        case .move(let theme):
+            self.color = theme.uiColor
+            self.persistColorTheme()
+        case .needsPro:
+            NotificationCenter.default.post(name: ProAccess.showSheetNotification, object: nil)
         }
-        self.color = self.colors[currentColorPosition - 1]
-        self.persistColorTheme()
     }
 
     private func persistColorTheme() {

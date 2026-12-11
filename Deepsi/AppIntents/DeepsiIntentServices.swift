@@ -30,6 +30,7 @@ enum DeepsiIntentError: Error, CustomLocalizedStringResourceConvertible {
     case audioTooLarge
     case videoTooLarge
     case invalidFrameRate
+    case proRequired
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
@@ -55,6 +56,8 @@ enum DeepsiIntentError: Error, CustomLocalizedStringResourceConvertible {
             return "The video would be too large. Use fewer frames or smaller images."
         case .invalidFrameRate:
             return "The frame rate must be between 1 and 120."
+        case .proRequired:
+            return "This needs DeepSi Pro. Open DeepSi to unlock it."
         case .invalidColorTheme(let value):
             return "\"\(value)\" isn't a DeepSi color theme. Use one of: \(DepthColorTheme.allCases.map(\.rawValue).joined(separator: ", "))."
         }
@@ -312,4 +315,6 @@ struct PhotoKitAssetList: CaptureAssetList {
 enum DeepsiIntentServices {
     static var makeVideoComposer: () -> VideoComposing = { DeepsiVideoComposer() }
     static var makeCaptureLibrary: () -> CaptureLibrary = { DeepsiCaptureLibrary() }
+    /// Whether DeepSi Pro is unlocked. Tests replace it.
+    static var isPro: () async -> Bool = { await MainActor.run { ProStore.shared.isPro } }
 }

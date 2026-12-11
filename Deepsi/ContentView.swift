@@ -52,6 +52,7 @@ struct ContentView: View {
     // Screenshot mode's gallery scene opens the gallery sheet at launch.
     @State private var showGallery: Bool = ScreenshotMode.scene == .gallery
     @State private var showAbout: Bool = false
+    @State private var showPro: Bool = false
 
     /// Where the landscape control column (shutter, gallery, camera flip) goes. On a phone it follows the
     /// device like the stock Camera's controls do: trailing in `landscapeRight`, leading in `landscapeLeft`.
@@ -113,6 +114,7 @@ struct ContentView: View {
                                     NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.capturePicture"), object: nil)
                                 }
                             })).simultaneousGesture(LongPressGesture(minimumDuration: 0.1).onEnded({ _ in
+                                guard ProStore.shared.isPro else { self.showPro = true; return }
                                 self.recording = true
                                 self.cameraIcon = "stop"
                                 NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.startRecording"), object: nil)
@@ -202,6 +204,12 @@ struct ContentView: View {
         .sheet(isPresented: $showAbout) {
             AboutView(isPresented: $showAbout)
         }
+        .sheet(isPresented: $showPro) {
+            ProSheet(isPresented: $showPro)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: ProAccess.showSheetNotification)) { _ in
+            showPro = true
+        }
     }
     var ShutterButton: some View {
         return Button(action: {}) {
@@ -220,6 +228,7 @@ struct ContentView: View {
                     NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.capturePicture"), object: nil)
                 }
             })).simultaneousGesture(LongPressGesture(minimumDuration: 0.1).onEnded({ _ in
+                guard ProStore.shared.isPro else { self.showPro = true; return }
                 self.recording = true
                 self.cameraIcon = "stop.circle"
                 NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.startRecording"), object: nil)

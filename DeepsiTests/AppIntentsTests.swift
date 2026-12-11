@@ -66,6 +66,7 @@ final class AppIntentsTests: XCTestCase {
         composer = MockVideoComposer()
         library = MockCaptureLibrary()
         DeepsiIntentServices.makeVideoComposer = { [unowned self] in self.composer }
+        DeepsiIntentServices.isPro = { true }
         DeepsiIntentServices.makeCaptureLibrary = { [unowned self] in self.library }
         testDefaults = UserDefaults(suiteName: suiteName)
         testDefaults.removePersistentDomain(forName: suiteName)
@@ -74,6 +75,7 @@ final class AppIntentsTests: XCTestCase {
 
     override func tearDown() {
         DeepsiIntentServices.makeVideoComposer = { DeepsiVideoComposer() }
+        DeepsiIntentServices.isPro = { await MainActor.run { ProStore.shared.isPro } }
         DeepsiIntentServices.makeCaptureLibrary = { DeepsiCaptureLibrary() }
         DeepsiSettings.defaults = .standard
         testDefaults.removePersistentDomain(forName: suiteName)
@@ -375,6 +377,40 @@ final class AppIntentsTests: XCTestCase {
         get.setting = .colorTheme
         let getResult = try await get.perform()
         XCTAssertEqual(getResult.value, "purple")
+    }
+
+    func testWithoutPro_lockedThemeAndVideoAreRefused_freeThemeStillWorks() async throws {
+        DeepsiIntentServices.isPro = { false }
+
+        let locked = SetDeepsiSettingIntent()
+        locked.setting = .colorTheme
+        locked.value = "purple"
+        do {
+            _ = try await locked.perform()
+            XCTFail("a Pro theme must need Pro")
+        } catch let error as DeepsiIntentError {
+            guard case .proRequired = error else { return XCTFail("Wrong error: \(error)") }
+        }
+        XCTAssertNotEqual(DeepsiSettings.colorTheme, .purple)
+
+        let free = SetDeepsiSettingIntent()
+        free.setting = .colorTheme
+        free.value = "green"
+        let freeResult = try await free.perform()
+        XCTAssertEqual(freeResult.value, "green")
+
+        composer.result = try makeTempVideoURL()
+        let video = MakeDepthVideoIntent()
+        video.frames = [makeImageFile()]
+        video.fps = 30
+        video.audio = nil
+        do {
+            _ = try await video.perform()
+            XCTFail("video must need Pro")
+        } catch let error as DeepsiIntentError {
+            guard case .proRequired = error else { return XCTFail("Wrong error: \(error)") }
+        }
+        XCTAssertTrue(composer.lastFrames.isEmpty, "nothing may be composed without Pro")
     }
 
     func testSetSetting_colorTheme_caseInsensitive() async throws {

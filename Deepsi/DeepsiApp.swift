@@ -19,6 +19,7 @@ struct DeepsiApp: App {
         #endif
         // Track app launch for rating prompt 
         AppStoreRatingManager.shared.incrementLaunchCount()
+        ProStore.shared.start()
     }
 
     var body: some Scene {

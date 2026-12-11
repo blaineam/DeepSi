@@ -55,6 +55,7 @@ struct MakeDepthVideoIntent: AppIntent, ProgressReportingIntent {
     }
 
     func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
+        guard await DeepsiIntentServices.isPro() else { throw DeepsiIntentError.proRequired }
         guard !frames.isEmpty else { throw DeepsiIntentError.noFrames }
         // Every limit is checked BEFORE anything is decoded, written or encoded.
         guard frames.count <= MakeVideoLimits.maxFrames else { throw DeepsiIntentError.tooManyFrames }
@@ -238,6 +239,7 @@ struct SetDeepsiSettingIntent: AppIntent {
                     ?? DepthColorTheme.allCases.first(where: { $0.rawValue.lowercased() == trimmed.lowercased() }) else {
                 throw DeepsiIntentError.invalidColorTheme(value)
             }
+            if !ProAccess.isFree(theme), !(await DeepsiIntentServices.isPro()) { throw DeepsiIntentError.proRequired }
             DeepsiSettings.colorTheme = theme
             NotificationCenter.default.post(name: DeepsiSettings.colorThemeChangedNotification, object: nil)
             return .result(value: theme.rawValue)
