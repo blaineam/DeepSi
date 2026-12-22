@@ -12,7 +12,9 @@ import Foundation
 
 @MainActor
 enum PlansOffer {
-    static let center: SuiteOfferCenter = {
+    static let center = makeCenter()
+
+    private static func makeCenter() -> SuiteOfferCenter {
         let center = SuiteOfferCenter(
             policy: SuiteOfferPolicy(appID: "com.blainemiller.Deepsi", rules: .utility),
             productIDs: [ProAccess.productID],
@@ -25,7 +27,7 @@ enum PlansOffer {
         if UITestMode.isActive { center.isEnabled = false }
         #endif
         return center
-    }()
+    }
 
     /// A capture reached the library. It counts for the offer and for the review request, which keep out of each other's way.
     static func captured() {
