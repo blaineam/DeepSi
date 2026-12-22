@@ -75,13 +75,12 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         return AudioRecorder()
     }
 
-    /// A capture landed in the library: count it toward the rating prompt.
+    /// A capture landed in the library: count it toward the rating prompt and the Pro offer.
     private func noteSuccessfulCapture() {
         #if DEBUG
         if UITestMode.isActive { return }
         #endif
-        AppStoreRatingManager.shared.incrementSignificantActionCount()
-        AppStoreRatingManager.shared.requestReviewIfAppropriate()
+        Task { @MainActor in PlansOffer.captured() }
     }
     
     var orientation: UIInterfaceOrientation {

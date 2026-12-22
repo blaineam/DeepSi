@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- DeepSi Pro can be opened any time from About, not only from a locked theme or the video shutter.
+- DeepSi Pro shows itself, rarely: someone who has taken five captures on three different days and has bought nothing sees it once, when the gallery is closed. Three times in all, weeks apart, never next to a review request, never to anyone who paid.
+
 ## 1.3.3 — 2026-12-09
 
 ### Security
