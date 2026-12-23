@@ -181,6 +181,9 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
     }
 
     @objc func colorThemeChanged() {
+        // A screenshot scene keeps its own theme: the Pro refresh at launch posts this notification
+        // and would otherwise put the saved (blue) theme back over scene 02's orange.
+        if let scene = ScreenshotMode.scene { self.color = scene.theme.uiColor; return }
         self.color = ProAccess.effectiveTheme(saved: DeepsiSettings.colorTheme, isPro: ProStore.shared.isPro).uiColor
     }
     

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed (tests)
+- The screenshot rig keeps its scene theme when the Pro check posts a theme change at launch, so scene 02 renders orange again (the UI test caught it showing blue). No change for people using the app.
+
 ## 1.3.3 — 2026-12-09
 
 ### Security
