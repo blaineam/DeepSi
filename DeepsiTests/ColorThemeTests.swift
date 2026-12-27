@@ -130,6 +130,14 @@ final class ColorThemeTests: XCTestCase {
 
     // MARK: - Swipe classification (ContentView)
 
+    /// A tap takes a photo, a hold records, and either one stops a running recording.
+    func testShutterActionForTapAndHold() {
+        XCTAssertEqual(ContentView.shutterAction(held: false, recording: false), .takePhoto)
+        XCTAssertEqual(ContentView.shutterAction(held: true, recording: false), .startRecording)
+        XCTAssertEqual(ContentView.shutterAction(held: false, recording: true), .stopRecording)
+        XCTAssertEqual(ContentView.shutterAction(held: true, recording: true), .stopRecording)
+    }
+
     func testHorizontalSwipesBeyondThreshold() {
         let start = CGPoint(x: 100, y: 100)
         XCTAssertEqual(ContentView.direction(from: start, to: CGPoint(x: 125, y: 100)), .left)

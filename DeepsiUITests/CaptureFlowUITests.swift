@@ -66,6 +66,21 @@ final class CaptureFlowUITests: XCTestCase {
         XCTAssertEqual(app.alerts.count, 0)
     }
 
+    /// Letting go never ends the recording, however long the hold was: a short one, and one past the point where
+    /// iPhone and iPad may stop counting a press as a tap.
+    func testRecordingContinuesAfterLettingGo() {
+        for (index, hold) in [0.5, 0.8, 1.2, 2.0].enumerated() {
+            shutter.press(forDuration: hold)
+            waitForValue("recording", of: shutter)
+            // Long enough for a late tap to have stopped it.
+            Thread.sleep(forTimeInterval: 1)
+            XCTAssertEqual(shutter.value as? String, "recording", "a \(hold) s hold keeps recording after release")
+            shutter.tap()
+            waitForValue("idle", of: shutter)
+            waitForValue("\(index + 1)", of: captured, timeout: 30)
+        }
+    }
+
     func testRecordingSurvivesRotation() {
         shutter.press(forDuration: 0.8)
         waitForValue("recording", of: shutter)
