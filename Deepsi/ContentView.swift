@@ -48,7 +48,6 @@ struct ContentView: View {
     }
     
     @State private var recording: Bool = false
-    @State private var cameraIcon: String = "record.circle"
     // Screenshot mode's gallery scene opens the gallery sheet at launch.
     @State private var showGallery: Bool = ScreenshotMode.scene == .gallery
     @State private var showAbout: Bool = false
@@ -97,26 +96,7 @@ struct ContentView: View {
                             }.frame(width: 50, height: 50).glassEffect(.regular, in: .circle)
                             .accessibilityIdentifier("GalleryButton")
                             Spacer()
-                            Button(action: {}) {
-                                Image(systemName: self.cameraIcon).resizable().padding(15)
-                            }.frame(width: 70, height: 70).glassEffect(.regular, in: .circle)
-                            .accessibilityIdentifier("ShutterButton")
-                            #if DEBUG
-                            .uiTestValue(recording ? "recording" : "idle")
-                            #endif
-                            .simultaneousGesture(TapGesture().onEnded({ _ in
-                                if recording {
-                                    self.recording = false
-                                    self.cameraIcon = "record.circle"
-                                    NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.stopRecording"), object: nil)
-                                } else {
-                                    NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.capturePicture"), object: nil)
-                                }
-                            })).simultaneousGesture(LongPressGesture(minimumDuration: 0.1).onEnded({ _ in
-                                self.recording = true
-                                self.cameraIcon = "stop"
-                                NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.startRecording"), object: nil)
-                            }))
+                            shutterButton(stopIcon: "stop")
                             Spacer()
                             Button(action: {
                                   NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.toggleCamera"), object: nil)
@@ -141,7 +121,7 @@ struct ContentView: View {
                                 }.frame(width: 50, height: 50).glassEffect(.regular, in: .circle)
                                 .accessibilityIdentifier("CameraToggleButton")
                                 Spacer()
-                                self.ShutterButton
+                                shutterButton(stopIcon: "stop.circle")
                                 Spacer()
                                 Button(action: {
                                     showGallery = true
@@ -163,7 +143,7 @@ struct ContentView: View {
                                 }.frame(width: 50, height: 50).glassEffect(.regular, in: .circle)
                                 .accessibilityIdentifier("GalleryButton")
                                 Spacer()
-                                self.ShutterButton
+                                shutterButton(stopIcon: "stop.circle")
                                 Spacer()
                                 Button(action: {
                                       NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.toggleCamera"), object: nil)
@@ -203,27 +183,51 @@ struct ContentView: View {
             AboutView(isPresented: $showAbout)
         }
     }
-    var ShutterButton: some View {
-        return Button(action: {}) {
-            Image(systemName: self.cameraIcon).resizable().padding(15)
+    /// How long the shutter is held before it counts as a hold rather than a tap.
+    static let holdToRecordSeconds = 0.3
+
+    enum ShutterAction: Equatable { case takePhoto, startRecording, stopRecording }
+
+    /// A tap takes a photo, a hold starts recording, and either one stops a recording that is running.
+    static func shutterAction(held: Bool, recording: Bool) -> ShutterAction {
+        if recording { return .stopRecording }
+        return held ? .startRecording : .takePhoto
+    }
+
+    /// The one shutter, for every layout. A press is a hold OR a tap, never both: as two simultaneous gestures,
+    /// letting go of the hold that started a recording could also count as the tap that stops it, so whether a
+    /// recording survived the release depended on the device and the timing.
+    private func shutterButton(stopIcon: String) -> some View {
+        Button(action: {}) {
+            Image(systemName: recording ? stopIcon : "record.circle").resizable().padding(15)
         }.frame(width: 70, height: 70).glassEffect(.regular, in: .circle)
             .accessibilityIdentifier("ShutterButton")
             #if DEBUG
             .uiTestValue(recording ? "recording" : "idle")
             #endif
-            .simultaneousGesture(TapGesture().onEnded({ _ in
-                if recording {
-                    self.recording = false
-                    self.cameraIcon = "record.circle"
-                    NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.stopRecording"), object: nil)
-                } else {
-                    NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.capturePicture"), object: nil)
-                }
-            })).simultaneousGesture(LongPressGesture(minimumDuration: 0.1).onEnded({ _ in
-                self.recording = true
-                self.cameraIcon = "stop.circle"
-                NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.startRecording"), object: nil)
-            }))
+            .simultaneousGesture(
+                LongPressGesture(minimumDuration: Self.holdToRecordSeconds)
+                    .exclusively(before: TapGesture())
+                    .onEnded { press in
+                        switch press {
+                        case .first: shutterPressed(held: true)
+                        case .second: shutterPressed(held: false)
+                        }
+                    }
+            )
+    }
+
+    private func shutterPressed(held: Bool) {
+        switch Self.shutterAction(held: held, recording: recording) {
+        case .takePhoto:
+            NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.capturePicture"), object: nil)
+        case .startRecording:
+            recording = true
+            NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.startRecording"), object: nil)
+        case .stopRecording:
+            recording = false
+            NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.stopRecording"), object: nil)
+        }
     }
 }
 

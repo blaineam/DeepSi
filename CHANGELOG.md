@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Holding the shutter now records the same way on iPad and iPhone. Letting go of the hold could also count as the tap that stops a recording. A press is now either a hold (0.3 seconds or longer) or a tap, never both, and all layouts share one shutter.
+
 ## 1.3.3 — 2026-12-09
 
 ### Security
