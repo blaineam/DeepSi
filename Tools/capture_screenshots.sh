@@ -8,22 +8,21 @@
 #   -DeepsiScreenshotMode 1 -DeepsiScreenshotScene <scene>
 #   -DeepsiScreenshotFixtures <docs/screenshot-fixtures>
 #
-# AVCaptureSession is bypassed entirely; the REAL depth captures in
-# docs/screenshot-fixtures (the user's own depth silhouette, provided
-# knowingly) are decolorized back to a disparity proxy and re-colorized per
-# scene theme through the SAME gradient + CIColorMap path the sensor stream
-# uses. The gallery scene shows a mocked "DeepSi album" built from the same
-# fixtures (no Photos access — TCC stays clean).
+# AVCaptureSession is bypassed entirely. The scenes color simulated LiDAR
+# scans (Tools/LidarSim: 240x320, drawn to match real DeepSi recordings;
+# nobody was scanned) through the SAME CIColorMap path the sensor stream
+# uses. No Photos access — TCC stays clean.
 #
-# Scenes (both devices):
-#   01-live-blue   the wave capture, blue theme, capture UI visible
-#   02-live-alt    the same capture in the orange theme (swipe-to-retheme)
-#   03-gallery     the DeepSi album sheet (video + stills, mixed themes)
+# Scenes (both devices), in listing order:
+#   01-live-heat   someone waving, Ironbow
+#   02-live-duo    a dog, Miami dual tone
+#   03-looks       the looks picker over the live view
+#   04-live-night  a campsite in the dark, Arctic
+#   05-mixer       mixing a dual tone
+#   06-album       the gallery, by day
 #
 # Output: screenshots/<device-key>/NN-name.png at native simulator
-# resolution. Framing + ASC upload happen in the shared
-# update-screenshots.sh pipeline (.local-screenshots.conf +
-# docs/appstore-screenshots/*.monkr drive it).
+# resolution. Tools/frame_store_shots.mjs frames and captions them.
 #
 # Usage: ./Tools/capture_screenshots.sh
 
@@ -206,12 +205,18 @@ for entry in "${DEVICES[@]}"; do
         # Post-boot warm-up: SpringBoard replays one-shot banners right after
         # boot — let them play out over a throwaway launch.
         launch_scene live-blue; sleep 12
-        # 1. Live depth view, the wave, default blue theme, capture UI visible
-        launch_scene live-blue; stable_shot "$UDID" "$DEST/01-live-blue.png" "$SETTLE"
-        # 2. Same capture, orange theme (the swipe-to-retheme story)
-        launch_scene live-alt;  stable_shot "$UDID" "$DEST/02-live-alt.png" "$SETTLE"
-        # 3. The DeepSi album (sheet animation → longer settle)
-        launch_scene gallery;   stable_shot "$UDID" "$DEST/03-gallery.png" 8
+        # Order and file names match docs/appstore-screenshots/captions.json.
+        launch_scene live-heat;  stable_shot "$UDID" "$DEST/01-live-heat.png" "$SETTLE"
+        launch_scene live-duo;   stable_shot "$UDID" "$DEST/02-live-duo.png" "$SETTLE"
+        # Sheets animate in, so they settle longer.
+        launch_scene looks;      stable_shot "$UDID" "$DEST/03-looks.png" 8
+        launch_scene live-night; stable_shot "$UDID" "$DEST/04-live-night.png" "$SETTLE"
+        launch_scene mixer;      stable_shot "$UDID" "$DEST/05-mixer.png" 9
+        launch_scene album;      stable_shot "$UDID" "$DEST/06-album.png" 8
+        # App Review's picture of the purchases (English is enough). Not a store screenshot: kept out of the set.
+        if [ "$LOCALE" = "en-US" ]; then
+            launch_scene packs;  stable_shot "$UDID" "$OUT_DIR/review/$OUTPUT_KEY-store.png" 8
+        fi
         unset CAP_EXTRA_LAUNCH_ARGS
     done
 

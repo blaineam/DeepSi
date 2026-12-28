@@ -55,6 +55,49 @@ final class ScreenshotModeTests: XCTestCase {
                           "scene 02 must show a visibly different theme")
     }
 
+    // MARK: - Simulated scans
+
+    func testEveryBundledScanLoadsAndHoldsDepth() throws {
+        for scan in SampleScan.allCases {
+            let pixels = scan.pixels
+            XCTAssertEqual(pixels.count, SampleScan.width * SampleScan.height, "scan-\(scan.rawValue).png is missing or the wrong size")
+            XCTAssertGreaterThan(Set(pixels).count, 60, "\(scan.rawValue) has hardly any depth in it")
+            XCTAssertNotNil(SampleScan.disparity(pixels))
+        }
+    }
+
+    /// The live path (GPU, CIColorMap) and the preview path (plain arithmetic) must agree, or the store pictures
+    /// would promise colors the camera doesn't give.
+    @MainActor
+    func testLiveAndPreviewColorsAgree() throws {
+        let pixels = SampleScan.dog.pixels
+        let port = CGRect(x: 0, y: 0, width: SampleScan.width, height: SampleScan.height)
+        for look in [DepthLook.heat(.ironbow), .heat(.spectrum), .duo(.miami)] {
+            let ramp = try XCTUnwrap(look.fixedRamp)
+            let live = try XCTUnwrap(DepthColorizer.colorize(disparity: XCTUnwrap(SampleScan.disparity(pixels)), viewPort: port,
+                                                             colorTheme: .red, table: ScanPainter.lookupTable(ramp))?.cgImage)
+            var rgba = [UInt8](repeating: 0, count: pixels.count * 4)
+            let context = try XCTUnwrap(CGContext(data: &rgba, width: SampleScan.width, height: SampleScan.height, bitsPerComponent: 8,
+                                                  bytesPerRow: SampleScan.width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                                  bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+            context.draw(live, in: port)
+            let painted = ramp.paint(pixels)
+            var off = 0
+            for i in stride(from: 0, to: rgba.count, by: 4 * 37) {
+                if (0..<3).contains(where: { abs(Int(rgba[i + $0]) - Int(painted[i + $0])) > 14 }) { off += 1 }
+            }
+            XCTAssertLessThan(off, 40, "\(look.id): the live colors differ from the previews in \(off) of \(rgba.count / 148) samples")
+        }
+    }
+
+    func testNewScenesParseAndOnlyOldOnesNeedTheRecording() {
+        for name in ["live-heat", "live-duo", "live-night", "live-free", "looks", "packs", "mixer", "album"] {
+            let scene = ScreenshotMode.scene(in: ["-DeepsiScreenshotMode", "1", "-DeepsiScreenshotScene", name])
+            XCTAssertNotNil(scene?.scan, name)
+        }
+        XCTAssertNil(ScreenshotScene.liveBlue.scan)
+    }
+
     // MARK: - Decolorize (colorized render → disparity proxy)
 
     private let context = CIContext(options: nil)

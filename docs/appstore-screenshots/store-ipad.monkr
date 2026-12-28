@@ -1,0 +1,109 @@
+{
+  "version": 3,
+  "background": {
+    "type": "gradient",
+    "solidColor": "#12052e",
+    "gradientCss": "linear-gradient(165deg, #12052e 0%, #4a1596 52%, #d42f7d 100%)",
+    "gradientName": "DeepSi",
+    "imageUrl": null
+  },
+  "canvasSize": {
+    "width": 2048,
+    "height": 2732,
+    "presetName": "iPad Pro 13\""
+  },
+  "padding": 80,
+  "exportConfig": {
+    "scale": 1,
+    "format": "png"
+  },
+  "textOverlay": {},
+  "textBlocks": [
+    {
+      "id": "headline",
+      "text": "See the shape of the dark",
+      "fontSize": 124,
+      "color": "#ffffff",
+      "position": "custom",
+      "fontWeight": 800,
+      "fontFamily": "Inter",
+      "textAlign": "center",
+      "letterSpacing": -1,
+      "lineHeight": 1.08,
+      "x": 50,
+      "y": 7.0,
+      "tiltX": 0,
+      "tiltY": 0,
+      "rotation": 0,
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.4)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "arcDegrees": 0,
+      "pathType": "arc",
+      "maxWidth": 88
+    },
+    {
+      "id": "note",
+      "text": "Heat Vision looks are an optional purchase",
+      "fontSize": 48,
+      "color": "rgba(255,255,255,0.82)",
+      "position": "custom",
+      "fontWeight": 500,
+      "fontFamily": "Inter",
+      "textAlign": "center",
+      "letterSpacing": 0,
+      "lineHeight": 1.08,
+      "x": 50,
+      "y": 12.2,
+      "tiltX": 0,
+      "tiltY": 0,
+      "rotation": 0,
+      "shadow": {
+        "enabled": false,
+        "color": "rgba(0,0,0,0.4)",
+        "blur": 0,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "arcDegrees": 0,
+      "pathType": "arc",
+      "maxWidth": 88
+    }
+  ],
+  "sceneObjects": [
+    {
+      "id": "obj-1",
+      "deviceId": "ipad-pro-13",
+      "deviceColorId": "space-gray",
+      "screenshotUrl": null,
+      "screenshotFile": null,
+      "extraScreenshots": [],
+      "x": 50,
+      "y": 57.5,
+      "scale": 3.05,
+      "rotation": 0,
+      "tiltX": 0,
+      "tiltY": 0,
+      "shadow": {
+        "enabled": true,
+        "color": "rgba(3,2,30,0.55)",
+        "blur": 80,
+        "spread": 0,
+        "offsetX": 0,
+        "offsetY": 30
+      },
+      "frameStyle": "default",
+      "borderRadius": 16,
+      "glow": {
+        "enabled": false,
+        "color": "rgba(255,255,255,0.6)",
+        "blur": 20,
+        "spread": 2
+      }
+    }
+  ]
+}

@@ -37,16 +37,54 @@ enum ScreenshotScene: String {
     case liveBlue = "live-blue"
     case liveAlt = "live-alt"
     case gallery
+    // Drawn from the simulated scans (docs/screenshot-fixtures/simulated, Tools/LidarSim).
+    case liveHeat = "live-heat"
+    case liveDuo = "live-duo"
+    case liveNight = "live-night"
+    case liveFree = "live-free"
+    /// The looks picker over the live view.
+    case looks
+    /// The store, with nothing bought.
+    case packs
+    /// Mixing a dual tone.
+    case mixer
+    /// The gallery with a few days of captures.
+    case album
 
     /// Theme the scene renders with. Scene 02 shows the same capture in a
     /// contrasting theme (orange — the most "thermal" of the 12 themes);
     /// the gallery's backdrop stays on the default blue.
     var theme: DepthColorTheme {
         switch self {
-        case .liveBlue, .gallery: return .blue
         case .liveAlt: return .orange
+        default: return .blue
         }
     }
+
+    /// The look the live view starts on.
+    var look: DepthLook {
+        switch self {
+        case .liveBlue, .liveAlt, .gallery, .liveFree, .packs, .album: .theme(theme)
+        case .liveHeat: .heat(.ironbow)
+        case .looks: .heat(.ultraviolet)
+        case .liveDuo, .mixer: .duo(.miami)
+        case .liveNight: .heat(.arctic)
+        }
+    }
+
+    /// The simulated scan behind it, or nil for the original recording.
+    var scan: SampleScan? {
+        switch self {
+        case .liveBlue, .liveAlt, .gallery: nil
+        case .liveHeat, .looks, .album: .wave
+        case .liveDuo, .liveFree, .packs, .mixer: .dog
+        case .liveNight: .camp
+        }
+    }
+
+    var opensGallery: Bool { self == .gallery || self == .album }
+    var showsPaidLooks: Bool { [.liveHeat, .liveDuo, .liveNight, .looks, .mixer, .album].contains(self) }
+    var sellsNothingYet: Bool { self == .packs }
 }
 
 enum ScreenshotMode {
@@ -108,13 +146,17 @@ enum ScreenshotMode {
 
     /// Render the live-view still for a scene: fixture → disparity proxy →
     /// aspect-fill to the view port → the real colorize path.
-    static func liveImage(scene: ScreenshotScene, viewPort: CGRect,
+    /// `look` is what the live view shows now; nil means the scene's own.
+    static func liveImage(scene: ScreenshotScene, viewPort: CGRect, look: DepthLook? = nil,
                           in arguments: [String] = ProcessInfo.processInfo.arguments) -> UIImage? {
+        // A simulated scan already holds depth, so it is not stretched the way a colored recording must be.
         guard viewPort.width > 0, viewPort.height > 0,
-              let disparity = fixtureDisparity(named: liveFixtureName, in: arguments) else { return nil }
+              let disparity = scene.scan.map({ SampleScan.disparity($0.pixels) })
+                ?? fixtureDisparity(named: liveFixtureName, in: arguments) else { return nil }
+        let shown = look ?? scene.look
         let filled = DepthColorizer.aspectFill(disparity, to: viewPort)
-        return DepthColorizer.colorize(disparity: filled, viewPort: viewPort,
-                                       colorTheme: scene.theme.uiColor)
+        return DepthColorizer.colorize(disparity: filled, viewPort: viewPort, colorTheme: shown.singleColor,
+                                       table: shown.fixedRamp.flatMap(ScanPainter.lookupTable))
     }
 
     // MARK: - Mock "DeepSi album" (gallery scene)
@@ -123,6 +165,26 @@ enum ScreenshotMode {
         let id = UUID()
         let image: UIImage
         let isVideo: Bool
+        var date = Date()
+        var duration: TimeInterval = 0
+    }
+
+    /// The `album` scene: three days of captures in many looks, from the simulated scans.
+    @MainActor
+    static func simulatedAlbum(now: Date = Date()) -> [GalleryItem] {
+        let day = 86_400.0
+        let album: [(SampleScan, DepthLook, TimeInterval, TimeInterval)] = [
+            (.wave, .heat(.ironbow), 0, 12), (.dog, .duo(.miami), 0, 0), (.camp, .heat(.arctic), 0, 0),
+            (.dog, .heat(.lava), day, 0), (.room, .duo(.lagoon), day, 0), (.wave, .theme(.blue), day, 7),
+            (.camp, .heat(.ultraviolet), day, 0), (.wave, .duo(.neon), day, 0), (.dog, .theme(.cyan), day, 0),
+            (.room, .heat(.spectrum), 4 * day, 0), (.camp, .duo(.berry), 4 * day, 21), (.dog, .heat(.whiteHot), 4 * day, 0),
+        ]
+        let dark = UITraitCollection(userInterfaceStyle: .dark)
+        return album.compactMap { scan, look, age, duration in
+            ScanPainter.image(scan, look, dark).map {
+                GalleryItem(image: $0, isVideo: duration > 0, date: now.addingTimeInterval(-age), duration: duration)
+            }
+        }
     }
 
     /// The mock album: the fixture video (its wave frame as the thumbnail)

@@ -22,17 +22,20 @@ enum DepthColorizer {
     /// Map a disparity image through the systemBackground → theme gradient
     /// (CIColorMap) and crop to the view port. This is the exact transform
     /// the live depth stream goes through for every frame.
-    static func colorize(disparity: CIImage, viewPort: CGRect, colorTheme: UIColor) -> UIImage? {
-        guard
-            let gradientImage = UIImage(size: CGSize(width: 100, height: 50),
-                                        colorsArr: [UIColor.systemBackground.cgColor, colorTheme.cgColor]),
-            let gradientCG = gradientImage.cgImage,
-            let colorTransform = CIFilter(name: "CIColorMap")
+    /// `table` is a look with a ramp of its own (Heat Vision, Dual Tone): it replaces the background → color gradient.
+    static func colorize(disparity: CIImage, viewPort: CGRect, colorTheme: UIColor, table: CIImage? = nil) -> UIImage? {
+        guard let gradient = table ?? backgroundGradient(to: colorTheme),
+              let colorTransform = CIFilter(name: "CIColorMap")
         else { return nil }
-        colorTransform.setValue(CIImage(cgImage: gradientCG), forKey: kCIInputGradientImageKey)
+        colorTransform.setValue(gradient, forKey: kCIInputGradientImageKey)
         colorTransform.setValue(disparity, forKey: kCIInputImageKey)
         guard let mappedImage = colorTransform.outputImage else { return nil }
         return UIImage().fromCIImage(inputImage: mappedImage.cropped(to: viewPort))
+    }
+
+    private static func backgroundGradient(to color: UIColor) -> CIImage? {
+        UIImage(size: CGSize(width: 100, height: 50), colorsArr: [UIColor.systemBackground.cgColor, color.cgColor])?
+            .cgImage.map { CIImage(cgImage: $0) }
     }
 
     /// Recover a grayscale disparity proxy from an ALREADY-COLORIZED RGB

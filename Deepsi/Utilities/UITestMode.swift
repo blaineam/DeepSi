@@ -221,10 +221,4 @@ final class SilentAudioRecorder: AudioRecorder {
         completion(nil)
     }
 }
-
-/// A sheet item for a mock tile's detail.
-struct UITestDetailItem: Identifiable {
-    let id = UUID()
-    let media: DetailMedia
-}
 #endif

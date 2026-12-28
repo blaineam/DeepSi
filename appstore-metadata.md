@@ -19,7 +19,7 @@ DeepSi works with:
 How it works:
 - Tap the shutter button to take a depth photo.
 - Press and hold the shutter button to record a depth video.
-- Swipe left or right to switch between 12 color themes. Your theme is remembered between launches.
+- Swipe left or right to change colors, or open Looks to see every one on a real depth scan. Your look is remembered between launches.
 - The colors follow your system Light or Dark Mode setting.
 - Switch between the front and rear depth cameras with one tap.
 - Everything is saved to a DeepSi album in your Photos library.
@@ -29,8 +29,17 @@ It also works as a simple "night vision" viewfinder.
 DeepSi also works with Shortcuts and Siri:
 - Make Video from Frames turns a set of images into an mp4 (choose 1-120 fps, optionally add an audio track) using DeepSi's own video pipeline.
 - Get Latest Captures hands your most recent DeepSi photos and videos to other Shortcuts actions as files.
-- Read or change the depth Color Theme from Shortcuts - all 12 themes, and a live capture session recolors immediately.
+- Read or change the depth color from Shortcuts, and a live capture session recolors immediately.
 - "Get my latest DeepSi capture" is available from Spotlight and Siri with no setup.
+
+What's free: the live depth view, depth photos, your capture gallery, and the Blue, Green and Red colors.
+
+Optional one-time purchases, no subscription:
+- DeepSi Pro: depth video, nine more color themes, and the Shortcuts video and color actions.
+- Heat Vision: eight looks styled like thermal cameras and heat scopes. They color distance, not temperature.
+- Dual Tone: eight two-color blends, plus a mixer to blend any two colors you like.
+- Custom Tints: pick any color you want and keep it.
+You can try every look on the live view before you buy. If you had DeepSi before Pro arrived, Pro is already yours.
 
 No accounts, no tracking and no third-party libraries. DeepSi makes no network calls of its own and works completely offline.
 
@@ -44,7 +53,11 @@ night vision, lidar, depth, camera, depth map, colors, offline
 A camera that captures depth data instead of light!
 
 ## whats_new
-Security: the Get Latest Captures shortcut now needs your device to be unlocked, so Siri or Shortcuts on the Lock Screen can no longer export your private DeepSi photos and videos. The Make Video shortcut also checks sizes and limits and cleans up its temporary files, and recording a depth video no longer leaves temporary copies behind.
+New looks: three optional packs join DeepSi. Heat Vision looks like a thermal scope, Dual Tone blends two colors, and Custom Tints lets you pick your own. Try any of them on the live view first.
+
+DeepSi Pro is here too, with depth video and nine more themes. If you already had DeepSi, Pro is yours for free.
+
+The capture gallery is new: captures are grouped by day, you can filter photos and videos, and swipe through them full screen.
 
 ## marketing_url
 https://wemiller.com/apps/deepsi/

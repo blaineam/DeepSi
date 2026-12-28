@@ -54,15 +54,30 @@ final class GalleryViewUITests: XCTestCase {
                       "the badge sits on the first (video) tile")
     }
 
-    func testGridIsThreeColumnsNewestFirst() {
+    /// Three across on a phone; an iPad fits more.
+    func testGridFillsRowsNewestFirst() {
         XCTAssertTrue(bar.waitForExistence(timeout: 15))
         waitUntil("count == 5", items, timeout: 15)
         let frames = (0..<5).map { items.element(boundBy: $0).frame }
         XCTAssertEqual(frames[0].midY, frames[1].midY, accuracy: 2)
         XCTAssertEqual(frames[1].midY, frames[2].midY, accuracy: 2)
-        XCTAssertGreaterThan(frames[3].midY, frames[0].midY + 10, "4th capture wraps to a second row")
         XCTAssertLessThan(frames[0].midX, frames[1].midX)
         XCTAssertLessThan(frames[1].midX, frames[2].midX)
+        if app.windows.firstMatch.frame.width < 600 {
+            XCTAssertGreaterThan(frames[3].midY, frames[0].midY + 10, "4th capture wraps to a second row")
+        }
+    }
+
+    func testFilterShowsOnlyVideosOrOnlyPhotos() {
+        XCTAssertTrue(bar.waitForExistence(timeout: 15))
+        waitUntil("count == 5", items, timeout: 15)
+        app.buttons["Videos"].tap()
+        waitUntil("count == 1", items)
+        app.buttons["Photos"].tap()
+        waitUntil("count == 4", items)
+        XCTAssertEqual(badges.count, 0)
+        app.buttons["All"].tap()
+        waitUntil("count == 5", items)
     }
 
     func testDoneDismissesTheGalleryBackToCapture() {

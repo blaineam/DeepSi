@@ -1,0 +1,160 @@
+{
+  "slides": [
+    {
+      "file": "01-live-heat",
+      "background": "linear-gradient(165deg, #12052e 0%, #4a1596 52%, #d42f7d 100%)",
+      "headline": {
+        "en-US": "See the shape of the dark",
+        "de-DE": "Sieh die Form der Dunkelheit",
+        "es-ES": "Mira la forma de la oscuridad",
+        "fr-FR": "Voyez la forme du noir",
+        "it": "Guarda la forma del buio",
+        "ja": "暗闇のかたちを見る",
+        "ko": "어둠의 형태를 보다",
+        "pt-BR": "Veja a forma do escuro",
+        "zh-Hans": "看见黑暗的形状"
+      },
+      "note": {
+        "en-US": "Heat Vision looks are an optional purchase",
+        "de-DE": "Wärmebild-Looks sind ein optionaler Kauf",
+        "es-ES": "Los estilos de Visión térmica se compran aparte",
+        "fr-FR": "Styles Vision thermique : achat facultatif",
+        "it": "Gli stili Visione termica sono un acquisto facoltativo",
+        "ja": "ヒートビジョンは別売りです",
+        "ko": "히트 비전 스타일은 선택 구매입니다",
+        "pt-BR": "Os estilos da Visão térmica são uma compra opcional",
+        "zh-Hans": "热感视觉风格需另行购买"
+      }
+    },
+    {
+      "file": "02-live-duo",
+      "background": "linear-gradient(165deg, #16108a 0%, #6d2bd6 55%, #ff5fa8 100%)",
+      "headline": {
+        "en-US": "One color near, another far",
+        "de-DE": "Eine Farbe fern, eine nah",
+        "es-ES": "Un color lejos, otro cerca",
+        "fr-FR": "Une couleur au loin, une tout près",
+        "it": "Un colore lontano, uno vicino",
+        "ja": "遠くと近くを、2色で",
+        "ko": "먼 색, 가까운 색",
+        "pt-BR": "Uma cor longe, outra perto",
+        "zh-Hans": "远近各一色"
+      },
+      "note": {
+        "en-US": "Dual Tone is an optional purchase",
+        "de-DE": "Zweifarbig ist ein optionaler Kauf",
+        "es-ES": "Dos tonos se compra aparte",
+        "fr-FR": "Bicolore : achat facultatif",
+        "it": "Bicolore è un acquisto facoltativo",
+        "ja": "デュアルトーンは別売りです",
+        "ko": "듀얼 톤은 선택 구매입니다",
+        "pt-BR": "Dois tons é uma compra opcional",
+        "zh-Hans": "双色调需另行购买"
+      }
+    },
+    {
+      "file": "03-looks",
+      "background": "linear-gradient(165deg, #070f3d 0%, #1747d1 55%, #24bdf5 100%)",
+      "headline": {
+        "en-US": "28 looks, live",
+        "de-DE": "28 Looks, live",
+        "es-ES": "28 estilos, en vivo",
+        "fr-FR": "28 styles, en direct",
+        "it": "28 stili, dal vivo",
+        "ja": "28種類のルックをライブで",
+        "ko": "28가지 스타일을 실시간으로",
+        "pt-BR": "28 estilos, ao vivo",
+        "zh-Hans": "28 种风格，实时呈现"
+      },
+      "note": {
+        "en-US": "Red, Green and Blue are free. Others are optional purchases",
+        "de-DE": "Rot, Grün und Blau sind gratis, weitere optional",
+        "es-ES": "Rojo, Verde y Azul gratis. Los demás se compran aparte",
+        "fr-FR": "Rouge, Vert et Bleu gratuits. Autres styles en option",
+        "it": "Rosso, Verde e Blu gratis. Gli altri sono facoltativi",
+        "ja": "レッド・グリーン・ブルーは無料、他は別売り",
+        "ko": "빨강·초록·파랑은 무료, 나머지는 선택 구매",
+        "pt-BR": "Vermelho, Verde e Azul grátis. Outros são opcionais",
+        "zh-Hans": "红绿蓝免费，其余需另行购买"
+      }
+    },
+    {
+      "file": "04-live-night",
+      "background": "linear-gradient(165deg, #040a2e 0%, #0c2f9c 55%, #2e8bff 100%)",
+      "headline": {
+        "en-US": "No light needed",
+        "de-DE": "Ganz ohne Licht",
+        "es-ES": "No hace falta luz",
+        "fr-FR": "Aucune lumière nécessaire",
+        "it": "Non serve luce",
+        "ja": "光がなくても見える",
+        "ko": "빛이 없어도 됩니다",
+        "pt-BR": "Não precisa de luz",
+        "zh-Hans": "无需光线"
+      },
+      "note": {
+        "en-US": "With LiDAR or Face ID hardware",
+        "de-DE": "Mit LiDAR- oder Face ID-Hardware",
+        "es-ES": "Con LiDAR o hardware de Face ID",
+        "fr-FR": "Avec LiDAR ou matériel Face ID",
+        "it": "Con LiDAR o hardware Face ID",
+        "ja": "LiDARまたはFace ID搭載機種",
+        "ko": "LiDAR 또는 Face ID 하드웨어 필요",
+        "pt-BR": "Com LiDAR ou hardware do Face ID",
+        "zh-Hans": "需配备激光雷达或面容 ID 硬件"
+      }
+    },
+    {
+      "file": "05-mixer",
+      "background": "linear-gradient(165deg, #180c6b 0%, #5a35f0 55%, #b98cff 100%)",
+      "headline": {
+        "en-US": "Mix your own",
+        "de-DE": "Misch deine eigenen",
+        "es-ES": "Crea los tuyos",
+        "fr-FR": "Créez les vôtres",
+        "it": "Crea i tuoi",
+        "ja": "自分だけの色を作る",
+        "ko": "나만의 색을 만드세요",
+        "pt-BR": "Crie os seus",
+        "zh-Hans": "调出你的专属色"
+      },
+      "note": {
+        "en-US": "Dual Tone is an optional purchase",
+        "de-DE": "Zweifarbig ist ein optionaler Kauf",
+        "es-ES": "Dos tonos se compra aparte",
+        "fr-FR": "Bicolore : achat facultatif",
+        "it": "Bicolore è un acquisto facoltativo",
+        "ja": "デュアルトーンは別売りです",
+        "ko": "듀얼 톤은 선택 구매입니다",
+        "pt-BR": "Dois tons é uma compra opcional",
+        "zh-Hans": "双色调需另行购买"
+      }
+    },
+    {
+      "file": "06-album",
+      "background": "linear-gradient(165deg, #050b24 0%, #173a9e 55%, #37b6ee 100%)",
+      "headline": {
+        "en-US": "Every capture, day by day",
+        "de-DE": "Jede Aufnahme, Tag für Tag",
+        "es-ES": "Cada captura, día a día",
+        "fr-FR": "Chaque capture, jour après jour",
+        "it": "Ogni scatto, giorno per giorno",
+        "ja": "撮影したものを日ごとに",
+        "ko": "모든 캡처를 날짜별로",
+        "pt-BR": "Cada captura, dia a dia",
+        "zh-Hans": "每次拍摄，按日排列"
+      },
+      "note": {
+        "en-US": "Photos are free. Video comes with DeepSi Pro",
+        "de-DE": "Fotos sind gratis. Video gehört zu DeepSi Pro",
+        "es-ES": "Las fotos son gratis. El video viene con DeepSi Pro",
+        "fr-FR": "Photos gratuites. Vidéo avec DeepSi Pro",
+        "it": "Le foto sono gratis. Il video è in DeepSi Pro",
+        "ja": "写真は無料、ビデオはDeepSi Proに含まれます",
+        "ko": "사진은 무료, 비디오는 DeepSi Pro에 포함",
+        "pt-BR": "Fotos grátis. O vídeo vem com o DeepSi Pro",
+        "zh-Hans": "照片免费，视频需 DeepSi Pro"
+      }
+    }
+  ]
+}

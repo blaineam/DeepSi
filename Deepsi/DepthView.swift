@@ -50,8 +50,25 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         .gray,
         .darkGray
     ]
-    var color: UIColor = ProAccess.effectiveTheme(saved: DeepsiSettings.colorTheme, isPro: ProStore.shared.isPro).uiColor {
-        didSet { self.exposeThemeForUITests() }
+    /// What the depth is colored with. Change it on the main thread; the capture queue reads the two copies below.
+    var look: DepthLook = LookSession.shared.saved {
+        didSet { self.applyLook() }
+    }
+    /// The look's single color, for the 12 themes and custom tints.
+    private(set) var lookColor: UIColor = .blue
+    /// The look's own color table (Heat Vision, Dual Tone), or nil for a single color over the background.
+    private(set) var lookTable: CIImage?
+
+    /// The theme's color. Setting one of the 12 colors switches to that theme.
+    var color: UIColor {
+        get { self.look.singleColor }
+        set { if let theme = DepthColorTheme.matching(newValue) { self.look = .theme(theme) } }
+    }
+
+    private func applyLook() {
+        self.lookColor = self.look.singleColor
+        self.lookTable = self.look.fixedRamp.flatMap(ScanPainter.lookupTable)
+        self.exposeThemeForUITests()
     }
     /// Lazy: PhotoManager's init fetches the DeepSi album, which triggers the
     /// Photos permission prompt — defer that to the first save (capture /
@@ -118,17 +135,13 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         let pixelPort = CGRect(x: 0, y: 0,
                                width: self.capturedViewPort.width * scale,
                                height: self.capturedViewPort.height * scale)
-        guard let image = ScreenshotMode.liveImage(scene: scene, viewPort: pixelPort) else { return }
+        guard let image = ScreenshotMode.liveImage(scene: scene, viewPort: pixelPort, look: self.look) else { return }
         self.imageView.image = image
     }
 
    override func viewDidLoad() {
       super.viewDidLoad()
-       if let scene = ScreenshotMode.scene {
-           // Deterministic scene theme (persisted settings don't leak in).
-           self.color = scene.theme.uiColor
-       }
-       self.exposeThemeForUITests()
+       self.applyLook()
        startCapture()
        
        NotificationCenter.default.addObserver(
@@ -176,14 +189,20 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         guard ScreenshotMode.isActive else { return }
         self.imageView.isAccessibilityElement = true
         self.imageView.accessibilityIdentifier = "DepthImage"
-        self.imageView.accessibilityValue = DepthColorTheme.matching(self.color)?.rawValue
+        if case .theme(let theme) = self.look {
+            self.imageView.accessibilityValue = theme.rawValue
+        } else {
+            self.imageView.accessibilityValue = self.look.id
+        }
     }
 
+    /// The look was changed in the picker, by Shortcuts, or by a purchase or refund. A screenshot scene keeps its own
+    /// look until someone picks another (LookSession).
     @objc func colorThemeChanged() {
-        // A screenshot scene keeps its own theme: the Pro refresh at launch posts this notification
-        // and would otherwise put the saved (blue) theme back over scene 02's orange.
-        if let scene = ScreenshotMode.scene { self.color = scene.theme.uiColor; return }
-        self.color = ProAccess.effectiveTheme(saved: DeepsiSettings.colorTheme, isPro: ProStore.shared.isPro).uiColor
+        let now = LookSession.shared.current
+        guard now != self.look else { return }
+        self.look = now
+        self.renderScreenshotSceneIfNeeded()
     }
     
     func depthDataOutput(_ output: AVCaptureDepthDataOutput, didOutput depthData: AVDepthData, timestamp: CMTime, connection: AVCaptureConnection) {
@@ -192,7 +211,7 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
         // colorized there (creating a fresh CIContext every frame), which
         // capped throughput at ~22-24 fps while the output discarded the
         // late backlog. Only the final UIImageView assignment touches main.
-        guard let image = depthData.depthMapTransformedImage(orientation: self.capturedOrientation, viewPort: self.capturedViewPort, colorTheme: self.color, rearCamera: self.rearCamera) else { return }
+        guard let image = depthData.depthMapTransformedImage(orientation: self.capturedOrientation, viewPort: self.capturedViewPort, colorTheme: self.lookColor, table: self.lookTable, rearCamera: self.rearCamera) else { return }
         self.handleColorizedFrame(image, deliveredSeconds: timestamp.seconds)
     }
 
@@ -403,22 +422,17 @@ class DepthMapViewController: UIViewController, AVCaptureDepthDataOutputDelegate
 
     @objc func previousColor() { self.stepColor(forward: false) }
 
-    /// Without DeepSi Pro a swipe moves through the free themes only and the
-    /// step past the last one opens the Pro sheet (ProAccess.step).
+    /// A swipe moves through everything unlocked. Someone who has bought nothing sees the store after the last free
+    /// theme; everyone else wraps round.
     private func stepColor(forward: Bool) {
-        let current = DepthColorTheme.matching(self.color) ?? DeepsiSettings.colorTheme
-        switch ProAccess.step(from: current, forward: forward, order: DepthColorTheme.allCases, isPro: ProStore.shared.isPro) {
-        case .move(let theme):
-            self.color = theme.uiColor
-            self.persistColorTheme()
-        case .needsPro:
+        let session = LookSession.shared
+        switch LookRules.step(from: self.look, forward: forward, custom: session.custom, owned: ProStore.shared.owned) {
+        case .move(let look):
+            self.look = look
+            session.select(look, tellLiveView: false)
+            self.renderScreenshotSceneIfNeeded()
+        case .offer:
             NotificationCenter.default.post(name: ProAccess.showSheetNotification, object: nil)
-        }
-    }
-
-    private func persistColorTheme() {
-        if let theme = DepthColorTheme.matching(self.color) {
-            DeepsiSettings.colorTheme = theme
         }
     }
 }

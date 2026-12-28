@@ -21,7 +21,7 @@ DeepSi funktioniert mit:
 So funktioniert's:
 - Tippe auf den Auslöser, um ein Tiefenfoto aufzunehmen.
 - Halte den Auslöser gedrückt, um ein Tiefenvideo aufzunehmen.
-- Wische nach links oder rechts, um zwischen 12 Farbschemata zu wechseln. Dein gewähltes Farbschema bleibt über App-Starts hinweg erhalten.
+- Wische nach links oder rechts, um die Farben zu wechseln, oder öffne „Looks“ und sieh dir jeden Look auf einem echten Tiefenscan an. Dein Look bleibt über App-Starts hinweg erhalten.
 - Die Farben passen sich der Systemeinstellung „Hell" oder „Dunkel" an.
 - Wechsle mit einem Tippen zwischen vorderer und hinterer Tiefenkamera.
 - Alle Aufnahmen werden in einem DeepSi-Album in deiner Fotomediathek gesichert.
@@ -31,8 +31,17 @@ Sie eignet sich außerdem als einfacher „Nachtsicht"-Sucher.
 DeepSi funktioniert auch mit Kurzbefehlen und Siri:
 - „Video aus Einzelbildern erstellen" macht aus einer Reihe von Bildern ein MP4 (1–120 fps wählbar, auf Wunsch mit Tonspur) – über die eigene Video-Pipeline von DeepSi.
 - „Neueste Aufnahmen abrufen" übergibt deine aktuellsten DeepSi-Fotos und -Videos als Dateien an andere Kurzbefehle-Aktionen.
-- Lies oder ändere das Tiefen-Farbschema direkt aus Kurzbefehlen – alle 12 Themes, und eine laufende Aufnahmesession färbt sich sofort um.
+- Lies oder ändere die Tiefenfarbe direkt aus Kurzbefehlen; eine laufende Aufnahmesession färbt sich sofort um.
 - „Meine neueste DeepSi-Aufnahme abrufen" steht ohne jede Einrichtung in Spotlight und über Siri bereit.
+
+Kostenlos: die Live-Tiefenansicht, Tiefenfotos, deine Galerie und die Farben Blau, Grün und Rot.
+
+Optionale Einmalkäufe, kein Abo:
+- DeepSi Pro: Tiefenvideos, neun weitere Farbschemata und die Kurzbefehl-Aktionen für Video und Farbe.
+- Wärmebild: acht Looks im Stil von Wärmebildkameras. Sie färben Entfernung, nicht Temperatur.
+- Zweifarbig: acht Verläufe aus zwei Farben und ein Mixer für deine eigenen.
+- Eigene Farben: Wähle jede beliebige Farbe und behalte sie.
+Du kannst jeden Look vor dem Kauf live ausprobieren. Wenn du DeepSi schon vor Pro hattest, gehört Pro bereits dir.
 
 Keine Accounts, kein Tracking, keine Bibliotheken von Drittanbietern. DeepSi stellt von sich aus keine einzige Netzwerkverbindung her und lässt sich vollständig offline nutzen.
 
@@ -46,7 +55,11 @@ Nachtsicht,LiDAR,Tiefe,Kamera,Tiefenkarte,3D Scan,Farben,offline
 Eine Kamera, die Tiefendaten statt Licht erfasst!
 
 ## whats_new
-Sicherheit: Die Kurzbefehl-Aktion „Neueste Aufnahmen abrufen“ erfordert jetzt ein entsperrtes Gerät, sodass Siri oder Kurzbefehle auf dem Sperrbildschirm deine privaten DeepSi-Fotos und -Videos nicht mehr exportieren können. Die Aktion „Video erstellen“ prüft außerdem Größen und Grenzen und räumt temporäre Dateien auf, und beim Aufnehmen eines Tiefenvideos bleiben keine temporären Kopien zurück.
+Neue Looks: Drei optionale Pakete kommen zu DeepSi. Wärmebild sieht aus wie eine Wärmebildkamera, Zweifarbig mischt zwei Farben, und mit Eigene Farben wählst du deine eigene. Probiere alle zuerst live aus.
+
+Auch DeepSi Pro ist da, mit Tiefenvideos und neun weiteren Farbschemata. Wenn du DeepSi schon hattest, bekommst du Pro kostenlos.
+
+Neue Galerie: Aufnahmen sind nach Tagen sortiert, du kannst nach Fotos und Videos filtern und im Vollbild blättern.
 
 ## marketing_url
 https://wemiller.com/apps/deepsi/

@@ -21,7 +21,7 @@ DeepSi funciona con:
 Cómo funciona:
 - Toca el botón del obturador para hacer una foto de profundidad.
 - Mantén pulsado el botón del obturador para grabar un vídeo de profundidad.
-- Desliza a izquierda o derecha para cambiar entre 12 temas de color. Tu tema se mantiene entre sesiones.
+- Desliza a izquierda o derecha para cambiar de color, o abre Estilos para verlos todos sobre un escaneo de profundidad. Tu estilo se mantiene entre sesiones.
 - Los colores se adaptan al modo claro u oscuro del sistema.
 - Alterna entre la cámara de profundidad frontal y la trasera con un solo toque.
 - Todo se guarda en un álbum DeepSi dentro de tu fototeca.
@@ -31,8 +31,17 @@ Sirve también como visor rudimentario de «visión nocturna».
 DeepSi también funciona con Atajos y Siri:
 - Crear vídeo a partir de fotogramas convierte un conjunto de imágenes en un mp4 (elige de 1 a 120 fps y añade una pista de audio si quieres) con el propio motor de vídeo de DeepSi.
 - Obtener últimas capturas entrega tus fotos y vídeos más recientes de DeepSi a otras acciones de Atajos en forma de archivos.
-- Consulta o cambia el tema de color de profundidad desde Atajos: los 12 temas disponibles, y una sesión de captura en directo cambia de color al instante.
+- Consulta o cambia el color de profundidad desde Atajos; una sesión de captura en directo cambia de color al instante.
 - «Obtener mi última captura de DeepSi» está disponible en Spotlight y Siri sin ninguna configuración previa.
+
+Gratis: la vista de profundidad en directo, las fotos de profundidad, tu galería y los colores azul, verde y rojo.
+
+Compras únicas opcionales, sin suscripción:
+- DeepSi Pro: vídeo de profundidad, nueve temas de color más y las acciones de Atajos para vídeo y color.
+- Visión térmica: ocho estilos inspirados en las cámaras térmicas. Colorean la distancia, no la temperatura.
+- Dos tonos: ocho mezclas de dos colores y un mezclador para crear las tuyas.
+- Tonos propios: elige el color que quieras y guárdalo.
+Puedes probar todos los estilos en directo antes de comprar. Si ya tenías DeepSi antes de Pro, Pro ya es tuyo.
 
 Sin cuentas, sin seguimiento y sin librerías de terceros. DeepSi no realiza ni una sola conexión de red por su cuenta y funciona completamente sin conexión.
 
@@ -46,7 +55,11 @@ visión nocturna,lidar,profundidad,mapa profundidad,cámara,3d,colores,sin conex
 ¡Una cámara que captura profundidad en lugar de luz!
 
 ## whats_new
-Seguridad: el atajo Obtener últimas capturas ahora requiere que el dispositivo esté desbloqueado, así que Siri o Atajos en la pantalla de bloqueo ya no pueden exportar tus fotos y vídeos privados de DeepSi. El atajo Crear vídeo también comprueba tamaños y límites y elimina sus archivos temporales, y grabar un vídeo de profundidad ya no deja copias temporales.
+Nuevos estilos: llegan tres paquetes opcionales. Visión térmica imita una cámara térmica, Dos tonos mezcla dos colores y Tonos propios te deja elegir el tuyo. Pruébalos antes en directo.
+
+También llega DeepSi Pro, con vídeo de profundidad y nueve temas más. Si ya tenías DeepSi, Pro es tuyo gratis.
+
+La galería es nueva: capturas agrupadas por día, filtros de fotos y vídeos y vista a pantalla completa.
 
 ## marketing_url
 https://wemiller.com/apps/deepsi/

@@ -102,7 +102,7 @@ extension CVPixelBuffer {
 }
 
 extension AVDepthData {
-    func depthMapTransformedImage(orientation: UIInterfaceOrientation, viewPort: CGRect,colorTheme: UIColor, rearCamera: Bool = true) -> UIImage? {
+    func depthMapTransformedImage(orientation: UIInterfaceOrientation, viewPort: CGRect, colorTheme: UIColor, table: CIImage? = nil, rearCamera: Bool = true) -> UIImage? {
         var avdepthdata = self.applyingExifOrientation(orientation.exifOrientation(isRearCamera: rearCamera)!)
         if avdepthdata.depthDataType != kCVPixelFormatType_DisparityFloat16 {
             avdepthdata = avdepthdata.converting(toDepthDataType: kCVPixelFormatType_DisparityFloat16)
@@ -115,6 +115,6 @@ extension AVDepthData {
         // Single colorize step shared with screenshot mode (DepthColorizer):
         // systemBackground → theme gradient through CIColorMap, cropped to
         // the view port. Behavior-identical to the previous inline code.
-        return DepthColorizer.colorize(disparity: ciImage, viewPort: viewPort, colorTheme: colorTheme)
+        return DepthColorizer.colorize(disparity: ciImage, viewPort: viewPort, colorTheme: colorTheme, table: table)
     }
 }

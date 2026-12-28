@@ -2,7 +2,17 @@
 
 ## Unreleased
 
+### Added
+- **Looks.** A Looks button on the live view opens a picker that shows every color on a depth scan. Any locked look can be tried on the live view before buying.
+- **Three look packs**, each its own one-time purchase: Heat Vision (eight thermal-scope looks), Dual Tone (eight blends plus a mixer for any two colors) and Custom Tints (any color). DeepSi Pro stays video, the nine extra themes and the Shortcuts actions. Earlier installs keep Pro.
+- New store screen that shows the four purchases side by side, each painted on a depth scan.
+- Gallery grouped by day, with a photo and video filter, video lengths on the tiles, a full-screen viewer you can swipe through, and proper screens for "nothing yet" and "no Photos access". Limited Photos access works.
+- Simulated LiDAR scans (`Tools/LidarSim`) drawn at the sensor's own 240x320 and matched to real recordings, used in the picker, the store screen and the App Store screenshots.
+- App Store screenshot set with captions in 9 languages (`docs/looks-and-packs.md`).
+
 ### Fixed
+- Tapping near the edge of a gallery tile no longer opens its neighbor.
+- Losing the connection can no longer lock Pro for someone who already had it: no answer from the App Store isn't taken as a no.
 - Holding the shutter now records the same way on iPad and iPhone. Letting go of the hold could also count as the tap that stops a recording. A press is now either a hold (0.3 seconds or longer) or a tap, never both, and all layouts share one shutter. Which one it was is read from the finger's own touch times, so a quick tap still takes a photo while the app is busy.
 
 ### Fixed (tests)

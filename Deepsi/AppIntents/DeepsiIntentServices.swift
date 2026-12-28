@@ -144,7 +144,27 @@ enum DeepsiSettings {
                   let theme = DepthColorTheme(rawValue: raw) else { return .blue }
             return theme
         }
-        set { defaults.set(newValue.rawValue, forKey: colorThemeKey) }
+        set {
+            defaults.set(newValue.rawValue, forKey: colorThemeKey)
+            // A theme set on its own (Shortcuts) is also the look to show.
+            defaults.removeObject(forKey: lookKey)
+        }
+    }
+
+    static let lookKey = "DEEPSI.look"
+    static let customLooksKey = "DEEPSI.customLooks"
+
+    /// The chosen look when it is not one of the 12 themes.
+    static var lookID: String? { defaults.string(forKey: lookKey) }
+
+    /// What to show is `LookSession.saved`: it also depends on what is unlocked.
+    static func save(_ look: DepthLook) {
+        if case .theme(let theme) = look { colorTheme = theme } else { defaults.set(look.id, forKey: lookKey) }
+    }
+
+    static var customLooks: CustomLooks {
+        get { defaults.data(forKey: customLooksKey).flatMap { try? JSONDecoder().decode(CustomLooks.self, from: $0) } ?? CustomLooks() }
+        set { defaults.set(try? JSONEncoder().encode(newValue), forKey: customLooksKey) }
     }
 }
 
