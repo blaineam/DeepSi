@@ -136,6 +136,20 @@ final class ColorThemeTests: XCTestCase {
         XCTAssertEqual(ContentView.shutterAction(held: true, recording: true), .stopRecording)
     }
 
+    /// A press is judged by its touch times: a quick tap stays a tap however late the app handles it.
+    func testPressIsAHoldOnlyFromTheHoldTime() {
+        XCTAssertFalse(ShutterPressRecognizer.isHold(downAt: 100, upAt: 100.05))
+        XCTAssertFalse(ShutterPressRecognizer.isHold(downAt: 100, upAt: 100.25))
+        XCTAssertTrue(ShutterPressRecognizer.isHold(downAt: 100, upAt: 100.35))
+        XCTAssertTrue(ShutterPressRecognizer.isHold(downAt: 100, upAt: 102))
+    }
+
+    /// A wait that ends late lets a pending release arrive instead of starting a recording.
+    func testLateWaitIsNotAHoldYet() {
+        XCTAssertFalse(ShutterPressRecognizer.ranLate(dueAt: 100, now: 100.01))
+        XCTAssertTrue(ShutterPressRecognizer.ranLate(dueAt: 100, now: 100.4))
+    }
+
     func testHorizontalSwipesBeyondThreshold() {
         let start = CGPoint(x: 100, y: 100)
         XCTAssertEqual(ContentView.direction(from: start, to: CGPoint(x: 125, y: 100)), .left)

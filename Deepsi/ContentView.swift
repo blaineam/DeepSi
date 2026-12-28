@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import UIKit
+import UIKit.UIGestureRecognizerSubclass
 import Photos
 import AVKit
 import MillerKit
@@ -194,9 +196,9 @@ struct ContentView: View {
         return held ? .startRecording : .takePhoto
     }
 
-    /// The one shutter, for every layout. A press is a hold OR a tap, never both: as two simultaneous gestures,
-    /// letting go of the hold that started a recording could also count as the tap that stops it, so whether a
-    /// recording survived the release depended on the device and the timing.
+    /// The one shutter, for every layout. A press is a hold OR a tap, never both, and which one it was is read
+    /// from the finger's own touch times (see `ShutterPressRecognizer`), so it can't depend on the device or on
+    /// how busy the app is.
     private func shutterButton(stopIcon: String) -> some View {
         Button(action: {}) {
             Image(systemName: recording ? stopIcon : "record.circle").resizable().padding(15)
@@ -205,16 +207,7 @@ struct ContentView: View {
             #if DEBUG
             .uiTestValue(recording ? "recording" : "idle")
             #endif
-            .simultaneousGesture(
-                LongPressGesture(minimumDuration: Self.holdToRecordSeconds)
-                    .exclusively(before: TapGesture())
-                    .onEnded { press in
-                        switch press {
-                        case .first: shutterPressed(held: true)
-                        case .second: shutterPressed(held: false)
-                        }
-                    }
-            )
+            .gesture(ShutterPressGesture { shutterPressed(held: $0) })
     }
 
     private func shutterPressed(held: Bool) {
@@ -228,6 +221,114 @@ struct ContentView: View {
             recording = false
             NotificationCenter.default.post(name: NSNotification.Name("DEEPSI.stopRecording"), object: nil)
         }
+    }
+}
+
+/// The shutter press as a SwiftUI gesture: calls `onPress` once per press, `true` for a hold (while the finger is
+/// still down) and `false` for a tap.
+struct ShutterPressGesture: UIGestureRecognizerRepresentable {
+    let onPress: (_ held: Bool) -> Void
+
+    func makeUIGestureRecognizer(context: Context) -> ShutterPressRecognizer {
+        let recognizer = ShutterPressRecognizer(target: nil, action: nil)
+        recognizer.onPress = onPress
+        return recognizer
+    }
+
+    func updateUIGestureRecognizer(_ recognizer: ShutterPressRecognizer, context: Context) {
+        recognizer.onPress = onPress
+    }
+
+    // The recognizer reports through `onPress`.
+    func handleUIGestureRecognizerAction(_ recognizer: ShutterPressRecognizer, context: Context) {}
+}
+
+/// Tells a tap from a hold by when the finger went down and came up, not by when the app got round to it.
+///
+/// A timer alone gets this wrong when the main thread is busy, as it is right after a photo: the finger is already
+/// up, but the timer fires before the app has seen the release, and a quick tap starts a recording. So a hold
+/// starts only after one more short wait that ends on time, which lets any pending release arrive first, and a
+/// release is always judged by its touch times.
+final class ShutterPressRecognizer: UIGestureRecognizer {
+    /// The short wait before a hold starts, for a release that has not been delivered yet.
+    static let settleSeconds = 0.02
+    /// A wait that ends this late means the main thread was busy, so a release may still be pending.
+    static let lateness = 0.05
+    /// A press that slides further than this before it counts as a hold is neither a tap nor a hold.
+    static let maximumSlide = 44.0
+
+    var onPress: ((_ held: Bool) -> Void)?
+
+    private weak var finger: UITouch?
+    private var downAt: TimeInterval = 0
+    private var downPoint: CGPoint = .zero
+    private var settleDueAt: TimeInterval = 0
+
+    override init(target: Any?, action: Selector?) {
+        super.init(target: target, action: action)
+        cancelsTouchesInView = false
+        delaysTouchesEnded = false
+    }
+
+    nonisolated static func isHold(downAt: TimeInterval, upAt: TimeInterval) -> Bool {
+        upAt - downAt >= ContentView.holdToRecordSeconds
+    }
+
+    nonisolated static func ranLate(dueAt: TimeInterval, now: TimeInterval) -> Bool {
+        now - dueAt > lateness
+    }
+
+    // The shutter's Button only draws the press; neither recognizer may cancel the other.
+    override func canPrevent(_ preventedGestureRecognizer: UIGestureRecognizer) -> Bool { false }
+    override func canBePrevented(by preventingGestureRecognizer: UIGestureRecognizer) -> Bool { false }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+        guard finger == nil, let touch = touches.first else {
+            touches.forEach { ignore($0, for: event) }
+            return
+        }
+        finger = touch
+        downAt = touch.timestamp
+        downPoint = touch.location(in: nil)
+        perform(#selector(settle), with: nil, afterDelay: ContentView.holdToRecordSeconds, inModes: [.common])
+    }
+
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) {
+        guard state == .possible, let finger, touches.contains(finger) else { return }
+        let point = finger.location(in: nil)
+        if hypot(point.x - downPoint.x, point.y - downPoint.y) > Self.maximumSlide { state = .failed }
+    }
+
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) {
+        guard let finger, touches.contains(finger) else { return }
+        if state == .possible {
+            onPress?(Self.isHold(downAt: downAt, upAt: finger.timestamp))
+        }
+        state = .ended
+    }
+
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) {
+        guard let finger, touches.contains(finger) else { return }
+        state = state == .possible ? .failed : .cancelled
+    }
+
+    override func reset() {
+        super.reset()
+        NSObject.cancelPreviousPerformRequests(withTarget: self)
+        finger = nil
+    }
+
+    /// Still down after the hold time, as far as the app knows: wait a moment for a release that is on its way.
+    @objc private func settle() {
+        settleDueAt = ProcessInfo.processInfo.systemUptime + Self.settleSeconds
+        perform(#selector(startHold), with: nil, afterDelay: Self.settleSeconds, inModes: [.common])
+    }
+
+    @objc private func startHold() {
+        guard finger != nil, state == .possible else { return }
+        if Self.ranLate(dueAt: settleDueAt, now: ProcessInfo.processInfo.systemUptime) { return settle() }
+        state = .began
+        onPress?(true)
     }
 }
 

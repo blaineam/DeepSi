@@ -41,14 +41,16 @@ final class CaptureFlowUITests: XCTestCase {
     // MARK: - Photo
 
     func testEachShutterTapSavesOnePhoto() {
-        shutter.tap()
-        waitForValue("1", of: captured)
-        XCTAssertEqual(shutter.value as? String, "idle", "a tap takes a photo, it does not start recording")
-        XCTAssertEqual(app.alerts.count, 0, "no permission or error alert")
-
-        shutter.tap()
-        waitForValue("2", of: captured)
-        XCTAssertEqual(shutter.value as? String, "idle")
+        // The second tap lands while the app is still busy with the first photo.
+        for count in 1...2 {
+            shutter.tap()
+            waitUntil(NSPredicate { _, _ in
+                self.captured.value as? String == "\(count)" || self.shutter.value as? String == "recording"
+            }, captured)
+            XCTAssertEqual(shutter.value as? String, "idle", "tap \(count) takes a photo, it does not start recording")
+            XCTAssertEqual(captured.value as? String, "\(count)")
+            XCTAssertEqual(app.alerts.count, 0, "no permission or error alert")
+        }
         XCTAssertTrue(shutter.isHittable)
     }
 
