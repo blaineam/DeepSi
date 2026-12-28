@@ -12,6 +12,7 @@
 - App Store screenshot set with captions in 9 languages (`docs/looks-and-packs.md`).
 
 ### Fixed
+- Looks opens at the look in use on iPhone too, and the mixer's picture keeps its round corners and room for the scan switcher on iPad.
 - On iPad the Looks list now scrolls when swiped, and the color mixer keeps both rows of colors above Save and the gallery opens on a taller sheet.
 - The full-screen viewer opens on the capture you tapped, so swiping down closes it from the first try.
 - Tapping near the edge of a gallery tile no longer opens its neighbor.

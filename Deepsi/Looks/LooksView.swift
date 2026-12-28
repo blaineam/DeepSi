@@ -35,7 +35,8 @@ struct LooksView: View {
         NavigationStack {
             ScrollViewReader { proxy in
                 ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 26) {
+                    // Not lazy: iPhone can only jump to a section that is already laid out.
+                    VStack(alignment: .leading, spacing: 26) {
                         section("Themes", DepthColorTheme.allCases.map(DepthLook.theme), scan: .wave).id(LookGroup.themes)
                         section("Heat Vision", HeatLook.allCases.map(DepthLook.heat), scan: .wave).id(LookGroup.heat)
                         section("Dual Tone", DuoPreset.allCases.map(DepthLook.duo) + session.custom.duos.map(DepthLook.myDuo),
@@ -46,7 +47,11 @@ struct LooksView: View {
                     .padding(.vertical, 10)
                 }
                 // Opens where the current look is, not always at the top.
-                .onAppear { if LookGroup(session.current) != .themes { proxy.scrollTo(LookGroup(session.current), anchor: .top) } }
+                .task {
+                    guard LookGroup(session.current) != .themes else { return }
+                    try? await Task.sleep(for: .milliseconds(60))  // the sheet settles on its height first
+                    proxy.scrollTo(LookGroup(session.current), anchor: .top)
+                }
             }
             .accessibilityIdentifier("LooksGrid")
             .safeAreaInset(edge: .bottom) { if let trying = session.trying, let pack = trying.unlock { tryingBar(trying, pack) } }

@@ -37,7 +37,7 @@ struct LookMixer: View {
             GeometryReader { space in
                 ScrollView {
                     VStack(spacing: 22) {
-                        preview(maxHeight: previewHeight(in: space.size.height))
+                        preview(height: previewHeight(in: space.size.height))
                         if start == .duo {
                             well("Far", $far, identifier: "MixerFar")
                             Button { swap(&far, &near) } label: { Label("Swap", systemImage: "arrow.up.arrow.down") }
@@ -78,10 +78,10 @@ struct LookMixer: View {
         return min(380, max(150, available - controls))
     }
 
-    private func preview(maxHeight: CGFloat) -> some View {
+    private func preview(height: CGFloat) -> some View {
         ScanPreview(scan: scan, look: look)
-            .aspectRatio(4 / 5, contentMode: .fit)
-            .frame(maxHeight: maxHeight)
+            // A short picture gets wider than 4:5, so the scan switcher always fits on it and the corners stay round.
+            .frame(width: max(height * 0.8, 260), height: height)
             .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
             .overlay(alignment: .bottom) {
                 Picker("Scan", selection: $scan) {
