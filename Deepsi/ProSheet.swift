@@ -60,6 +60,7 @@ struct ProSheet: View {
             .navigationBarTitleDisplayMode(.inline)
         }
         .task { await store.refresh() }
+        .onAppear { PlansOffer.center.plansOpened() }
     }
 
     private var buyTitle: String {

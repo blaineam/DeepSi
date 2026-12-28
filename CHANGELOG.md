@@ -7,6 +7,9 @@
 
 ### Fixed (tests)
 - The screenshot rig keeps its scene theme when the Pro check posts a theme change at launch, so scene 02 renders orange again (the UI test caught it showing blue). No change for people using the app.
+### Added
+- DeepSi Pro can be opened any time from About, not only from a locked theme or the video shutter.
+- DeepSi Pro shows itself, rarely: someone who has taken five captures on three different days and has bought nothing sees it once, when the gallery is closed. Three times in all, weeks apart, never next to a review request, never to anyone who paid.
 
 ## 1.3.3 — 2026-12-09
 

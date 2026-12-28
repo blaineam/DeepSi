@@ -191,6 +191,9 @@ struct ContentView: View {
         .onReceive(NotificationCenter.default.publisher(for: ProAccess.showSheetNotification)) { _ in
             showPro = true
         }
+        .onChange(of: showGallery) { _, open in if !open, !recording { PlansOffer.center.calmMoment() } }
+        .onChange(of: recording) { _, now in if now { PlansOffer.center.startedSomething() } }
+        .suiteOffer(PlansOffer.center) { ProSheet(isPresented: PlansOffer.center.presentation) }
     }
     /// How long the shutter is held before it counts as a hold rather than a tap.
     static let holdToRecordSeconds = 0.3
@@ -344,10 +347,16 @@ final class ShutterPressRecognizer: UIGestureRecognizer {
 /// MillerKit support + rating sections live here.
 struct AboutView: View {
     @Binding var isPresented: Bool
+    @State private var showPro = false
 
     var body: some View {
         NavigationView {
             Form {
+                Section {
+                    // Pro any time, not only behind a locked theme.
+                    Button { showPro = true } label: { Label("DeepSi Pro", systemImage: "sparkles") }
+                        .accessibilityIdentifier("AboutPro")
+                }
                 SupportSection(app: .deepSi)
                 LoveThisAppSection(app: .deepSi)
                 // A sheet titled "About DeepSi" that never showed a version or
@@ -364,6 +373,7 @@ struct AboutView: View {
             }
             .accessibilityIdentifier("AboutDoneButton"))
         }
+        .sheet(isPresented: $showPro) { ProSheet(isPresented: $showPro) }
         #if DEBUG
         .uiTestInstrumented()
         #endif

@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		AB0000000000000000000901 /* ProAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000900 /* ProAccess.swift */; };
+		C0762AE6937E4F8E18428D83 /* PlansOffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21ECBA08F9E6FE6D5708C3E0 /* PlansOffer.swift */; };
+		AD475C943B9663DE6F6F0B78 /* SuiteOffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D9EFE7C92C8A89D4D7BCC3A /* SuiteOffer.swift */; };
 		AB0000000000000000000903 /* ProSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000902 /* ProSheet.swift */; };
 		AB0000000000000000000905 /* ProAccessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000904 /* ProAccessTests.swift */; };
 		C0BFBD65002A8FEE9DFC6757 /* ShareReadinessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BEBD65002A8FEE9DFC6757 /* ShareReadinessTests.swift */; };
@@ -81,6 +83,8 @@
 
 /* Begin PBXFileReference section */
 		AB0000000000000000000900 /* ProAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProAccess.swift; sourceTree = "<group>"; };
+		21ECBA08F9E6FE6D5708C3E0 /* PlansOffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansOffer.swift; sourceTree = "<group>"; };
+		2D9EFE7C92C8A89D4D7BCC3A /* SuiteOffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuiteOffer.swift; sourceTree = "<group>"; };
 		AB0000000000000000000902 /* ProSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProSheet.swift; sourceTree = "<group>"; };
 		AB0000000000000000000904 /* ProAccessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProAccessTests.swift; sourceTree = "<group>"; };
 		C0BEBD65002A8FEE9DFC6757 /* ShareReadinessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareReadinessTests.swift; sourceTree = "<group>"; };
@@ -285,6 +289,8 @@
 				BCE473BE2A1C142D00987E5B /* AudioRecorder.swift */,
 				BCE473C02A1C387E00987E5B /* FileNamer.swift */,
 				AB0000000000000000000900 /* ProAccess.swift */,
+				21ECBA08F9E6FE6D5708C3E0 /* PlansOffer.swift */,
+				2D9EFE7C92C8A89D4D7BCC3A /* SuiteOffer.swift */,
 				FD5C00112E7D000000000011 /* DepthCaptureFormat.swift */,
 				5C4400112E7E000000000011 /* ScreenshotMode.swift */,
 				5C4400142E7E000000000014 /* UITestMode.swift */,
@@ -489,6 +495,8 @@
 				BC3067BE2A1B3DD700115ABB /* PhotoManager.swift in Sources */,
 				BCE473C12A1C387E00987E5B /* FileNamer.swift in Sources */,
 				AB0000000000000000000901 /* ProAccess.swift in Sources */,
+				C0762AE6937E4F8E18428D83 /* PlansOffer.swift in Sources */,
+				AD475C943B9663DE6F6F0B78 /* SuiteOffer.swift in Sources */,
 				AB0000000000000000000903 /* ProSheet.swift in Sources */,
 				BCE473BF2A1C142D00987E5B /* AudioRecorder.swift in Sources */,
 				BC3067AC2A1AB73900115ABB /* ContentView.swift in Sources */,
