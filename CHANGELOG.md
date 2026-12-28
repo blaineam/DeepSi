@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Fixed
-- Holding the shutter now records the same way on iPad and iPhone. Letting go of the hold could also count as the tap that stops a recording. A press is now either a hold (0.3 seconds or longer) or a tap, never both, and all layouts share one shutter.
+- Holding the shutter now records the same way on iPad and iPhone. Letting go of the hold could also count as the tap that stops a recording. A press is now either a hold (0.3 seconds or longer) or a tap, never both, and all layouts share one shutter. Which one it was is read from the finger's own touch times, so a quick tap still takes a photo while the app is busy.
 
 ### Fixed (tests)
 - The screenshot rig keeps its scene theme when the Pro check posts a theme change at launch, so scene 02 renders orange again (the UI test caught it showing blue). No change for people using the app.

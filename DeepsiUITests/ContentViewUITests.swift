@@ -66,7 +66,8 @@ extension XCTestCase {
                    file: StaticString = #filePath, line: UInt = #line) {
         let exp = XCTNSPredicateExpectation(predicate: predicate, object: object)
         let result = XCTWaiter().wait(for: [exp], timeout: timeout)
-        XCTAssertEqual(result, .completed, "timed out waiting for \(predicate)", file: file, line: line)
+        let shown = (object as? XCUIElement).map { ", it shows \(String(describing: $0.exists ? $0.value : nil))" } ?? ""
+        XCTAssertEqual(result, .completed, "timed out waiting for \(predicate)\(shown)", file: file, line: line)
     }
 
     /// The UI-test mode's accessibility-only probe elements
