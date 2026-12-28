@@ -34,7 +34,8 @@ claim the hardware can't meet is a rejection.
 ## On the Mac, in order
 
 1. **Build number.** Every free build that ever shipped or will ship (1.3.4 included) must be below 20, and the first paid
-   build must be 20 or higher. If a free build reaches 20, raise `firstPaidBuild`. Give this release its own version (1.4.0).
+   build must be 20 or higher. If a free build reaches 20, raise `firstPaidBuild`. The project is set
+   to 1.4.0 (20); Xcode Cloud numbers its own builds, so check that its next number is 20 or higher too.
 2. **Tests.** `./run_tests.sh`, then `node ../../_shared/soren/soren.mjs run Deepsi unit`, `ui`, `ui-ipad`, `l10n` and
    `coverage`. None of the looks, store or gallery code has been compiled by Xcode yet; it was type checked against stand-ins.
 3. **On a real iPhone with LiDAR.** Try a locked look, press the shutter while trying it, mix a tint and a dual tone, record,
