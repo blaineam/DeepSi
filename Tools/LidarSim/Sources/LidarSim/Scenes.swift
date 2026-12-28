@@ -103,21 +103,35 @@ enum Scenes {
         return blend(d, limb(p, V3(0.31, 0.045, 0.25), V3(0.37, 0.05, 0.10), 0.024, 0.014), 0.02)
     }
 
-    /// Hand with the palm facing -z, fingers up. Origin at the wrist. `s` = 1 for a right hand's thumb on -x.
-    static func hand(_ p: V3, _ s: Double, spread: Double) -> Double {
-        let q = V3(p.x * s, p.y, p.z)
-        var d = roundBox(q, V3(0, 0.050, 0), V3(0.041, 0.050, 0.014), 0.014)
-        d = blend(d, ellipsoid(q, V3(-0.026, 0.030, -0.008), V3(0.020, 0.034, 0.016)), 0.018)
-        let roots: [(Double, Double, Double)] = [(-0.031, 0.096, 0.070), (-0.010, 0.101, 0.079), (0.011, 0.099, 0.073), (0.031, 0.091, 0.057)]
-        for (i, f) in roots.enumerated() {
+    /// Hand with the palm facing -z, fingers up. Origin at the wrist.
+    /// Seen from the front, palm to you, a RIGHT hand has its thumb on your right (+x) and a left hand on your left.
+    enum Side { case left, right }
+
+    static func hand(_ p: V3, _ side: Side, spread: Double, thumb: Double = 1) -> Double {
+        // Drawn as a left hand, thumb on -x; a right hand is its mirror image.
+        let q = V3(side == .left ? p.x : -p.x, p.y, p.z)
+        // Palm: narrower at the wrist, widest under the fingers.
+        var d = limb(q, V3(-0.008, 0.012, 0), V3(-0.018, 0.082, 0), 0.026, 0.022)
+        d = blend(d, limb(q, V3(0.010, 0.012, 0), V3(0.020, 0.080, 0), 0.026, 0.021), 0.02)
+        d = blend(d, limb(q, V3(-0.030, 0.090, 0), V3(0.029, 0.084, 0), 0.013, 0.012), 0.015)
+        // The pad at the base of the thumb.
+        d = blend(d, ellipsoid(q, V3(-0.024, 0.036, -0.010), V3(0.022, 0.034, 0.018)), 0.02)
+        // Index, middle, ring, little: root x, root y, length, thickness.
+        let fingers: [(Double, Double, Double, Double)] = [(-0.0300, 0.092, 0.074, 0.0108), (-0.0095, 0.097, 0.083, 0.0112),
+                                                           (0.0110, 0.094, 0.076, 0.0106), (0.0300, 0.085, 0.060, 0.0094)]
+        for (i, f) in fingers.enumerated() {
             let a = (Double(i) - 1.4) * spread
             let mid = V3(f.0 + sin(a) * f.2 * 0.55, f.1 + cos(a) * f.2 * 0.55, -0.004)
-            let tip = V3(f.0 + sin(a) * f.2, f.1 + cos(a) * f.2, -0.013)
-            d = blend(d, limb(q, V3(f.0, f.1 - 0.01, 0), mid, 0.0100, 0.0092), 0.008)
-            d = min(d, limb(q, mid, tip, 0.0092, 0.0078))
+            let tip = V3(f.0 + sin(a) * f.2, f.1 + cos(a) * f.2, -0.012)
+            d = blend(d, limb(q, V3(f.0, f.1 - 0.012, 0), mid, f.3, f.3 * 0.96), 0.007)
+            d = min(d, limb(q, mid, tip, f.3 * 0.96, f.3 * 0.86))
         }
-        d = blend(d, limb(q, V3(-0.034, 0.030, -0.004), V3(-0.066, 0.068, -0.012), 0.0145, 0.0110), 0.012)
-        return min(d, limb(q, V3(-0.066, 0.068, -0.012), V3(-0.080, 0.096, -0.018), 0.0110, 0.0090))
+        // Thumb: out from the base of the palm, then up alongside it, ending about level with the index finger's root.
+        // `thumb` is how far it is held away from the palm: 1 is an open wave, 0 lies along it.
+        let knuckle = V3(-0.046 - 0.020 * thumb, 0.062 - 0.006 * thumb, -0.012)
+        let tip = V3(-0.050 - 0.047 * thumb, 0.100 - 0.010 * thumb, -0.016)
+        d = blend(d, limb(q, V3(-0.028, 0.024, -0.006), knuckle, 0.0165, 0.0125), 0.014)
+        return min(d, limb(q, knuckle, tip, 0.0125, 0.0100))
     }
 
     struct Pose {
@@ -168,9 +182,10 @@ enum Scenes {
         d = blend(d, arm(-1, pose.rightElbow, pose.rightWrist), 0.05)
         d = blend(d, arm(1, pose.leftElbow, pose.leftWrist), 0.05)
         let r = rotZ(p - pose.rightWrist, pose.rightHand.tilt)
-        d = blend(d, hand(r / pose.rightHand.scale, 1, spread: pose.spread) * pose.rightHand.scale, 0.02)
-        let l = rotZ(p - pose.leftWrist, .pi - 0.2)
-        return blend(d, hand(l, 1, spread: 0.05), 0.02)
+        d = blend(d, hand(r / pose.rightHand.scale, .right, spread: pose.spread) * pose.rightHand.scale, 0.02)
+        // Hanging relaxed: the back of the hand shows and the thumb is on the side of the body.
+        let l = rotY(rotZ(p - pose.leftWrist, .pi - 0.2), .pi)
+        return blend(d, hand(l / 1.12, .left, spread: 0.07, thumb: 0.45) * 1.12, 0.012)
     }
 
     // MARK: Outdoors
@@ -212,9 +227,9 @@ enum Scenes {
         Scene(name: "wave", camera: Camera(position: V3(0, 1.42, 0), pitch: 0.10)) { p in
             var d = room(p, back: 3.3, left: 1.6, right: 1.8)
             var pose = Pose()
-            pose.rightElbow = V3(-0.290, 1.12, -0.14); pose.rightWrist = V3(-0.190, 1.35, -0.36)
-            pose.rightHand = (-0.06, 1.12); pose.spread = 0.20
-            d = min(d, person(rotY(p - V3(0.075, 0, 1.30), -0.05), pose))
+            pose.rightElbow = V3(-0.330, 1.12, -0.14); pose.rightWrist = V3(-0.285, 1.36, -0.36)
+            pose.rightHand = (0.05, 1.12); pose.spread = 0.18
+            d = min(d, person(rotY(p - V3(0.120, 0, 1.30), -0.05), pose))
             d = min(d, pottedPlant(p, V3(-0.86, 0, 2.75), scale: 1.5))
             return min(d, roundBox(p, V3(1.0, 1.0, 3.2), V3(0.42, 1.0, 0.16), 0.02))
         },
