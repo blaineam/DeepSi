@@ -18,6 +18,11 @@
 #     test infrastructure that never ships, mostly SwiftUI probe views; the
 #     UI suites exercise it end to end (its parsing and fakes also have unit
 #     tests in UITestModeTests, they just aren't gated here)
+#   - the other screens that are only SwiftUI views (LooksView.swift,
+#     LookMixer.swift, ProSheet.swift, GalleryView.swift, CaptureBrowser.swift):
+#     the UI suites drive them, and their rules live in files that are gated
+#   - shared Suite code that is tested where it lives, in _shared:
+#     Packages/MillerSuite and its copy Utilities/SuiteOffer.swift
 #   - generated code (*/DerivedSources/*, *GeneratedAssetSymbols*)
 #   - previews: no standalone preview files exist; #Preview blocks inside
 #     retained logic files still count against coverage (acceptable noise)
@@ -135,6 +140,9 @@ EXCLUDE = [
     "*/Deepsi/DepthView.swift",
     "*/Deepsi/DeepsiApp.swift",
     "*/Deepsi/Utilities/UITestMode.swift",
+    "*/Deepsi/Looks/LooksView.swift", "*/Deepsi/Looks/LookMixer.swift",
+    "*/Deepsi/ProSheet.swift", "*/Deepsi/Gallery/GalleryView.swift", "*/Deepsi/Gallery/CaptureBrowser.swift",
+    "*/Packages/MillerSuite/*", "*/Deepsi/Utilities/SuiteOffer.swift",
     "*/DerivedSources/*", "*GeneratedAssetSymbols*",
 ]
 files = {}

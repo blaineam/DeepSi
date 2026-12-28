@@ -124,7 +124,7 @@ stable_shot() {
             || { echo "  ✗ simctl screenshot failed" >&2; rm -rf "$tmpd"; return 1; }
         cur="$(md5 -q "$tmpd/$i.png")"
         if [ -n "$prev" ] && [ "$cur" = "$prev" ]; then
-            python3 - "$tmpd/$i.png" <<'PY' || { echo "  ✗ $(basename "$out"): blank/splash frame" >&2; rm -rf "$tmpd"; return 1; }
+            python3 - "$tmpd/$i.png" <<'PY' || { prev=""; sleep 3; continue; }  # still the launch screen: a slow first launch, so wait for the app
 import sys
 from PIL import Image, ImageStat
 im = Image.open(sys.argv[1]).convert("L")
@@ -143,7 +143,7 @@ PY
         sleep 2
     done
     rm -rf "$tmpd"
-    echo "  ✗ $(basename "$out"): never settled (two identical frames)" >&2
+    echo "  ✗ $(basename "$out"): never settled (two identical frames that are not blank)" >&2
     return 1
 }
 

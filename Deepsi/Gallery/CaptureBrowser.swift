@@ -44,21 +44,16 @@ struct CaptureBrowser: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView(.horizontal) {
-                LazyHStack(spacing: 0) {
-                    ForEach(pages) { capture in
-                        if let media = capture.media {
-                            AssetDetailView(media: media, isCurrent: capture.id == current)
-                                .containerRelativeFrame([.horizontal, .vertical])
-                                .id(capture.id)
-                        }
+            // A paging TabView: it opens on the tapped capture, where a lazy stack's initial scroll position did not.
+            TabView(selection: $current) {
+                ForEach(pages) { capture in
+                    if let media = capture.media {
+                        AssetDetailView(media: media, isCurrent: capture.id == current)
+                            .tag(Optional(capture.id))
                     }
                 }
-                .scrollTargetLayout()
             }
-            .scrollTargetBehavior(.paging)
-            .scrollPosition(id: $current)
-            .scrollIndicators(.hidden)
+            .tabViewStyle(.page(indexDisplayMode: .never))
             .background(Color.black)
             .toolbarTitleDisplayMode(.inline)
             .toolbar { bar }

@@ -61,6 +61,8 @@ struct LooksView: View {
         .presentationDetents([.fraction(0.55), .large], selection: $detent)
         .presentationBackgroundInteraction(.enabled(upThrough: .fraction(0.55)))
         .presentationDragIndicator(.visible)
+        // A swipe scrolls the looks. Left to resize the sheet, iPad only nudged it and sprang back, so the list never moved.
+        .presentationContentInteraction(.scrolls)
         .sheet(item: $mixing) { start in LookMixer(start: start) }
         .sheet(item: $offer) { offer in ProSheet(first: offer.first) }
         .task {

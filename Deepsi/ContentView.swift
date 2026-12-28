@@ -189,6 +189,7 @@ struct ContentView: View {
         #endif
         .sheet(isPresented: $showGallery) {
             GalleryView(isPresented: $showGallery)
+                .presentationSizing(.page)
         }
         .sheet(isPresented: $showAbout) {
             AboutView(isPresented: $showAbout)

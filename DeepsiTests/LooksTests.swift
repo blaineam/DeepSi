@@ -193,3 +193,84 @@ final class LookRulesTests: XCTestCase {
         XCTAssertEqual(ProAccess.owned(purchased: [], grandfathered: false, suite: false), [])
     }
 }
+
+/// What the live view shows: the saved look, one being tried, and someone's own colors.
+@MainActor
+final class LookSessionTests: XCTestCase {
+
+    private var theme = DepthColorTheme.blue
+    private var lookID: String?
+    private var custom = CustomLooks()
+    private var owned: Set<Unlock> = []
+
+    override func setUp() async throws {
+        theme = DeepsiSettings.colorTheme
+        lookID = DeepsiSettings.lookID
+        custom = DeepsiSettings.customLooks
+        owned = ProStore.shared.owned
+        DeepsiSettings.customLooks = CustomLooks()
+    }
+
+    override func tearDown() async throws {
+        DeepsiSettings.customLooks = custom
+        DeepsiSettings.save(LookRules.resolve(savedID: lookID, savedTheme: theme, custom: custom, owned: Set(Unlock.allCases)))
+        ProStore.shared.setOwnedForTesting(owned)
+    }
+
+    func testALockedLookIsOnlyTriedAndAnOwnedOneIsSaved() {
+        ProStore.shared.setOwnedForTesting([])
+        let session = LookSession()
+        let saved = session.saved
+        session.select(.heat(.lava))
+        XCTAssertEqual(session.current, .heat(.lava))
+        XCTAssertEqual(session.saved, saved, "a look that was not bought must not be saved")
+        session.stopTrying()
+        XCTAssertNil(session.trying)
+        XCTAssertEqual(session.current, saved)
+
+        ProStore.shared.setOwnedForTesting([.heat])
+        session.select(.heat(.lava))
+        XCTAssertNil(session.trying)
+        XCTAssertEqual(session.saved, .heat(.lava))
+    }
+
+    func testOwnColorsAreKeptAndRemoved() {
+        let mine = DepthLook.myDuo(CustomDuo(far: RGB(hex: 0x102080), near: RGB(hex: 0xFFC0A0)))
+        ProStore.shared.setOwnedForTesting([])
+        let session = LookSession()
+        session.reload()
+        XCTAssertFalse(session.keep(mine), "keeping a color needs its pack")
+
+        ProStore.shared.setOwnedForTesting([.duo])
+        XCTAssertTrue(session.keep(mine))
+        XCTAssertEqual(session.saved, mine)
+        XCTAssertEqual(session.custom.all, [mine])
+        session.remove(mine)
+        XCTAssertTrue(session.custom.all.isEmpty)
+        XCTAssertNotEqual(session.saved, mine)
+    }
+
+    func testEveryLookHasANameAColorAndARamp() {
+        let traits = UITraitCollection(userInterfaceStyle: .dark)
+        let mine: [DepthLook] = [.myTint(CustomTint(color: RGB(hex: 0x33AAFF))),
+                                 .myDuo(CustomDuo(far: RGB(hex: 0x000080), near: RGB(hex: 0xFF8800)))]
+        for look in DepthLook.builtIn + mine {
+            XCTAssertFalse(look.name.isEmpty, look.id)
+            XCTAssertGreaterThan(look.singleColor.cgColor.alpha, 0, look.id)
+            XCTAssertGreaterThanOrEqual(look.ramp(for: traits).stops.count, 2, look.id)
+        }
+    }
+
+    func testEverySampleScanPaintsInALook() {
+        let traits = UITraitCollection(userInterfaceStyle: .dark)
+        for scan in SampleScan.allCases {
+            XCTAssertEqual(scan.pixels.count, SampleScan.width * SampleScan.height, scan.rawValue)
+            XCTAssertNotNil(SampleScan.disparity(scan.pixels), scan.rawValue)
+            let image = ScanPainter.image(scan, .duo(.miami), traits)
+            XCTAssertEqual(image?.cgImage?.width, SampleScan.width, scan.rawValue)
+            XCTAssertTrue(image === ScanPainter.image(scan, .duo(.miami), traits), "painted once, then kept")
+        }
+        XCTAssertNil(SampleScan.disparity([0]))
+        XCTAssertNil(ScanPainter.image(rgba: [0], width: 2, height: 2))
+    }
+}

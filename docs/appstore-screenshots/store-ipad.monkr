@@ -22,7 +22,7 @@
     {
       "id": "headline",
       "text": "See the shape of the dark",
-      "fontSize": 124,
+      "fontSize": 108,
       "color": "#ffffff",
       "position": "custom",
       "fontWeight": 800,
@@ -58,7 +58,7 @@
       "letterSpacing": 0,
       "lineHeight": 1.08,
       "x": 50,
-      "y": 12.2,
+      "y": 14.2,
       "tiltX": 0,
       "tiltY": 0,
       "rotation": 0,

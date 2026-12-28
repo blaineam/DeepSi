@@ -67,6 +67,8 @@ struct LookMixer: View {
             }
         }
         .presentationDetents([.large])
+        // The default iPad sheet is too short for both rows of colors: Save covered the second one.
+        .presentationSizing(.page)
         .sheet(item: $offer) { offer in ProSheet(first: offer.first) }
     }
 

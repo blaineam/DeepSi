@@ -41,6 +41,9 @@ final class LooksUITests: XCTestCase {
     private func scroll(to element: XCUIElement, in list: String, file: StaticString = #filePath, line: UInt = #line) {
         let list = app.scrollViews[list]
         for _ in 0..<12 where !(element.exists && element.isHittable) { list.swipeUp(velocity: .slow) }
+        if !(element.exists && element.isHittable) {
+            let shot = XCTAttachment(screenshot: app.screenshot()); shot.lifetime = .keepAlways; add(shot)
+        }
         XCTAssertTrue(element.exists && element.isHittable, "never reached \(element)", file: file, line: line)
     }
 

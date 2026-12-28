@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA11000000000000000000A3 /* MillerSuite in Frameworks */ = {isa = PBXBuildFile; productRef = AA11000000000000000000A2 /* MillerSuite */; };
+		AA11000000000000000000A5 /* AppleRootCA-G3.cer in Resources */ = {isa = PBXBuildFile; fileRef = AA11000000000000000000A4 /* AppleRootCA-G3.cer */; };
+		AA11000000000000000000A7 /* miller-suite-registry.json in Resources */ = {isa = PBXBuildFile; fileRef = AA11000000000000000000A6 /* miller-suite-registry.json */; };
 		AB0000000000000000000901 /* ProAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000900 /* ProAccess.swift */; };
 		C0762AE6937E4F8E18428D83 /* PlansOffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21ECBA08F9E6FE6D5708C3E0 /* PlansOffer.swift */; };
 		AD475C943B9663DE6F6F0B78 /* SuiteOffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D9EFE7C92C8A89D4D7BCC3A /* SuiteOffer.swift */; };
@@ -100,6 +103,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		AA11000000000000000000A4 /* AppleRootCA-G3.cer */ = {isa = PBXFileReference; lastKnownFileType = file; path = "AppleRootCA-G3.cer"; sourceTree = "<group>"; };
+		AA11000000000000000000A6 /* miller-suite-registry.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "miller-suite-registry.json"; sourceTree = "<group>"; };
+		AA11000000000000000000A8 /* Deepsi.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Deepsi.entitlements; sourceTree = "<group>"; };
 		AB0000000000000000000900 /* ProAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProAccess.swift; sourceTree = "<group>"; };
 		21ECBA08F9E6FE6D5708C3E0 /* PlansOffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansOffer.swift; sourceTree = "<group>"; };
 		2D9EFE7C92C8A89D4D7BCC3A /* SuiteOffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuiteOffer.swift; sourceTree = "<group>"; };
@@ -200,6 +206,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				738B91F3473718B1FF662544 /* MillerKit in Frameworks */,
+				AA11000000000000000000A3 /* MillerSuite in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -292,6 +299,9 @@
 				AB0000000000000000000902 /* ProSheet.swift */,
 				0DC5CD612E79241000CBEE89 /* DeepSi.icon */,
 				BC3067AD2A1AB73900115ABB /* Assets.xcassets */,
+				AA11000000000000000000A4 /* AppleRootCA-G3.cer */,
+				AA11000000000000000000A6 /* miller-suite-registry.json */,
+				AA11000000000000000000A8 /* Deepsi.entitlements */,
 				BC3067AF2A1AB73900115ABB /* Preview Content */,
 				BC3067B72A1AC12500115ABB /* DepthView.swift */,
 				0D455C5D2C37233900DB0272 /* FloatUtils.h */,
@@ -440,6 +450,7 @@
 			name = Deepsi;
 			packageProductDependencies = (
 				83D151241CEE394A02998366 /* MillerKit */,
+				AA11000000000000000000A2 /* MillerSuite */,
 			);
 			productName = Deepsi;
 			productReference = BC3067A62A1AB73900115ABB /* Deepsi.app */;
@@ -480,6 +491,7 @@
 			mainGroup = BC30679D2A1AB73900115ABB;
 			packageReferences = (
 				636D0E64949C71A14D3C49C4 /* XCRemoteSwiftPackageReference "MillerKit" */,
+				AA11000000000000000000A1 /* XCLocalSwiftPackageReference "Packages/MillerSuite" */,
 			);
 			productRefGroup = BC3067A72A1AB73900115ABB /* Products */;
 			projectDirPath = "";
@@ -519,6 +531,8 @@
 				9523DDE17B608F42D4FD472D /* scan-room.png in Resources */,
 				F31BFFFCD00416DADC12FF72 /* scan-camp.png in Resources */,
 				BC3067AE2A1AB73900115ABB /* Assets.xcassets in Resources */,
+				AA11000000000000000000A5 /* AppleRootCA-G3.cer in Resources */,
+				AA11000000000000000000A7 /* miller-suite-registry.json in Resources */,
 				D28000F82C21379C6EF9A587 /* Localizable.xcstrings in Resources */,
 				C8F6DD75BE43383602198C92 /* InfoPlist.xcstrings in Resources */,
 				9FADABEC995E47DF50BE796F /* AppShortcuts.xcstrings in Resources */,
@@ -859,6 +873,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.4.0;
+				CODE_SIGN_ENTITLEMENTS = Deepsi/Deepsi.entitlements;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Deepsi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -901,6 +916,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.4.0;
+				CODE_SIGN_ENTITLEMENTS = Deepsi/Deepsi.entitlements;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Deepsi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -954,6 +970,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		AA11000000000000000000A1 /* XCLocalSwiftPackageReference "Packages/MillerSuite" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/MillerSuite;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		636D0E64949C71A14D3C49C4 /* XCRemoteSwiftPackageReference "MillerKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -966,6 +989,10 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		AA11000000000000000000A2 /* MillerSuite */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MillerSuite;
+		};
 		83D151241CEE394A02998366 /* MillerKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 636D0E64949C71A14D3C49C4 /* XCRemoteSwiftPackageReference "MillerKit" */;

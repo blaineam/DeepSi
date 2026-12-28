@@ -88,6 +88,7 @@ final class DepthMapViewControllerTests: XCTestCase {
         defaults = UserDefaults(suiteName: suite)
         defaults.removePersistentDomain(forName: suite)
         DeepsiSettings.defaults = defaults
+        drainMain() // captures an earlier test left queued count before the reset, not into this test
         AppStoreRatingManager.shared.resetForTesting()
 
         vc = StubCaptureDepthMapViewController()
@@ -102,6 +103,7 @@ final class DepthMapViewControllerTests: XCTestCase {
     }
 
     override func tearDown() {
+        drainMain()
         vc = nil
         DeepsiSettings.defaults = .standard
         defaults.removePersistentDomain(forName: suite)
@@ -231,8 +233,8 @@ final class DepthMapViewControllerTests: XCTestCase {
         vc.stopRecording()
 
         XCTAssertEqual(library.calls.last, .addVideo(writer.result.0!, albumTitle: "DeepSi"))
-        XCTAssertEqual(significantActions, 1)
         drainMain()
+        XCTAssertEqual(significantActions, 1)
         let flashed = vc.imageView.image
         XCTAssertFalse(flashed === live, "a saved video flashes the live view")
         XCTAssertEqual(flashed.map(centerPixel)?.prefix(3).map { $0 > 250 }, [true, true, true],
@@ -295,8 +297,8 @@ final class DepthMapViewControllerTests: XCTestCase {
         XCTAssertEqual(library.addedImages.count, 1)
         XCTAssertTrue(library.addedImages.first === shown)
         XCTAssertEqual(library.calls.last, .addImage(albumTitle: "DeepSi"))
-        XCTAssertEqual(significantActions, 1)
         drainMain()
+        XCTAssertEqual(significantActions, 1)
         let flashed = vc.imageView.image
         XCTAssertFalse(flashed === shown)
         XCTAssertEqual(flashed.map(centerPixel)?.prefix(3).map { $0 > 250 }, [true, true, true])

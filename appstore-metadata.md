@@ -59,6 +59,25 @@ DeepSi Pro is here too, with depth video and nine more themes. If you already ha
 
 The capture gallery is new: captures are grouped by day, you can filter photos and videos, and swipe through them full screen.
 
+## review_notes
+DeepSi 1.4.0 adds four optional one-time purchases (non-consumables). There is no subscription and no account.
+
+Free for everyone: the live depth view, depth photos, the gallery, and the Blue, Green and Red colors.
+
+Products and what each unlocks:
+- com.blainemiller.Deepsi.pro (DeepSi Pro): depth video, nine more color themes, and the Shortcuts video and color actions.
+- com.blainemiller.Deepsi.pack.heat (Heat Vision): eight color looks styled like thermal cameras.
+- com.blainemiller.Deepsi.pack.duo (Dual Tone): eight two-color blends and a mixer for your own.
+- com.blainemiller.Deepsi.pack.tint (Custom Tints): pick any color and keep it.
+
+Where to find them: tap the palette button at the top left to open Looks. Tap any look marked as paid to try it on the live view; the button to buy it appears there. The info button at the top right has a "Pro and Look Packs" row, and that screen has Restore Purchase.
+
+Heat Vision colors DISTANCE, not temperature. DeepSi measures how far away things are with the depth camera and cannot measure heat. The app and the store text say so.
+
+People who installed DeepSi before this version keep DeepSi Pro at no charge. DeepSi Pro and the packs are also unlocked for members of the developer's Miller Suite subscription.
+
+A device with LiDAR or Face ID shows full depth. On dual rear cameras depth is lower quality and needs some light.
+
 ## marketing_url
 https://wemiller.com/apps/deepsi/
 
