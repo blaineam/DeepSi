@@ -33,29 +33,32 @@ struct LookMixer: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(spacing: 22) {
-                    preview
-                    if start == .duo {
-                        well("Far", $far, identifier: "MixerFar")
-                        Button { swap(&far, &near) } label: { Label("Swap", systemImage: "arrow.up.arrow.down") }
-                            .buttonStyle(.bordered)
-                            .accessibilityIdentifier("MixerSwap")
-                        well("Near", $near, identifier: "MixerNear")
-                        if CustomDuo(far: far, near: near).isHardToRead {
-                            Label("These colors are close, so depth will be hard to see.", systemImage: "eye.slash")
-                                .font(.footnote).foregroundStyle(.secondary)
+            // The sheet is short on iPad: the picture gives up height so both rows of colors stay above Save.
+            GeometryReader { space in
+                ScrollView {
+                    VStack(spacing: 22) {
+                        preview(maxHeight: previewHeight(in: space.size.height))
+                        if start == .duo {
+                            well("Far", $far, identifier: "MixerFar")
+                            Button { swap(&far, &near) } label: { Label("Swap", systemImage: "arrow.up.arrow.down") }
+                                .buttonStyle(.bordered)
+                                .accessibilityIdentifier("MixerSwap")
+                            well("Near", $near, identifier: "MixerNear")
+                            if CustomDuo(far: far, near: near).isHardToRead {
+                                Label("These colors are close, so depth will be hard to see.", systemImage: "eye.slash")
+                                    .font(.footnote).foregroundStyle(.secondary)
+                            }
+                        } else {
+                            well("Color", $tint, identifier: "MixerColor")
                         }
-                    } else {
-                        well("Color", $tint, identifier: "MixerColor")
+                        if isFull {
+                            Text("You have 24 saved. Delete one to save another.").font(.footnote).foregroundStyle(.secondary)
+                        }
                     }
-                    if isFull {
-                        Text("You have 24 saved. Delete one to save another.").font(.footnote).foregroundStyle(.secondary)
-                    }
+                    .padding(20)
+                    .frame(maxWidth: 560)
+                    .frame(maxWidth: .infinity)
                 }
-                .padding(20)
-                .frame(maxWidth: 560)
-                .frame(maxWidth: .infinity)
             }
             .safeAreaInset(edge: .bottom) { saveBar }
             .navigationTitle(start == .duo ? Text("Dual Tone") : Text("Your Tint"))
@@ -67,15 +70,18 @@ struct LookMixer: View {
             }
         }
         .presentationDetents([.large])
-        // The default iPad sheet is too short for both rows of colors: Save covered the second one.
-        .presentationSizing(.page)
         .sheet(item: $offer) { offer in ProSheet(first: offer.first) }
     }
 
-    private var preview: some View {
+    private func previewHeight(in available: CGFloat) -> CGFloat {
+        let controls: CGFloat = start == .duo ? 330 : 170
+        return min(380, max(150, available - controls))
+    }
+
+    private func preview(maxHeight: CGFloat) -> some View {
         ScanPreview(scan: scan, look: look)
             .aspectRatio(4 / 5, contentMode: .fit)
-            .frame(maxHeight: 380)
+            .frame(maxHeight: maxHeight)
             .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
             .overlay(alignment: .bottom) {
                 Picker("Scan", selection: $scan) {

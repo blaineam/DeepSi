@@ -12,7 +12,7 @@
 - App Store screenshot set with captions in 9 languages (`docs/looks-and-packs.md`).
 
 ### Fixed
-- On iPad the Looks list now scrolls when swiped, and the color mixer and gallery open on a taller sheet so no control is hidden.
+- On iPad the Looks list now scrolls when swiped, and the color mixer keeps both rows of colors above Save and the gallery opens on a taller sheet.
 - The full-screen viewer opens on the capture you tapped, so swiping down closes it from the first try.
 - Tapping near the edge of a gallery tile no longer opens its neighbor.
 - Losing the connection can no longer lock Pro for someone who already had it: no answer from the App Store isn't taken as a no.
