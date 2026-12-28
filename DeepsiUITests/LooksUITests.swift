@@ -72,6 +72,21 @@ final class LooksUITests: XCTestCase {
         waitUntil("value == 'heat.whiteHot'", depth)
     }
 
+    /// Looks opens on the section of the look in use, with no scrolling.
+    func testLooksOpensAtTheLookInUse() {
+        launch(owning: "Packs")
+        openLooks()
+        let ironbow = app.buttons["Look.heat.ironbow"]
+        scroll(to: ironbow, in: "LooksGrid")
+        ironbow.tap()
+        waitUntil("value == 'heat.ironbow'", depth)
+        app.buttons["LooksDoneButton"].tap()
+        waitUntil("hittable == true", app.buttons["ShutterButton"])
+        openLooks()
+        waitUntil("hittable == true", ironbow)
+        XCTAssertFalse(app.buttons["Look.theme.red"].isHittable, "it no longer opens at the top")
+    }
+
     func testALockedLookIsTriedLiveAndGoneAfterwards() {
         launch(owning: "Free")
         openLooks()
@@ -131,6 +146,9 @@ final class LooksUITests: XCTestCase {
         scroll(to: mix, in: "LooksGrid")
         mix.tap()
         XCTAssertTrue(app.buttons["MixerSwap"].waitForExistence(timeout: 10))
+        let picture = XCTAttachment(screenshot: app.screenshot()); picture.name = "mixer"; picture.lifetime = .keepAlways; add(picture)
+        XCTAssertLessThan(app.descendants(matching: .any)["MixerNear"].firstMatch.frame.maxY, app.buttons["MixerSave"].frame.minY,
+                          "both colors show above Save")
         app.buttons["MixerSwap"].tap()
         app.buttons["MixerSave"].tap()
         waitUntil("value BEGINSWITH 'myduo.'", depth)
