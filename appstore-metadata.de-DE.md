@@ -48,6 +48,8 @@ Keine Accounts, kein Tracking, keine Bibliotheken von Drittanbietern. DeepSi ste
 Danksagungen:
 App-Icon Oktopus-Form – Bild von Freepik
 
+Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
 ## keywords
 Nachtsicht,LiDAR,Tiefe,Kamera,Tiefenkarte,3D Scan,Farben,offline
 

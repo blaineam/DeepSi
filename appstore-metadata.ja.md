@@ -48,6 +48,8 @@ DeepSiはショートカットやSiriにも対応しています:
 謝辞:
 アプリアイコンのタコのシェイプ - Image by Freepik
 
+利用規約: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
 ## keywords
 暗視,LiDAR,深度,カメラ,深度マップ,3D,測距,暗闇,ナイトビジョン,距離測定,オフライン
 

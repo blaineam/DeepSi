@@ -48,6 +48,8 @@ DeepSi 同样支持快捷指令与 Siri：
 鸣谢：
 App 图标章鱼造型 — 图片由 Freepik 提供
 
+使用条款: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
 ## keywords
 夜视,激光雷达,深度,相机,深度图,测距,3D扫描,颜色,离线,雷达
 

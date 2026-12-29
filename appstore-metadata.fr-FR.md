@@ -48,6 +48,8 @@ Aucun compte, aucun suivi, aucune bibliothèque tierce. DeepSi n'effectue pas la
 Remerciements :
 Forme de la pieuvre de l'icône — Image par Freepik
 
+Conditions d’utilisation: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
 ## keywords
 vision nocturne,lidar,profondeur,carte de profondeur,caméra 3D,couleurs,hors ligne
 

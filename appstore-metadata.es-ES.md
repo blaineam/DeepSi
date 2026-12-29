@@ -48,6 +48,8 @@ Sin cuentas, sin seguimiento y sin librerías de terceros. DeepSi no realiza ni 
 Agradecimientos:
 Forma de pulpo del icono de la app: imagen de Freepik
 
+Condiciones de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
 ## keywords
 visión nocturna,lidar,profundidad,mapa profundidad,cámara,3d,colores,sin conexión
 

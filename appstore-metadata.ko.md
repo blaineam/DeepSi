@@ -48,6 +48,8 @@ DeepSi는 단축어와 Siri에서도 사용할 수 있습니다:
 감사의 말:
 앱 아이콘 문어 이미지 - Image by Freepik
 
+이용 약관: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
 ## keywords
 야간투시,라이다,심도,뎁스맵,깊이측정,적외선,카메라,3D스캔,거리측정,오프라인
 

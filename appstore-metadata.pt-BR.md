@@ -48,6 +48,8 @@ Sem contas, sem rastreamento e sem bibliotecas de terceiros. O DeepSi não faz n
 Agradecimentos:
 Formato de polvo do ícone do app — imagem de Freepik
 
+Termos de Uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
 ## keywords
 visão noturna,lidar,profundidade,mapa de profundidade,câmera,cores,offline
 

@@ -46,6 +46,8 @@ No accounts, no tracking and no third-party libraries. DeepSi makes no network c
 Acknowledgments:
 App Icon Octopus Shape - Image by Freepik
 
+Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
 ## keywords
 night vision, lidar, depth, camera, depth map, colors, offline
 
