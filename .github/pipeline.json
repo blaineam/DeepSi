@@ -1,0 +1,18 @@
+{
+  "app": "Deepsi",
+  "builds": { "ios": { "suite": "unit" } },
+  "lint": [{ "name": "strings", "suites": ["l10n"], "on": "linux", "timeout": 10 }],
+  "unit": [{ "name": "iphone", "suites": ["unit"], "build": "ios" }],
+  "qa": [{ "name": "coverage", "suites": ["coverage"] }],
+  "e2e": [
+    { "name": "iphone", "suites": ["ui"], "build": "ios" },
+    { "name": "ipad", "suites": ["ui-ipad"], "build": "ios" }
+  ],
+  "cross-device": "DeepSi never talks to another device",
+  "changes": [
+    { "paths": ["*.md", "LICENSE", "docs/appstore-screenshots/**", "screenshots/**", "Tools/**", ".local-ci.conf", ".local-screenshots.conf", "knox.config.mjs", "scripts/check-l10n.sh", ".github/workflows/semgrep.yml"], "jobs": [] },
+    { "paths": ["DeepsiUITests/**"], "jobs": ["e2e/*"] },
+    { "paths": ["DeepsiTests/**"], "jobs": ["unit/iphone", "qa/coverage"] },
+    { "paths": ["scripts/coverage-check.sh"], "jobs": ["qa/coverage"] }
+  ]
+}

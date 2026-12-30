@@ -45,6 +45,9 @@ export default {
   name: 'Deepsi',
   root: fileURLToPath(new URL('.', import.meta.url)),
 
+  // GitHub's free Macs run the same suites (.github/pipeline.json); `soren pull` brings the results to the QA page.
+  github: { repo: 'blaineam/DeepSi', workflow: 'pipeline.yml' },
+
   suites: {
     // Destinations are pinned to a concrete runtime (OS=27.0): this machine
     // carries several iOS runtimes exposing identically-named devices, and an
@@ -61,7 +64,7 @@ export default {
       project: 'Deepsi.xcodeproj',
       scheme: 'Deepsi',
       destination: 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=27.0',
-      derivedDataPath: '/tmp/coverage-dd-deepsi-unit',
+      buildGroup: 'ios',
       extraArgs: ['-only-testing:DeepsiTests', '-parallel-testing-enabled', 'NO'],
       description: 'DeepsiTests hermetic unit suite (iPhone 17 Pro Max, iOS 27.0)',
     },
@@ -103,7 +106,7 @@ export default {
       destination: dedicatedSimulator('Deepsi UI iPhone 17 Pro Max', 'com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max')
         ?? 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=27.0',
       shutdownSimulator: true,
-      derivedDataPath: '/tmp/coverage-dd-deepsi-ui',
+      buildGroup: 'ios',
       extraArgs: ['-only-testing:DeepsiUITests', '-parallel-testing-enabled', 'NO', '-collect-test-diagnostics', 'never'],
       tags: ['ui'],
       description: 'DeepsiUITests on the iPhone 17 Pro Max simulator (iOS 27.0)',
@@ -118,7 +121,7 @@ export default {
       destination: dedicatedSimulator('Deepsi UI iPad Pro 13-inch (M5)', 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB')
         ?? 'platform=iOS Simulator,name=iPad Pro 13-inch (M5),OS=27.0',
       shutdownSimulator: true,
-      derivedDataPath: '/tmp/coverage-dd-deepsi-ui-ipad',
+      buildGroup: 'ios',
       extraArgs: ['-only-testing:DeepsiUITests', '-parallel-testing-enabled', 'NO', '-collect-test-diagnostics', 'never'],
       tags: ['ui'],
       description: 'DeepsiUITests on iPad Pro 13-inch (M5) (landscape/sheet layouts)',

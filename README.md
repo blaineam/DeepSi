@@ -19,6 +19,7 @@ App Shortcut: "Get my latest DeepSi capture".
 
 - Open `Deepsi.xcodeproj`. New files must be added to the project (no filesystem-synchronized groups).
 - Unit tests: `./run_tests.sh unit` or `xcodebuild test -project Deepsi.xcodeproj -scheme Deepsi -only-testing:DeepsiTests -parallel-testing-enabled NO -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M5)'`
+- GitHub runs lint, build, unit, qa and e2e on its Macs (`.github/pipeline.json`); the same stages by hand on a Mac: `node ../_shared/ci/pipeline/pipeline.mjs run [stage] [--full | --skip-tests]`.
 - QA suites (Soren): `node ../../_shared/soren/soren.mjs run Deepsi [unit|ui|ui-ipad|l10n|coverage]`. UI tests launch in the hermetic screenshot mode (no camera/Photos/TCC) plus the DEBUG-only UI-test mode (`-DeepsiUITestMode 1`, see `Deepsi/Utilities/UITestMode.swift`: in-memory photo library, silent microphone, volatile settings, captured openURL, tappable mock gallery / `-DeepsiUITestGallery empty`) and read fixtures from `docs/screenshot-fixtures`; `./scripts/check-l10n.sh` lints the string catalogs and usage strings; `./scripts/coverage-check.sh` is the app-logic coverage ratchet.
 - Test seams: `PhotoLibraryClient` (PhotoManager), `CaptureAssetSource` (DeepsiCaptureLibrary), `DepthMapViewController.handleColorizedFrame` (recording state machine without a camera).
 - Intents route through `VideoComposing` / `CaptureLibrary` (`Deepsi/AppIntents/DeepsiIntentServices.swift`); tests inject mocks via `DeepsiIntentServices`.
