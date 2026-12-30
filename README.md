@@ -25,3 +25,10 @@ App Shortcut: "Get my latest DeepSi capture".
 - App Store screenshots: `./Tools/capture_screenshots.sh` captures simulator scenes via the gated screenshot mode (`-DeepsiScreenshotMode 1 -DeepsiScreenshotScene <live-blue|live-alt|gallery>`, see `Deepsi/Utilities/ScreenshotMode.swift`) — real depth captures from `docs/screenshot-fixtures` are re-colorized per theme through the live CIColorMap path, no camera or Photos access. Every run captures the en-US base set plus a complete set per Big-8 locale (`screenshots/<device>/<locale>/`), with the simulator's system language switched per locale. Framing + ASC upload run through the shared pipeline (`rocket shots Deepsi [--upload]`, driven by `.local-screenshots.conf` + `docs/appstore-screenshots/*.monkr`).
 
 See [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+DeepSi is free software under the [GNU AGPL, version 3 or later](LICENSE). Copyright (C) Blaine Miller.
+The name, icon and artwork are not part of that license: see [TRADEMARKS.md](TRADEMARKS.md).
+Third-party parts keep their own licenses: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Outside contributions need the [contributor agreement](CLA.md).
