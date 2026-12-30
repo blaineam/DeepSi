@@ -12,7 +12,9 @@ import StoreKit
 /// Opens the store on one thing.
 struct StoreOffer: Identifiable, Equatable {
     var first: Unlock
-    var id: String { first.rawValue }
+    /// Straight to Ultimate Lifetime's own screen.
+    var opensUltimate = false
+    var id: String { opensUltimate ? "ultimate" : first.rawValue }
 }
 
 extension Unlock {
@@ -82,7 +84,14 @@ extension Unlock {
 }
 
 struct ProSheet: View {
-    var first: Unlock = .pro
+    let first: Unlock
+    @State private var showsUltimate: Bool
+
+    init(first: Unlock = .pro, opensUltimate: Bool = false) {
+        self.first = first
+        _showsUltimate = State(initialValue: opensUltimate)
+    }
+
     @ObservedObject private var store = ProStore.shared
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var scheme
@@ -104,6 +113,7 @@ struct ProSheet: View {
                     } else {
                         ForEach(order) { card($0) }
                     }
+                    UltimateCard { showsUltimate = true }
                     footer
                 }
                 .padding(.horizontal, 18)
@@ -118,6 +128,7 @@ struct ProSheet: View {
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(isPresented: $showsUltimate) { UltimateView() }
         }
         .task { await store.refresh() }
         .onAppear { PlansOffer.center.plansOpened() }

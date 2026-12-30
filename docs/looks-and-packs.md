@@ -25,8 +25,12 @@ three packs, which are new. The packs never depend on Pro, and Pro never depends
 | `com.blainemiller.Deepsi.pack.heat` | $1.99 | Heat Vision | Eight thermal scope looks for depth. |
 | `com.blainemiller.Deepsi.pack.duo` | $1.99 | Dual Tone | Eight two-color looks, and mix your own. |
 | `com.blainemiller.Deepsi.pack.tint` | $1.99 | Custom Tints | Pick any color you want and keep it. |
+| `com.blainemiller.Deepsi.suite.ultimate.lifetime` | $499.99 | Ultimate Lifetime | Sold from 1.4.1 on, on its own screen (`UltimateView.swift`). |
 
-Review screenshot for all four: `screenshots/review/iphone-6.9-store.png` (the capture script writes it).
+Submit Ultimate Lifetime together with 1.4.1 or later, never before: 1.4.0 has no screen that sells it. Its review screenshot is
+`screenshots/review/iphone-6.9-ultimate.png`.
+
+Review screenshot for the first four: `screenshots/review/iphone-6.9-store.png` (the capture script writes it).
 
 Heat looks color distance, not temperature. The app, the store text and the review notes all say so, because a "thermal"
 claim the hardware can't meet is a rejection.
@@ -53,9 +57,8 @@ claim the hardware can't meet is a rejection.
 
 ## Miller Suite
 
-DeepSi's bundle ID is in the suite registry already. The app side is written in `SuiteMembership.swift` and stays off until the
-MillerSuite package, the shared keychain group, `AppleRootCA-G3.cer` and `miller-suite-registry.json` are added to the target
-(the last two are in Tri-Add's `Resources`). Once they are, members get Pro and all three packs.
+Members get Pro and all three packs (`SuiteMembership.swift`). DeepSi sells one Suite product itself, Ultimate Lifetime, and hands
+the purchase to the other apps through the shared keychain group. The Suite's subscriptions are not sold in DeepSi.
 
 ## Where things are
 

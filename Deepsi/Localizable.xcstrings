@@ -8430,6 +8430,934 @@
           }
         }
       }
+    },
+    "Ultimate Lifetime": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate Lifetime"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate auf Lebenszeit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate de por vida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate à vie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate a vita"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate 買い切り"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate 평생 이용"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate vitalício"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate 终身版"
+          }
+        }
+      }
+    },
+    "One payment. Every app and game, for good.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One payment. Every app and game, for good."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmal zahlen. Jede App und jedes Spiel, für immer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un solo pago. Todas las apps y juegos, para siempre."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un seul paiement. Toutes les apps et tous les jeux, pour toujours."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un solo pagamento. Ogni app e gioco, per sempre."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一度のお支払いで、すべてのアプリとゲームをずっと。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 번 결제로 모든 앱과 게임을 영구히."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um pagamento só. Todos os apps e jogos, para sempre."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次付费，所有应用和游戏，永久使用。"
+          }
+        }
+      }
+    },
+    "Buy for %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy for %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für %@ kaufen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprar por %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acheter pour %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acquista a %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@で購入"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@에 구매"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprar por %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 %@ 购买"
+          }
+        }
+      }
+    },
+    "Redeem offer code": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redeem offer code"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angebotscode einlösen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canjear código de oferta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser un code promo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riscatta codice offerta"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オファーコードを使う"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오퍼 코드 사용"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resgatar código de oferta"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "兑换优惠码"
+          }
+        }
+      }
+    },
+    "Terms of Use": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms of Use"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutzungsbedingungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Términos de uso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conditions d’utilisation"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termini di utilizzo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "利用規約"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이용 약관"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termos de Uso"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用条款"
+          }
+        }
+      }
+    },
+    "Privacy Policy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy Policy"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenschutzerklärung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de privacidad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politique de confidentialité"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informativa sulla privacy"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プライバシーポリシー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개인정보 처리방침"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de Privacidade"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐私政策"
+          }
+        }
+      }
+    },
+    "Paid features are completely optional. This is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find it useful, it is appreciated, and the free app stays free either way.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid features are completely optional. This is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find it useful, it is appreciated, and the free app stays free either way."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kostenpflichtige Funktionen sind völlig optional. Dies ist eine von mehr als 24 Apps, die eine einzelne Person als Hobbyprojekt entwickelt, nicht als Vollzeitjob. Deine Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordert. Wenn sie dir nützlich ist, freut es mich, und die kostenlose App bleibt in jedem Fall kostenlos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las funciones de pago son totalmente opcionales. Esta es una de las más de 24 apps que una sola persona hace como proyecto por afición, no como trabajo a tiempo completo. Tu apoyo financia nuevas funciones y las correcciones que exige cada dispositivo y actualización de software. Si te resulta útil, se agradece, y la app gratuita sigue siendo gratuita de todos modos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les fonctions payantes sont entièrement facultatives. Cette app fait partie de plus de 24 apps qu’une seule personne développe comme un projet de loisir, et non comme un emploi à plein temps. Votre soutien finance de nouvelles fonctions et les correctifs que chaque nouvel appareil et chaque mise à jour logicielle exigent. Si elle vous est utile, c'est apprécié, et l'app gratuite reste gratuite dans tous les cas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le funzioni a pagamento sono del tutto facoltative. Questa è una delle oltre 24 app che una sola persona realizza come progetto per passione, non come lavoro a tempo pieno. Il tuo supporto finanzia nuove funzioni e le correzioni richieste da ogni nuovo dispositivo e aggiornamento software. Se ti è utile, è apprezzato, e l'app gratuita resta gratuita in ogni caso."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有料機能はまったく任意です。これは、1人が本業ではなく趣味のプロジェクトとして作っている24以上のアプリのひとつです。ご支援は、新機能の開発や、新しいデバイスやソフトウェアアップデートのたびに必要になる修正に使われます。役に立つと感じたら、応援していただけると嬉しいです。無料版はこれからも無料のままです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "유료 기능은 전적으로 선택 사항입니다. 이 앱은 한 사람이 본업이 아닌 취미 프로젝트로 만드는 24개 이상의 앱 중 하나입니다. 여러분의 후원은 새로운 기능과, 새 기기 및 소프트웨어 업데이트마다 필요한 수정에 쓰입니다. 유용하다면 응원해 주시면 감사하겠습니다. 무료 앱은 어느 쪽이든 계속 무료입니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os recursos pagos são totalmente opcionais. Este é um de mais de 24 apps que uma única pessoa faz como hobby, não como emprego em tempo integral. Seu apoio financia novos recursos e as correções que cada novo dispositivo e atualização de software exigem. Se for útil para você, agradecemos, e o app gratuito continua gratuito de qualquer forma."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "付费功能完全是可选的。这是一个人作为业余爱好（而非全职工作）开发的 24 多款应用之一。你的支持将用于开发新功能，以及应对每款新设备和每次软件更新所需的修复。如果你觉得它有用，我们非常感谢；无论如何，免费版都会一直免费。"
+          }
+        }
+      }
+    },
+    "All of DeepSi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All of DeepSi"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles in DeepSi"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo DeepSi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout DeepSi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto DeepSi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DeepSiのすべて"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DeepSi의 모든 것"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo o DeepSi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DeepSi 的全部内容"
+          }
+        }
+      }
+    },
+    "Pro, Heat Vision, Dual Tone and Custom Tints.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro, Heat Vision, Dual Tone and Custom Tints."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro, Wärmebild, Zweifarbig und Eigene Farben."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro, Visión térmica, Dos tonos y Tonos propios."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro, Vision thermique, Bicolore et Teintes perso."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro, Visione termica, Bicolore e Tinte personali."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro、ヒートビジョン、デュアルトーン、カスタムカラー。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro, 히트 비전, 듀얼 톤, 나만의 색조."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro, Visão térmica, Dois tons e Tons próprios."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro、热感视觉、双色调和自定义色调。"
+          }
+        }
+      }
+    },
+    "The whole Miller Suite and Player Won": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The whole Miller Suite and Player Won"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die ganze Miller Suite und Player Won"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo Miller Suite y Player Won"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout Miller Suite et Player Won"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto Miller Suite e Player Won"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miller SuiteとPlayer Wonのすべて"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miller Suite와 Player Won 전체"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo o Miller Suite e o Player Won"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整个 Miller Suite 和 Player Won"
+          }
+        }
+      }
+    },
+    "The paid features of every app and game in both, including ones added later.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The paid features of every app and game in both, including ones added later."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die kostenpflichtigen Funktionen jeder App und jedes Spiels in beiden, auch der späteren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las funciones de pago de todas las apps y juegos de ambos, también los que se añadan después."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les fonctions payantes de toutes les apps et de tous les jeux des deux, y compris les futurs."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le funzioni a pagamento di ogni app e gioco di entrambi, anche quelli futuri."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "両方に含まれるすべてのアプリとゲームの有料機能。今後追加されるものも含みます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 곳에 포함된 모든 앱과 게임의 유료 기능. 나중에 추가되는 것도 포함됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os recursos pagos de todos os apps e jogos dos dois, inclusive os que forem adicionados depois."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "两者中所有应用和游戏的付费功能，包括之后新增的。"
+          }
+        }
+      }
+    },
+    "Nothing to cancel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to cancel"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts zu kündigen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada que cancelar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien à résilier"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niente da disdire"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解約の手間なし"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "해지할 것 없음"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada para cancelar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无需取消"
+          }
+        }
+      }
+    },
+    "One payment, no subscription. On another device, open DeepSi there once and your other apps unlock too.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One payment, no subscription. On another device, open DeepSi there once and your other apps unlock too."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Zahlung, kein Abo. Öffne DeepSi auf einem anderen Gerät einmal, dann werden dort auch deine anderen Apps freigeschaltet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un solo pago, sin suscripción. En otro dispositivo, abre DeepSi una vez y tus otras apps también se desbloquean."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un seul paiement, sans abonnement. Sur un autre appareil, ouvrez DeepSi une fois et vos autres apps se débloquent aussi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un solo pagamento, nessun abbonamento. Su un altro dispositivo, apri DeepSi una volta e si sbloccano anche le altre tue app."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お支払いは一度だけ、サブスクリプションはありません。別のデバイスでは、そこでDeepSiを一度開くと、ほかのアプリも使えるようになります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 번만 결제하며 구독이 없습니다. 다른 기기에서는 DeepSi를 한 번 열면 다른 앱도 잠금 해제됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um pagamento só, sem assinatura. Em outro dispositivo, abra o DeepSi uma vez e seus outros apps também são desbloqueados."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次付费，无需订阅。在另一台设备上打开一次 DeepSi，你的其他应用也会解锁。"
+          }
+        }
+      }
+    },
+    "Bought it in another app? Open that app once on this device and DeepSi unlocks too.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bought it in another app? Open that app once on this device and DeepSi unlocks too."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In einer anderen App gekauft? Öffne diese App einmal auf diesem Gerät, dann wird auch DeepSi freigeschaltet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Lo compraste en otra app? Abre esa app una vez en este dispositivo y DeepSi también se desbloquea."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acheté dans une autre app ? Ouvrez cette app une fois sur cet appareil et DeepSi se débloque aussi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’hai acquistato in un’altra app? Apri quell’app una volta su questo dispositivo e si sblocca anche DeepSi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別のアプリで購入しましたか？このデバイスでそのアプリを一度開くと、DeepSiも使えるようになります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 앱에서 구매했나요? 이 기기에서 그 앱을 한 번 열면 DeepSi도 잠금 해제됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprou em outro app? Abra esse app uma vez neste dispositivo e o DeepSi também é desbloqueado."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在其他应用中购买过？在这台设备上打开一次那个应用，DeepSi 也会解锁。"
+          }
+        }
+      }
+    },
+    "A Miller Suite subscription you already have keeps renewing until you cancel it in your Apple Account settings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Miller Suite subscription you already have keeps renewing until you cancel it in your Apple Account settings."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein bestehendes Miller Suite-Abo verlängert sich weiter, bis du es in den Einstellungen deines Apple-Accounts kündigst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si ya tienes una suscripción a Miller Suite, se seguirá renovando hasta que la canceles en los ajustes de tu cuenta de Apple."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si vous avez déjà un abonnement Miller Suite, il se renouvelle jusqu’à ce que vous le résiliiez dans les réglages de votre compte Apple."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se hai già un abbonamento a Miller Suite, continua a rinnovarsi finché non lo annulli nelle impostazioni del tuo account Apple."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すでにMiller Suiteのサブスクリプションをお持ちの場合、Apple Accountの設定で解約するまで自動更新が続きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미 이용 중인 Miller Suite 구독은 Apple 계정 설정에서 해지할 때까지 계속 갱신됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se você já tem uma assinatura do Miller Suite, ela continua sendo renovada até você cancelá-la nos ajustes da sua Conta Apple."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果你已有 Miller Suite 订阅，它会继续自动续订，直到你在 Apple 账户设置中取消。"
+          }
+        }
+      }
+    },
+    "Ultimate Lifetime is yours. Thank you.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate Lifetime is yours. Thank you."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate auf Lebenszeit gehört dir. Danke."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate de por vida es tuyo. Gracias."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate à vie est à vous. Merci."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate a vita è tuo. Grazie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate 買い切りをご利用いただけます。ありがとうございます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate 평생 이용이 활성화되었습니다. 감사합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Ultimate vitalício é seu. Obrigado."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimate 终身版已归你所有。谢谢。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

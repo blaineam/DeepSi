@@ -2,7 +2,7 @@
 //  ProStore.swift
 //  Deepsi
 //
-//  StoreKit and state for DeepSi Pro and the look packs. Decisions live in
+//  StoreKit and state for DeepSi Pro, the look packs and Ultimate Lifetime. Decisions live in
 //  ProAccess and LookRules (pure); this file gathers the facts (purchases,
 //  first-install build, Miller Suite) and publishes them.
 //
@@ -20,11 +20,14 @@ protocol ProEntitlementSource {
     func prices() async -> [String: String]
     func purchase(productID: String) async throws -> Bool
     func isSuiteMember() async -> Bool
+    /// Ultimate Lifetime, bought here or in another of the owner's apps.
+    func ownsLifetime() async -> Bool
     func sync() async
 }
 
 extension ProEntitlementSource {
     func isSuiteMember() async -> Bool { false }
+    func ownsLifetime() async -> Bool { false }
 }
 
 struct StoreKitProSource: ProEntitlementSource {
@@ -44,7 +47,7 @@ struct StoreKitProSource: ProEntitlementSource {
     }
 
     func prices() async -> [String: String] {
-        let products = (try? await Product.products(for: Unlock.allCases.map(\.productID))) ?? []
+        let products = (try? await Product.products(for: Unlock.allCases.map(\.productID) + [SuiteMembership.lifetimeProductID])) ?? []
         return Dictionary(products.map { ($0.id, $0.displayPrice) }, uniquingKeysWith: { first, _ in first })
     }
 
@@ -62,6 +65,17 @@ struct StoreKitProSource: ProEntitlementSource {
 
     func isSuiteMember() async -> Bool { await SuiteMembership.isActive() }
 
+    func ownsLifetime() async -> Bool {
+        // The App Store's own record of this app is enough here, so a buyer never depends on the shared copy.
+        for await result in Transaction.currentEntitlements {
+            if case .verified(let tx) = result, tx.revocationDate == nil, tx.productID == SuiteMembership.lifetimeProductID {
+                _ = await SuiteMembership.isActive() // passes it on to the other apps
+                return true
+            }
+        }
+        return await SuiteMembership.isLifetime()
+    }
+
     func sync() async { try? await AppStore.sync() }
 }
 
@@ -74,14 +88,19 @@ final class ProStore: ObservableObject {
     /// Installed before anything cost money, so DeepSi Pro is theirs.
     @Published private(set) var isEarlierInstall = false
     @Published private(set) var isSuiteMember = false
+    /// Ultimate Lifetime is theirs: a suite member who has nothing left to buy.
+    @Published private(set) var ownsLifetime = false
     @Published private(set) var prices: [Unlock: String] = [:]
     /// The purchase under way, if any.
     @Published private(set) var buying: Unlock?
+    /// Ultimate Lifetime's price; nil while the App Store doesn't list it, and then it isn't offered.
+    @Published private(set) var lifetimePrice: String?
+    @Published private(set) var isBuyingLifetime = false
     @Published private(set) var isRestoring = false
     @Published var message: String?
 
     var isPro: Bool { owned.contains(.pro) }
-    var isWorking: Bool { buying != nil || isRestoring }
+    var isWorking: Bool { buying != nil || isBuyingLifetime || isRestoring }
 
     private let source: ProEntitlementSource
     private let defaults: UserDefaults
@@ -92,6 +111,7 @@ final class ProStore: ObservableObject {
         static let purchased = "DEEPSI.unlocks.purchased"
         static let earlier = "DEEPSI.unlocks.earlierInstall"
         static let suite = "DEEPSI.unlocks.suite"
+        static let lifetime = "DEEPSI.unlocks.lifetime"
     }
 
     /// The last verified answers are cached so the app starts unlocked offline; they are re-checked on every launch.
@@ -101,6 +121,7 @@ final class ProStore: ObservableObject {
         purchased = Set((defaults.stringArray(forKey: Key.purchased) ?? []).compactMap(Unlock.init(rawValue:)))
         isEarlierInstall = defaults.bool(forKey: Key.earlier)
         isSuiteMember = defaults.bool(forKey: Key.suite)
+        ownsLifetime = defaults.bool(forKey: Key.lifetime)
         owned = ProAccess.owned(purchased: purchased, grandfathered: isEarlierInstall, suite: isSuiteMember)
         #if DEBUG
         if let hermetic = Self.hermeticUnlocks { owned = hermetic }
@@ -147,11 +168,12 @@ final class ProStore: ObservableObject {
     }
 
     func refresh() async {
-        if prices.isEmpty {
+        if prices.isEmpty || lifetimePrice == nil {
             let found = await source.prices()
             var listed: [Unlock: String] = [:]
             for (id, price) in found { if let unlock = Unlock.unlock(forProductID: id) { listed[unlock] = price } }
-            prices = listed
+            if !listed.isEmpty { prices = listed }
+            lifetimePrice = found[SuiteMembership.lifetimeProductID] ?? lifetimePrice
         }
         #if DEBUG
         // Hermetic modes keep what they started with, plus what the test buys.
@@ -163,9 +185,17 @@ final class ProStore: ObservableObject {
             defaults.set(isEarlierInstall, forKey: Key.earlier)
         }
         purchased = Set(await source.purchasedProductIDs().compactMap(Unlock.unlock(forProductID:)))
-        isSuiteMember = await source.isSuiteMember()
-        defaults.set(isSuiteMember, forKey: Key.suite)
+        let lifetime = await source.ownsLifetime()
+        let member = await source.isSuiteMember()
+        setSuite(member: member || lifetime, lifetime: lifetime)
         publish()
+    }
+
+    private func setSuite(member: Bool, lifetime: Bool) {
+        isSuiteMember = member
+        ownsLifetime = lifetime
+        defaults.set(member, forKey: Key.suite)
+        defaults.set(lifetime, forKey: Key.lifetime)
     }
 
     /// True when the purchase went through.
@@ -181,6 +211,33 @@ final class ProStore: ObservableObject {
             #if DEBUG
             if let hermetic = Self.hermeticUnlocks { owned = hermetic.union(owned).union([unlock]); announce(); return true }
             #endif
+            publish()
+            return true
+        } catch {
+            message = error.localizedDescription
+            return false
+        }
+    }
+
+    /// Ultimate Lifetime: everything in DeepSi, and the owner's other apps and games. True when the purchase went through.
+    @discardableResult
+    func buyLifetime() async -> Bool {
+        guard !isWorking else { return false }
+        isBuyingLifetime = true
+        message = nil
+        defer { isBuyingLifetime = false }
+        do {
+            guard try await source.purchase(productID: SuiteMembership.lifetimeProductID) else { return false }
+            #if DEBUG
+            if Self.hermeticUnlocks != nil {
+                (isSuiteMember, ownsLifetime, owned) = (true, true, Set(Unlock.allCases))
+                announce()
+                return true
+            }
+            #endif
+            await refresh()
+            // Paid is paid, even if the record isn't readable yet; the next refresh has the final word.
+            setSuite(member: true, lifetime: true)
             publish()
             return true
         } catch {
@@ -217,7 +274,9 @@ struct FakeProSource: ProEntitlementSource {
     func originalAppVersion() async -> String? { nil }
     func purchasedProductIDs() async -> Set<String> { [] }
     func prices() async -> [String: String] {
-        Dictionary(uniqueKeysWithValues: Unlock.allCases.map { ($0.productID, $0 == .pro ? "$3.99" : "$1.99") })
+        var listed = Dictionary(uniqueKeysWithValues: Unlock.allCases.map { ($0.productID, $0 == .pro ? "$3.99" : "$1.99") })
+        listed[SuiteMembership.lifetimeProductID] = "$499.99"
+        return listed
     }
     func purchase(productID: String) async throws -> Bool { true }
     func sync() async {}

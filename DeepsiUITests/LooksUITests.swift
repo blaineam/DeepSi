@@ -139,6 +139,26 @@ final class LooksUITests: XCTestCase {
         scroll(to: app.buttons["ProRestoreButton"], in: "StoreList")
     }
 
+    func testUltimateLifetimeIsSoldOnItsOwnScreenAndOpensEverything() {
+        launch(owning: "Free")
+        app.buttons["AboutButton"].tap()
+        app.buttons["AboutPro"].tap()
+        XCTAssertTrue(app.staticTexts["ProTitle"].waitForExistence(timeout: 10))
+        let card = app.buttons["StoreUltimate"].firstMatch
+        scroll(to: card, in: "StoreList")
+        XCTAssertTrue(card.label.contains("$499.99"), "the card shows \(card.label)")
+        card.tap()
+        XCTAssertTrue(app.staticTexts["UltimateTitle"].waitForExistence(timeout: 10))
+        let buy = app.buttons["UltimateBuyButton"]
+        XCTAssertTrue(buy.isHittable, "the price is in view without scrolling")
+        XCTAssertTrue(buy.label.contains("$499.99"), "the button shows \(buy.label)")
+        let picture = XCTAttachment(screenshot: app.screenshot()); picture.name = "ultimate"; picture.lifetime = .keepAlways; add(picture)
+        scroll(to: app.buttons["UltimateRestoreButton"], in: "UltimateList")
+        buy.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["UltimateOwned"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertFalse(buy.exists)
+    }
+
     func testMixingADualToneSavesAndShowsIt() {
         launch(owning: "Packs")
         openLooks()

@@ -14,6 +14,7 @@
 		C0762AE6937E4F8E18428D83 /* PlansOffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21ECBA08F9E6FE6D5708C3E0 /* PlansOffer.swift */; };
 		AD475C943B9663DE6F6F0B78 /* SuiteOffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D9EFE7C92C8A89D4D7BCC3A /* SuiteOffer.swift */; };
 		AB0000000000000000000903 /* ProSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000902 /* ProSheet.swift */; };
+		AB0000000000000000000A03 /* UltimateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000A02 /* UltimateView.swift */; };
 		AB0000000000000000000905 /* ProAccessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000904 /* ProAccessTests.swift */; };
 		C0BFBD65002A8FEE9DFC6757 /* ShareReadinessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BEBD65002A8FEE9DFC6757 /* ShareReadinessTests.swift */; };
 		C0BF7C05580E97277BA8DBF1 /* CaptureLibraryAndIntentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BE7C05580E97277BA8DBF1 /* CaptureLibraryAndIntentTests.swift */; };
@@ -110,6 +111,7 @@
 		21ECBA08F9E6FE6D5708C3E0 /* PlansOffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlansOffer.swift; sourceTree = "<group>"; };
 		2D9EFE7C92C8A89D4D7BCC3A /* SuiteOffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuiteOffer.swift; sourceTree = "<group>"; };
 		AB0000000000000000000902 /* ProSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProSheet.swift; sourceTree = "<group>"; };
+		AB0000000000000000000A02 /* UltimateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UltimateView.swift; sourceTree = "<group>"; };
 		AB0000000000000000000904 /* ProAccessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProAccessTests.swift; sourceTree = "<group>"; };
 		C0BEBD65002A8FEE9DFC6757 /* ShareReadinessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareReadinessTests.swift; sourceTree = "<group>"; };
 		C0BE7C05580E97277BA8DBF1 /* CaptureLibraryAndIntentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureLibraryAndIntentTests.swift; sourceTree = "<group>"; };
@@ -297,6 +299,7 @@
 				C279C8685C471EF047D8E6EE /* Scans */,
 				BC3067AB2A1AB73900115ABB /* ContentView.swift */,
 				AB0000000000000000000902 /* ProSheet.swift */,
+				AB0000000000000000000A02 /* UltimateView.swift */,
 				0DC5CD612E79241000CBEE89 /* DeepSi.icon */,
 				BC3067AD2A1AB73900115ABB /* Assets.xcassets */,
 				AA11000000000000000000A4 /* AppleRootCA-G3.cer */,
@@ -597,6 +600,7 @@
 				C0762AE6937E4F8E18428D83 /* PlansOffer.swift in Sources */,
 				AD475C943B9663DE6F6F0B78 /* SuiteOffer.swift in Sources */,
 				AB0000000000000000000903 /* ProSheet.swift in Sources */,
+				AB0000000000000000000A03 /* UltimateView.swift in Sources */,
 				BCE473BF2A1C142D00987E5B /* AudioRecorder.swift in Sources */,
 				AEE8CAAE0C9B48B0B646CEFD /* ColorRamp.swift in Sources */,
 				0C14A095D137BBB6FD6084FD /* DepthLook.swift in Sources */,
@@ -852,7 +856,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 22;
 				DEVELOPMENT_ASSET_PATHS = "\"Deepsi/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -872,7 +876,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.4.1;
 				CODE_SIGN_ENTITLEMENTS = Deepsi/Deepsi.entitlements;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Deepsi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -895,7 +899,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 21;
+				CURRENT_PROJECT_VERSION = 22;
 				DEVELOPMENT_ASSET_PATHS = "\"Deepsi/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -915,7 +919,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.4.1;
 				CODE_SIGN_ENTITLEMENTS = Deepsi/Deepsi.entitlements;
 				PRODUCT_BUNDLE_IDENTIFIER = com.blainemiller.Deepsi;
 				PRODUCT_NAME = "$(TARGET_NAME)";

@@ -41,6 +41,7 @@ Acquisti singoli facoltativi, senza abbonamento:
 - Visione termica: otto stili ispirati alle termocamere. Colorano la distanza, non la temperatura.
 - Bicolore: otto sfumature di due colori e un mixer per creare le tue.
 - Tinte personali: scegli il colore che vuoi e conservalo.
+- Ultimate a vita: un solo pagamento per le funzioni a pagamento di ogni app e gioco di Miller Suite e Player Won, tutto DeepSi incluso.
 Puoi provare ogni stile dal vivo prima di acquistare. Se avevi già DeepSi prima di Pro, Pro è già tuo.
 
 Nessun account, nessun tracciamento e nessuna libreria di terze parti. DeepSi non effettua nemmeno una chiamata di rete e funziona completamente offline.
@@ -57,11 +58,7 @@ visione notturna,lidar,profondità,fotocamera,mappa profondità,colori,offline
 Una fotocamera che cattura la profondità, non la luce!
 
 ## whats_new
-Nuovi stili: arrivano tre pacchetti facoltativi. Visione termica imita una termocamera, Bicolore unisce due colori e Tinte personali ti fa scegliere il tuo. Provali prima dal vivo.
-
-Arriva anche DeepSi Pro, con i video di profondità e altri nove temi. Se avevi già DeepSi, Pro è tuo gratis.
-
-La galleria è nuova: acquisizioni raggruppate per giorno, filtri per foto e video e visualizzazione a schermo intero.
+Novità: Ultimate a vita. Un solo pagamento sblocca tutto DeepSi e le funzioni a pagamento di ogni app e gioco di Miller Suite e Player Won. È facoltativo, non è un abbonamento e lo trovi in fondo alla schermata "Pro e pacchetti di stili".
 
 ## marketing_url
 https://wemiller.com/apps/deepsi/

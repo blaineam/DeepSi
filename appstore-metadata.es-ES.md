@@ -41,6 +41,7 @@ Compras únicas opcionales, sin suscripción:
 - Visión térmica: ocho estilos inspirados en las cámaras térmicas. Colorean la distancia, no la temperatura.
 - Dos tonos: ocho mezclas de dos colores y un mezclador para crear las tuyas.
 - Tonos propios: elige el color que quieras y guárdalo.
+- Ultimate de por vida: un solo pago por las funciones de pago de todas las apps y juegos de Miller Suite y Player Won, con todo DeepSi incluido.
 Puedes probar todos los estilos en directo antes de comprar. Si ya tenías DeepSi antes de Pro, Pro ya es tuyo.
 
 Sin cuentas, sin seguimiento y sin librerías de terceros. DeepSi no realiza ni una sola conexión de red por su cuenta y funciona completamente sin conexión.
@@ -57,11 +58,7 @@ visión nocturna,lidar,profundidad,mapa profundidad,cámara,3d,colores,sin conex
 ¡Una cámara que captura profundidad en lugar de luz!
 
 ## whats_new
-Nuevos estilos: llegan tres paquetes opcionales. Visión térmica imita una cámara térmica, Dos tonos mezcla dos colores y Tonos propios te deja elegir el tuyo. Pruébalos antes en directo.
-
-También llega DeepSi Pro, con vídeo de profundidad y nueve temas más. Si ya tenías DeepSi, Pro es tuyo gratis.
-
-La galería es nueva: capturas agrupadas por día, filtros de fotos y vídeos y vista a pantalla completa.
+Novedad: Ultimate de por vida. Un solo pago desbloquea todo DeepSi y las funciones de pago de todas las apps y juegos de Miller Suite y Player Won. Es opcional, no es una suscripción y está al final de la pantalla «Pro y paquetes de estilos».
 
 ## marketing_url
 https://wemiller.com/apps/deepsi/

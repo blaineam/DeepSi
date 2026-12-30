@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.4.1 (unreleased)
+
+### Added
+- **Ultimate Lifetime** is sold in DeepSi: a card at the end of the store leads to its own screen with what it includes, the price, Restore Purchase, offer codes, Terms of Use and Privacy Policy. One payment opens everything in DeepSi and the paid features of every Miller Suite and Player Won app. The card shows only while the App Store lists the product.
+
+### Fixed
+- A Miller Suite purchase made in TestFlight or by App Review now unlocks. The app accepted only App Store purchases there, so a test purchase looked like it did nothing.
+
+## 1.4.0 (2026-12-29)
 
 ### Added
 - Miller Suite members get Pro and all three packs.

@@ -213,9 +213,10 @@ for entry in "${DEVICES[@]}"; do
         launch_scene live-night; stable_shot "$UDID" "$DEST/04-live-night.png" "$SETTLE"
         launch_scene mixer;      stable_shot "$UDID" "$DEST/05-mixer.png" 9
         launch_scene album;      stable_shot "$UDID" "$DEST/06-album.png" 8
-        # App Review's picture of the purchases (English is enough). Not a store screenshot: kept out of the set.
+        # App Review's pictures of the purchases (English is enough). Not store screenshots: kept out of the set.
         if [ "$LOCALE" = "en-US" ]; then
             launch_scene packs;  stable_shot "$UDID" "$OUT_DIR/review/$OUTPUT_KEY-store.png" 8
+            launch_scene ultimate; stable_shot "$UDID" "$OUT_DIR/review/$OUTPUT_KEY-ultimate.png" 8
         fi
         unset CAP_EXTRA_LAUNCH_ARGS
     done

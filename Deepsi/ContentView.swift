@@ -54,7 +54,7 @@ struct ContentView: View {
     /// The looks picker. Screenshot mode's looks scene opens it at launch.
     @State private var showLooks: Bool = ScreenshotMode.scene == .looks || ScreenshotMode.scene == .mixer
     /// The store, opened on what was just tapped.
-    @State private var offer: StoreOffer? = ScreenshotMode.scene == .packs ? StoreOffer(first: .heat) : nil
+    @State private var offer: StoreOffer? = ScreenshotMode.scene?.storeOffer
 
     /// Where the landscape control column (shutter, gallery, camera flip) goes. On a phone it follows the
     /// device like the stock Camera's controls do: trailing in `landscapeRight`, leading in `landscapeLeft`.
@@ -198,7 +198,7 @@ struct ContentView: View {
             LooksView(isPresented: $showLooks)
         }
         .sheet(item: $offer) { offer in
-            ProSheet(first: offer.first)
+            ProSheet(first: offer.first, opensUltimate: offer.opensUltimate)
         }
         .onReceive(NotificationCenter.default.publisher(for: ProAccess.showSheetNotification)) { note in
             offer = StoreOffer(first: note.object as? Unlock ?? .pro)

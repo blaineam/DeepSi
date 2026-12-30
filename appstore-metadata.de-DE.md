@@ -41,6 +41,7 @@ Optionale Einmalkäufe, kein Abo:
 - Wärmebild: acht Looks im Stil von Wärmebildkameras. Sie färben Entfernung, nicht Temperatur.
 - Zweifarbig: acht Verläufe aus zwei Farben und ein Mixer für deine eigenen.
 - Eigene Farben: Wähle jede beliebige Farbe und behalte sie.
+- Ultimate auf Lebenszeit: eine Zahlung für die kostenpflichtigen Funktionen jeder App und jedes Spiels der Miller Suite und von Player Won, inklusive allem in DeepSi.
 Du kannst jeden Look vor dem Kauf live ausprobieren. Wenn du DeepSi schon vor Pro hattest, gehört Pro bereits dir.
 
 Keine Accounts, kein Tracking, keine Bibliotheken von Drittanbietern. DeepSi stellt von sich aus keine einzige Netzwerkverbindung her und lässt sich vollständig offline nutzen.
@@ -57,11 +58,7 @@ Nachtsicht,LiDAR,Tiefe,Kamera,Tiefenkarte,3D Scan,Farben,offline
 Eine Kamera, die Tiefendaten statt Licht erfasst!
 
 ## whats_new
-Neue Looks: Drei optionale Pakete kommen zu DeepSi. Wärmebild sieht aus wie eine Wärmebildkamera, Zweifarbig mischt zwei Farben, und mit Eigene Farben wählst du deine eigene. Probiere alle zuerst live aus.
-
-Auch DeepSi Pro ist da, mit Tiefenvideos und neun weiteren Farbschemata. Wenn du DeepSi schon hattest, bekommst du Pro kostenlos.
-
-Neue Galerie: Aufnahmen sind nach Tagen sortiert, du kannst nach Fotos und Videos filtern und im Vollbild blättern.
+Neu: Ultimate auf Lebenszeit. Eine Zahlung schaltet alles in DeepSi frei, dazu die kostenpflichtigen Funktionen jeder App und jedes Spiels der Miller Suite und von Player Won. Optional und kein Abo. Du findest es am Ende der Seite „Pro und Look-Pakete“.
 
 ## marketing_url
 https://wemiller.com/apps/deepsi/

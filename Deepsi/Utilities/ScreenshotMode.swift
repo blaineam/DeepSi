@@ -46,6 +46,8 @@ enum ScreenshotScene: String {
     case looks
     /// The store, with nothing bought.
     case packs
+    /// Ultimate Lifetime's screen, with nothing bought: App Review's picture of that purchase.
+    case ultimate
     /// Mixing a dual tone.
     case mixer
     /// The gallery with a few days of captures.
@@ -64,7 +66,7 @@ enum ScreenshotScene: String {
     /// The look the live view starts on.
     var look: DepthLook {
         switch self {
-        case .liveBlue, .liveAlt, .gallery, .liveFree, .packs, .album: .theme(theme)
+        case .liveBlue, .liveAlt, .gallery, .liveFree, .packs, .ultimate, .album: .theme(theme)
         case .liveHeat: .heat(.ironbow)
         case .looks: .heat(.ultraviolet)
         case .liveDuo, .mixer: .duo(.miami)
@@ -77,14 +79,22 @@ enum ScreenshotScene: String {
         switch self {
         case .liveBlue, .liveAlt, .gallery: nil
         case .liveHeat, .looks, .album: .wave
-        case .liveDuo, .liveFree, .packs, .mixer: .dog
+        case .liveDuo, .liveFree, .packs, .ultimate, .mixer: .dog
         case .liveNight: .camp
         }
     }
 
     var opensGallery: Bool { self == .gallery || self == .album }
     var showsPaidLooks: Bool { [.liveHeat, .liveDuo, .liveNight, .looks, .mixer, .album].contains(self) }
-    var sellsNothingYet: Bool { self == .packs }
+    var sellsNothingYet: Bool { self == .packs || self == .ultimate }
+    /// The store screen the scene opens on.
+    var storeOffer: StoreOffer? {
+        switch self {
+        case .packs: StoreOffer(first: .heat)
+        case .ultimate: StoreOffer(first: .pro, opensUltimate: true)
+        default: nil
+        }
+    }
 }
 
 enum ScreenshotMode {

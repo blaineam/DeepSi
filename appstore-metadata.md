@@ -39,6 +39,7 @@ Optional one-time purchases, no subscription:
 - Heat Vision: eight looks styled like thermal cameras and heat scopes. They color distance, not temperature.
 - Dual Tone: eight two-color blends, plus a mixer to blend any two colors you like.
 - Custom Tints: pick any color you want and keep it.
+- Ultimate Lifetime: one payment for the paid features of every app and game in the Miller Suite and Player Won, everything in DeepSi included.
 You can try every look on the live view before you buy. If you had DeepSi before Pro arrived, Pro is already yours.
 
 No accounts, no tracking and no third-party libraries. DeepSi makes no network calls of its own and works completely offline.
@@ -55,28 +56,23 @@ night vision, lidar, depth, camera, depth map, colors, offline
 A camera that captures depth data instead of light!
 
 ## whats_new
-New looks: three optional packs join DeepSi. Heat Vision looks like a thermal scope, Dual Tone blends two colors, and Custom Tints lets you pick your own. Try any of them on the live view first.
-
-DeepSi Pro is here too, with depth video and nine more themes. If you already had DeepSi, Pro is yours for free.
-
-The capture gallery is new: captures are grouped by day, you can filter photos and videos, and swipe through them full screen.
+New: Ultimate Lifetime. One payment opens everything in DeepSi, plus the paid features of every app and game in the Miller Suite and Player Won. It's optional, it isn't a subscription, and you'll find it at the end of the Pro and Look Packs screen.
 
 ## review_notes
-DeepSi 1.4.0 adds four optional one-time purchases (non-consumables). There is no subscription and no account.
+DeepSi 1.4.1 adds one optional one-time purchase (non-consumable), Ultimate Lifetime. The four purchases from 1.4.0 are unchanged. There is no subscription and no account.
+
+New product and what it unlocks:
+- com.blainemiller.Deepsi.suite.ultimate.lifetime (Ultimate Lifetime): everything DeepSi sells (DeepSi Pro, Heat Vision, Dual Tone, Custom Tints), and the paid features of the developer's other apps and games on the App Store (the Miller Suite and Player Won).
+
+Where to find it: tap the info button at the top right, then "Pro and Look Packs". Scroll to the last card, "Ultimate Lifetime", and tap it. The next screen says what is included, with the price on the Buy button at the bottom, Restore Purchase, Terms of Use and Privacy Policy. After buying, every card on the store screen reads "Unlocked".
+
+Other purchases, on the same screen: DeepSi Pro (depth video, nine more color themes, Shortcuts actions), Heat Vision, Dual Tone and Custom Tints.
 
 Free for everyone: the live depth view, depth photos, the gallery, and the Blue, Green and Red colors.
 
-Products and what each unlocks:
-- com.blainemiller.Deepsi.pro (DeepSi Pro): depth video, nine more color themes, and the Shortcuts video and color actions.
-- com.blainemiller.Deepsi.pack.heat (Heat Vision): eight color looks styled like thermal cameras.
-- com.blainemiller.Deepsi.pack.duo (Dual Tone): eight two-color blends and a mixer for your own.
-- com.blainemiller.Deepsi.pack.tint (Custom Tints): pick any color and keep it.
-
-Where to find them: tap the palette button at the top left to open Looks. Tap any look marked as paid to try it on the live view; the button to buy it appears there. The info button at the top right has a "Pro and Look Packs" row, and that screen has Restore Purchase.
-
 Heat Vision colors DISTANCE, not temperature. DeepSi measures how far away things are with the depth camera and cannot measure heat. The app and the store text say so.
 
-People who installed DeepSi before this version keep DeepSi Pro at no charge. DeepSi Pro and the packs are also unlocked for members of the developer's Miller Suite subscription.
+People who installed DeepSi before 1.4.0 keep DeepSi Pro at no charge.
 
 A device with LiDAR or Face ID shows full depth. On dual rear cameras depth is lower quality and needs some light.
 
