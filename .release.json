@@ -1,0 +1,14 @@
+{
+  "versions": [{"file": "Deepsi.xcodeproj/project.pbxproj", "match": "MARKETING_VERSION = (\\d+\\.\\d+\\.\\d+);"}],
+  "workflows": ["apple-release.yml"],
+  "stages": "pipeline",
+  "storeText": {"apple": ["appstore-metadata*.md"]},
+  "apple": {
+    "bundleId": "com.blainemiller.Deepsi",
+    "platforms": ["IOS"],
+    "builder": "xcode-cloud",
+    "githubRelease": true,
+    "project": "Deepsi.xcodeproj",
+    "scheme": "Deepsi"
+  }
+}
