@@ -1,0 +1,20 @@
+# DeepSi's store pictures: made for every release candidate, shown on the store-pictures branch, uploaded nowhere.
+# The setup is shared by every app: blaineam/ark, screenshots/ci/README.md.
+name: store pictures
+on:
+  push: { tags: ['v*-rc.*', 'apple-v*-rc.*'] }
+  workflow_dispatch: { inputs: { version: { required: true, description: 1.2.3 } } }
+permissions: { contents: write, actions: read }   # write: only for the job that puts the page on its branch
+jobs:
+  pictures:
+    uses: blaineam/ark/.github/workflows/store-pictures.yml@15aa4a4d1f805db8052b0f3dab80a30240523b9f
+    with:
+      app: DeepSi
+      ark-ref: 15aa4a4d1f805db8052b0f3dab80a30240523b9f
+      version: ${{ inputs.version }}
+      reuse: false
+      nested: true
+      legs: '["iphone+ipad"]'          # the capture script takes both in one go
+      timeout: 240
+      frame-with: ./Tools/ci_frames.sh
+      frame-on-mac: true
